@@ -123,10 +123,15 @@
   </script>
 
   <!-- Fonts: Fraunces (civic display) + Plus Jakarta Sans (Indonesian-designed body) + JetBrains Mono (coordinate ticks) -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Fraunces uses display=optional so the hero heading does not shift when the web font arrives (CLS); body fonts keep display=swap -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&display=optional"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- Compiled Tailwind CSS (npm run build) -->
@@ -301,7 +306,7 @@
           </button>
           <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21."
             target="_blank" rel="noopener"
-            class="group inline-flex items-center gap-2 rounded-full bg-green px-5 py-2.5 text-sm font-700 text-white shadow-glow transition-all hover:bg-green-deep">
+            class="group inline-flex items-center gap-2 rounded-full bg-green px-5 py-2.5 text-sm font-700 text-on-green shadow-glow transition-all hover:bg-green-deep">
             Jadwalkan Demo
             <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5">
               <use href="#i-whatsapp" />
@@ -334,7 +339,7 @@
           class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">FAQ &amp; Inovasi</a>
         <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21."
           target="_blank" rel="noopener"
-          class="mobile-link mt-2 flex items-center justify-center gap-2 rounded-full bg-green px-5 py-3 text-sm font-700 text-white">Jadwalkan
+          class="mobile-link mt-2 flex items-center justify-center gap-2 rounded-full bg-green px-5 py-3 text-sm font-700 text-on-green">Jadwalkan
           Demo <svg class="h-4 w-4">
             <use href="#i-whatsapp" />
           </svg></a>
@@ -354,10 +359,10 @@
         class="pointer-events-none absolute left-1/2 top-[300px] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-green/10 blur-[130px]">
       </div>
       <!-- coordinate corner ticks -->
-      <span class="pointer-events-none absolute left-6 top-24 font-mono text-[10px] tracking-widest text-muted/70">N
+      <span class="pointer-events-none absolute left-6 top-24 font-mono text-[10px] tracking-widest text-muted">N
         08°39′ · E 115°13′</span>
       <span
-        class="pointer-events-none absolute right-6 top-24 font-mono text-[10px] tracking-widest text-muted/70">SKALA 1
+        class="pointer-events-none absolute right-6 top-24 font-mono text-[10px] tracking-widest text-muted">SKALA 1
         : 1000</span>
 
       <div
@@ -389,7 +394,7 @@
           <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start"
             style="animation-delay: 0.24s">
             <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener"
-              class="group inline-flex items-center justify-center gap-2 rounded-full bg-green px-7 py-3.5 text-base font-700 text-white shadow-glow transition-all hover:bg-green-deep">
+              class="group inline-flex items-center justify-center gap-2 rounded-full bg-green px-7 py-3.5 text-base font-700 text-on-green shadow-glow transition-all hover:bg-green-deep">
               <svg class="h-5 w-5">
                 <use href="#i-whatsapp" />
               </svg>
@@ -441,8 +446,8 @@
                 Peta Bidang · Zona Nilai Tanah
               </div>
               <span
-                class="beam flex items-center gap-1 rounded-full bg-green/15 px-2 py-0.5 text-[10px] font-600 text-green"><span
-                  class="h-1.5 w-1.5 rounded-full bg-green"></span>Ilustrasi</span>
+                class="flex items-center gap-1 rounded-full bg-green/15 px-2 py-0.5 text-[10px] font-600 text-green"><span
+                  class="beam h-1.5 w-1.5 rounded-full bg-green"></span>Ilustrasi</span>
             </div>
 
             <!-- framed map -->
@@ -554,7 +559,7 @@
                 <div class="flex items-center gap-1.5">
                   <span class="font-mono text-[9px] font-700 uppercase tracking-wider text-muted">TAMPILAN:</span>
                   <div class="relative">
-                    <select
+                    <select aria-label="Pilih tampilan dashboard"
                       class="cursor-pointer appearance-none rounded-lg border border-line-strong/60 bg-card px-2.5 py-1 pr-7 text-[11px] font-600 text-ink hover:bg-paper focus:outline-none">
                       <option>Ringkasan PBB</option>
                     </select>
@@ -571,7 +576,7 @@
               <div class="flex items-center justify-between gap-4 rounded-xl border border-line/60 bg-paper-2/40 p-2.5">
                 <span class="text-xs font-700 text-ink-soft">Filter Tahun Pajak:</span>
                 <div class="relative">
-                  <select
+                  <select aria-label="Filter tahun pajak"
                     class="cursor-pointer appearance-none rounded-lg border border-line-strong/60 bg-card px-2.5 py-1 pr-7 text-[11px] font-600 text-ink hover:bg-paper focus:outline-none">
                     <option>Tahun 2026</option>
                   </select>
@@ -1060,7 +1065,7 @@
           style="transition-delay: 0.24s">
           <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21."
             target="_blank" rel="noopener"
-            class="group inline-flex items-center justify-center gap-2 rounded-full bg-green px-8 py-4 text-base font-700 text-white shadow-glow transition-all hover:bg-green-deep">
+            class="group inline-flex items-center justify-center gap-2 rounded-full bg-green px-8 py-4 text-base font-700 text-on-green shadow-glow transition-all hover:bg-green-deep">
             <span>Jadwalkan Demo via WhatsApp</span>
             <svg class="h-5 w-5 transition-transform group-hover:translate-x-1">
               <use href="#i-whatsapp" />
@@ -1096,7 +1101,7 @@
       <div
         class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line/70 pt-6 text-center md:flex-row md:text-left">
         <p class="text-xs text-muted">&copy; <span id="year">2026</span> PBBSmart! · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
-        <p class="font-mono text-[10px] uppercase tracking-widest text-muted/70">Teknologi Pengelolaan PBB Bapenda Modern · Web-Based</p>
+        <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Teknologi Pengelolaan PBB Bapenda Modern · Web-Based</p>
       </div>
     </div>
   </footer>

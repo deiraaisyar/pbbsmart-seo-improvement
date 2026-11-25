@@ -29,6 +29,7 @@ module.exports = {
         green: 'rgb(var(--c-green) / <alpha-value>)',
         'green-deep': 'rgb(var(--c-green-deep) / <alpha-value>)',
         'green-soft': 'rgb(var(--c-green-soft) / <alpha-value>)',
+        'on-green': 'rgb(var(--c-on-green) / <alpha-value>)',
         blue: 'rgb(var(--c-blue) / <alpha-value>)',
         'blue-soft': 'rgb(var(--c-blue-soft) / <alpha-value>)',
         rust: 'rgb(var(--c-rust) / <alpha-value>)',

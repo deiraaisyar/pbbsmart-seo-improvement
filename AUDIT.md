@@ -47,11 +47,65 @@ Notes
 
 ## Not done / needs follow-up
 - Schema Markup Validator, Rich Results Test — not run (web tools; need a public URL or pasted markup).
-- Make desktop CLS robustly < 0.1 (one run at 0.109), add favicon, investigate `color-contrast` and `select-name`.
-- 360 / 768 / 1440 px and 200 % zoom checks (TC08) — only the default width was inspected.
+- ~~Make desktop CLS robustly < 0.1, add favicon, investigate `color-contrast` and `select-name`~~ — done in Version 1.1 (see below).
+- ~~360 / 768 / 1440 px and 200 % zoom checks (TC08)~~ — done in Version 1.1.
 - Deployment to pbb.technosmart.id — needs push access to the repo owner's account.
-- Google Search Console / Bing Webmaster data; Google Trends queries; search position observations.
+- Google Search Console / Bing Webmaster data; Google Trends queries. A first manual search baseline was recorded (see below); a second session before deployment is recommended.
 - FAQ visible text vs JSON-LD text were not diffed line by line.
+
+## Version 1.1 — second pass (2026-11-25)
+
+Committed on branch `version-1` after the first-pass commits (d591ca7, f030fc9). "Version 1.1" below means this second pass; the published Version 1 includes it.
+
+### Changes
+| ID | Change | Why |
+|---|---|---|
+| A12 | Primary "Jadwalkan Demo" buttons use a new `on-green` text colour: white in light mode, near-black in dark mode | White on the dark-mode green (#46d98a) was 1.81:1 (Lighthouse `color-contrast`) |
+| A12 | Pulse animation moved from the whole "Ilustrasi" badge to its dot only | The fading label dropped to 3.7:1 and an informative label should not blink |
+| A12 | Coordinate ticks and footer tagline use `text-muted` instead of `text-muted/70`; light-mode `--c-muted` darkened from 108 118 130 to 96 105 117 | 10 px text was 3.5:1 (dark) and about 4.1:1 (light); now ≥ 4.5:1 |
+| A13 | `aria-label` on the two `<select>` elements in the dashboard mock-up | Lighthouse `select-name` |
+| A14 | Added `assets/favicon.svg` and `<link rel="icon">` | `/favicon.ico` 404 caused `errors-in-console` |
+| A15 | Fraunces (display font) loaded in its own stylesheet with `display=optional`; body fonts keep `display=swap` | Desktop CLS came from the hero heading reflowing when Fraunces swapped in |
+
+### Lighthouse, Version 1 vs Version 1.1 (same machine, same session)
+Lighthouse 13.6.0, headless Chrome, 5 runs per cell, median (range), both versions on local `http-server` (ports 8082 / 8081). This machine is slower than the one used for the table above, so compare rows within this table only.
+
+| Preset | Version | Performance | Accessibility | Best practices | SEO | LCP (ms) | CLS |
+|---|---|---|---|---|---|---|---|
+| Desktop | V1 | 79 (78–82) | 90 | 96 | 100 | 2440 (2256–2612) | 0.112 (0.109–0.112) |
+| Desktop | V1.1 | 85 (82–88) | 100 | 100 | 100 | 2301 (2058–2454) | 0.003 (0–0.003) |
+| Mobile | V1 | 81 (79–82) | 90 | 96 | 100 | 4369 (4182–4443) | 0.064 (0.058–0.065) |
+| Mobile | V1.1 | 81 (77–84) | 100 | 100 | 100 | 4383 (3965–4565) | 0 (0–0) |
+
+No failing accessibility, best-practice or SEO audits remain in Version 1.1 (all 10 runs).
+
+### Verification cases run on Version 1.1 (local server)
+| ID | Result | Evidence |
+|---|---|---|
+| TC06 | Pass | 17 in-page links all resolve to an existing `id`; all 4 demo buttons go to the same WhatsApp number with the same message. No message sent. |
+| TC07 | Pass | Menu button is a `<button>`; real Enter key opens/closes it; `aria-expanded` and the label ("Buka menu"/"Tutup menu") update; focus stays on the button with a visible outline; Tab moves into the menu links. |
+| TC08 | Pass | No horizontal scroll and no clipped text at 360×800, 768×1024, 1440×900, and 640×400 (= 1280×800 at 200 % zoom). Fixed header is 64 px tall at 640×400. |
+| TC09 | Pass | Clean `npm ci && npm run build` reproduced the committed `assets/` byte-for-byte (no git diff); no Tailwind CDN request; no console errors. |
+
+Observations, not defects: the mobile menu lists "Jadwalkan Demo" instead of "Kontak"; the H1 reads "PBBSmart!: Sistem…" (exclamation mark followed by a colon) — owner to approve wording (A08).
+
+### Search baseline before deployment (Scenario B)
+Recorded 2026-11-25, 22:20–22:50 WIB, live site = Version 0. Raw log: `docs/search-baseline-2026-11-25.csv`. Settings: Google `hl=id&gl=id&pws=0`, Bing `cc=id&setlang=id`; mobile = Android user agent at 375×812. One session only, so it does not show normal day-to-day variation.
+
+| Query | Google desktop | Google mobile | Bing desktop | Bing mobile |
+|---|---|---|---|---|
+| PBBSmart | not in top 10* | not in top 10 | 1 | 1 |
+| PBBSmart Technosmart | not in top 10* | not in top 10 | 1 | 1 |
+| aplikasi PBB untuk Bapenda | not in top 10 | not in top 10 | 4 | 4 |
+| sistem informasi PBB-P2 | not in top 10 | not in top 10 | 1 | 1 |
+| modernisasi SISMIOP | 1 | 1 | 1 | 1 |
+| pengelolaan piutang PBB | not in top 10 | not in top 10 | not in top 10 | not in top 10 |
+
+\* Google rewrote the query to "PBB Smart" ("Ini adalah hasil untuk PBB Smart").
+
+Reading: Google returns the homepage at position 1 for "modernisasi SISMIOP", so the page is crawled and indexed and the domain is not blocked. Google does not recognise "PBBSmart" as a brand and treats it as a typo, while Bing ranks the page first for the brand and for "sistem informasi PBB-P2". The gap on Google is a relevance and brand-signal problem, not an indexing or domain problem. `site:pbb.technosmart.id` returned nothing on both engines despite the page ranking, so the `site:` operator is not used as evidence.
+
+Google Trends (Related queries → Rising) could not be collected: the Explore page did not load its widgets in the automated browser. To be done by hand.
 
 ## Rebuild
 ```bash

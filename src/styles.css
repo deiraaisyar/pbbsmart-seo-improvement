@@ -9,12 +9,13 @@
       --c-card: 255 253 246;
       --c-ink: 22 34 47;
       --c-ink-soft: 58 71 84;
-      --c-muted: 108 118 130;
+      --c-muted: 96 105 117;
       --c-line: 216 208 189;
       --c-line-strong: 185 175 152;
       --c-green: 28 122 77;
       --c-green-deep: 17 90 54;
       --c-green-soft: 224 236 226;
+      --c-on-green: 255 255 255;
       --c-blue: 35 64 143;
       --c-blue-soft: 226 230 241;
       --c-rust: 177 81 28;
@@ -35,6 +36,7 @@
       --c-green: 70 217 138;
       --c-green-deep: 47 168 106;
       --c-green-soft: 14 38 25;
+      --c-on-green: 8 28 18;
       --c-blue: 140 169 255;
       --c-blue-soft: 20 34 58;
       --c-rust: 232 149 86;
