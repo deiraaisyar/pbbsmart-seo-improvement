@@ -48,8 +48,10 @@ Build with `--index` (or `INDEX=1`) so the copy is no longer `noindex`; `robots.
 
 To register it in Google Search Console (needed for URL Inspection data, sitemap submission and impressions):
 1. In Search Console choose "Add property" → **URL prefix** and enter the copy's address (for example `https://pbbsmart.netlify.app`).
-2. Choose the **HTML tag** verification method. Google shows `<meta name="google-site-verification" content="TOKEN" />`; copy only the TOKEN.
-3. Rebuild with the token and upload the new `dist/`: `npm run build:variant -- --site-url=… --contact-url=… --index --gsc-verification=TOKEN` (or env `GSC_VERIFICATION`), then press **Verify** in Search Console.
+2. Verification method, either:
+   - **HTML file** (Google's recommended method, verified to work): Google shows a file name like `google0123456789abcdef.html`. Rebuild with `npm run build:variant -- --site-url=… --contact-url=… --index --gsc-file=google0123456789abcdef.html` (or env `GSC_FILE`) and upload the new `dist/`. Keep the file in every later build; removing it drops the verification.
+   - **HTML tag**: Google shows `<meta name="google-site-verification" content="TOKEN" />`; copy only the TOKEN and rebuild with `--gsc-verification=TOKEN` (or env `GSC_VERIFICATION`).
+3. Open the file or view-source to confirm it is live, then press **Verify** in Search Console.
 4. Submit `https://your-address/sitemap.xml` under Sitemaps and use URL Inspection → Request indexing once.
 
 Expectations (from `docs/seo-first-page-research.md`): the content duplicates the official page, so Google may choose the official URL as canonical and leave the copy out of the index, and a new domain has no history. Record what Google does (URL Inspection: indexed or not, chosen canonical) as evidence; do not read a ranking difference between the two domains as an effect of the page changes.

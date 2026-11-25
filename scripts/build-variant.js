@@ -10,6 +10,8 @@
 //   --index          allow search engines to index the variant (default: noindex, nofollow)
 //   --gsc-verification=TOKEN  (or env GSC_VERIFICATION) adds the Google Search Console
 //                    "HTML tag" verification meta tag (token = the content="…" value)
+//   --gsc-file=googleXXXXXXXXXXXXXXXX.html  (or env GSC_FILE) writes the Search Console
+//                    "HTML file" verification file into dist/ (keep it in every later build)
 //
 // Always applied: a visible "test version, not the official site" notice; the owner's CNAME file is NOT copied.
 const fs = require('fs');
@@ -29,12 +31,14 @@ const wa = (arg('wa') || process.env.WA_NUMBER || '').replace(/\D/g, '');
 const contactUrl = arg('contact-url') || process.env.CONTACT_URL || '';
 const indexable = process.argv.includes('--index') || process.env.INDEX === '1';
 const gsc = (arg('gsc-verification') || process.env.GSC_VERIFICATION || '').trim();
+const gscFile = (arg('gsc-file') || process.env.GSC_FILE || '').trim();
 
 const fail = (msg) => { console.error(`build-variant: ${msg}`); process.exit(1); };
 if (!/^https:\/\/[^/\s]+(\/[^\s]*)?$/.test(siteUrl)) fail('--site-url must be an https URL, e.g. https://your-site.pages.dev');
 if (siteUrl === OWNER_URL) fail('--site-url must not be the product owner\'s domain');
 if (!wa && !contactUrl) fail('give your own contact: --wa=62812xxxxxxx or --contact-url=mailto:you@example.com');
 if (wa === OWNER_WA) fail('--wa must not be the product owner\'s number');
+if (gscFile && !/^google[0-9a-f]{16}\.html$/.test(gscFile)) fail('--gsc-file must be the file name Search Console shows, like google0123456789abcdef.html');
 if (gsc && !/^[A-Za-z0-9_-]{20,}$/.test(gsc)) fail('--gsc-verification must be the token only (the content="…" value of the Search Console HTML tag)');
 
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -72,6 +76,8 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+// Search Console "HTML file" verification: the file content is "google-site-verification: <file name>".
+if (gscFile) fs.writeFileSync(path.join(out, gscFile), `google-site-verification: ${gscFile}`);
 const today = new Date().toISOString().slice(0, 10);
 if (indexable) {
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
@@ -91,4 +97,5 @@ console.log(`Built dist/ for ${siteUrl}`);
 console.log(`  indexing: ${indexable ? 'ALLOWED (index, follow + sitemap)' : 'blocked (noindex, nofollow)'}`);
 console.log(`  contact:  ${contactUrl || `https://wa.me/${wa}`}`);
 console.log(`  search console verification tag: ${gsc ? 'added' : 'not added'}`);
+console.log(`  search console verification file: ${gscFile || 'not added'}`);
 console.log('  notice:   visible "test version" bar added; owner CNAME not copied');
