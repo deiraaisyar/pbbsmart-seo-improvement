@@ -176,6 +176,24 @@ Query "PBBSmart" on Google Indonesia (`hl=id&gl=id&pws=0`), observed by a group 
 - Audit unverifiable claims (C01–C03 in `docs/claim-register.md`).
 - Repeat the search baseline after the core update has settled.
 
+## Live comparison: official page vs test copy (2026-11-26)
+
+The Version 1 build is hosted as a test copy at https://pbbsmart.netlify.app (Netlify, `noindex, nofollow`, visible "test version" notice, dummy contact `mailto:demo@example.com`, own canonical; built with `scripts/build-variant.js`, see `docs/deploy-test-variant.md`). It is compared with the official page https://pbb.technosmart.id/ (Version 0) over the real internet from one machine, Lighthouse 13.6.0, 5 runs per cell, runs interleaved, median (range). Categories measured: performance, accessibility, best practices. SEO is excluded on purpose: the copy is `noindex`, which Lighthouse scores as a failure.
+
+| Preset | Page | Performance | Accessibility | Best practices | FCP (ms) | LCP (ms) | CLS | Transfer | Failing audits |
+|---|---|---|---|---|---|---|---|---|---|
+| Desktop | Official (V0) | 94 (90–94) | 88 | 96 | 900 | 1457 (1433–1771) | 0.000 | 935 KB | color-contrast, heading-order, select-name, errors-in-console |
+| Desktop | Copy (V1) | 96 (96–99) | **100** | **100** | 789 | 1225 (785–1283) | 0.000 | 279 KB | none |
+| Mobile | Official (V0) | 73 (73–73) | 88 | 96 | 2623 | 6561 (6496–6701) | 0.000 | 935 KB | same four |
+| Mobile | Copy (V1) | 86 (84–91) | **100** | **100** | 1892 | 4020 (3296–4128) | 0.000 | 397 KB | none |
+
+Notes and limits
+- Mobile: performance +13 points, LCP about 2.5 s faster, transfer −58 %; accessibility 88 → 100; the four failing audits of the official page are gone.
+- Desktop: the performance difference (94 vs 96) is within run-to-run variation; the clear differences are accessibility, best practices and transfer size (−70 %). The desktop copy runs were taken at the copy's first address (luminous-jalebi-9fcf56.netlify.app) before the site was renamed; the content was identical apart from the canonical, `og:url` and JSON-LD URLs. Mobile runs are from the final address.
+- Hosting differs (the official page sits behind Cloudflare, the copy on Netlify), so part of the gap, mainly in timing, can come from hosting rather than from the page. Transfer size, accessibility and best-practice results do not depend on hosting.
+- Lab data from one machine and one session. No field data (CrUX) was compared.
+- This is a **technical** comparison only. It says nothing about search ranking: the copy is `noindex`, lives on a different domain with no history, and its content duplicates the official page. See "Plan revision after an evidence review".
+
 ## Rebuild
 ```bash
 npm ci
