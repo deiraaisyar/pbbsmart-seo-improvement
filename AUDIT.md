@@ -51,7 +51,7 @@ Notes
 - ~~360 / 768 / 1440 px and 200 % zoom checks (TC08)~~ — done in Version 1.1.
 - Deployment to pbb.technosmart.id — needs push access to the repo owner's account.
 - Google Search Console / Bing Webmaster data; Google Trends queries. A first manual search baseline was recorded (see below); a second session before deployment is recommended.
-- FAQ visible text vs JSON-LD text were not diffed line by line.
+- ~~FAQ visible text vs JSON-LD text were not diffed line by line~~ — done (A17).
 
 ## Version 1.1 — second pass (2026-11-25)
 
@@ -67,6 +67,7 @@ Committed on branch `version-1` after the first-pass commits (d591ca7, f030fc9).
 | A14 | Added `assets/favicon.svg` and `<link rel="icon">` | `/favicon.ico` 404 caused `errors-in-console` |
 | A15 | Fraunces (display font) loaded in its own stylesheet with `display=optional`; body fonts keep `display=swap` | Desktop CLS came from the hero heading reflowing when Fraunces swapped in |
 | A16 | Light-mode `--c-muted` darkened again, 96 105 117 → 88 97 109; "Ilustrasi" badge text uses `text-green-deep dark:text-green` | Independent re-check of A12 still failed `color-contrast` in light mode: muted text on `paper-2` was 4.46:1 and the badge 4.25:1 (needs 4.5:1). Now 5.04:1 and 6.61:1 |
+| A17 | FAQ structured data did not match the visible FAQ (TC04): the page shows 6 questions, the FAQPage JSON-LD had 5; all 5 had different wording, and some content was absent from the page (e.g. "lapangan golf", payment via QRIS/e-commerce for taxpayers) | FAQPage JSON-LD regenerated from the visible text (6 entries). `scripts/check-faq.js` (`npm run check:faq`) reports any mismatch and `--write` regenerates it; `npm run jsonld` prints the blocks for the schema validators | Fixed — checker passes; all 3 JSON-LD blocks parse. Capability claims in the FAQ remain **Owner**-unverified (see `docs/claim-register.md`) |
 
 ### Lighthouse, Version 1 vs Version 1.1 (same machine, same session)
 Lighthouse 13.6.0, headless Chrome, 5 runs per cell, median (range), both versions on local `http-server` (ports 8082 / 8081). This machine is slower than the one used for the table above, so compare rows within this table only.

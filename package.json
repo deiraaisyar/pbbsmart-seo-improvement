@@ -5,7 +5,9 @@
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.js -i src/styles.css -o assets/site.min.css --minify",
     "build:js": "cp src/main.js assets/main.js",
-    "build": "npm run build:css && npm run build:js"
+    "build": "npm run build:css && npm run build:js",
+    "check:faq": "node scripts/check-faq.js",
+    "jsonld": "node scripts/extract-jsonld.js"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
