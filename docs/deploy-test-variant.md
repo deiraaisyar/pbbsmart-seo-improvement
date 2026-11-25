@@ -9,7 +9,7 @@ Permission: the group states that permission to publish this copy has been obtai
 |---|---|---|
 | canonical, og:url, og:image, twitter:*, JSON-LD `url` | https://pbb.technosmart.id/ | your `--site-url` |
 | 4 demo / consultation links | owner's WhatsApp number | your `--wa` number (or `--contact-url`, e.g. `mailto:`) |
-| robots meta | `index, follow, …` | `noindex, nofollow` (default); `--index` keeps indexing on |
+| robots meta | `index, follow, …` | `noindex, nofollow` (default); `--index` keeps indexing on; `--gsc-verification=TOKEN` adds the Search Console tag |
 | `robots.txt` / `sitemap.xml` | owner's URLs | own URL; sitemap only with `--index` |
 | Notice | none | fixed bottom bar "Versi uji untuk tugas kuliah … bukan situs resmi PBBSmart!" with a link to the official site |
 | `CNAME` | owner's domain | **not copied** (never publish it: it would claim the owner's domain) |
@@ -42,6 +42,17 @@ The site is static files, so any static host works. Use the repository (private 
 **GitHub Pages**: free accounts need a **public** repository. Build locally, then publish the contents of `dist/` (for example with a `gh-pages` branch). Do not commit a `CNAME` that names the owner's domain.
 
 You only know the final `*.pages.dev` / `*.netlify.app` address after the first deploy: deploy once, then set `SITE_URL` to it and redeploy so canonical and OG URLs are correct.
+
+## Getting the copy indexed by Google (optional)
+Build with `--index` (or `INDEX=1`) so the copy is no longer `noindex`; `robots.txt` and `sitemap.xml` for the new address are then written.
+
+To register it in Google Search Console (needed for URL Inspection data, sitemap submission and impressions):
+1. In Search Console choose "Add property" → **URL prefix** and enter the copy's address (for example `https://pbbsmart.netlify.app`).
+2. Choose the **HTML tag** verification method. Google shows `<meta name="google-site-verification" content="TOKEN" />`; copy only the TOKEN.
+3. Rebuild with the token and upload the new `dist/`: `npm run build:variant -- --site-url=… --contact-url=… --index --gsc-verification=TOKEN` (or env `GSC_VERIFICATION`), then press **Verify** in Search Console.
+4. Submit `https://your-address/sitemap.xml` under Sitemaps and use URL Inspection → Request indexing once.
+
+Expectations (from `docs/seo-first-page-research.md`): the content duplicates the official page, so Google may choose the official URL as canonical and leave the copy out of the index, and a new domain has no history. Record what Google does (URL Inspection: indexed or not, chosen canonical) as evidence; do not read a ranking difference between the two domains as an effect of the page changes.
 
 ## Checklist after deploy
 1. Open the live URL over HTTPS; the bottom notice is visible; the demo buttons open **your** contact, not the owner's.

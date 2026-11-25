@@ -8,6 +8,8 @@
 //   or --contact-url=mailto:you@example.com    (or env CONTACT_URL) any other contact link
 // Optional:
 //   --index          allow search engines to index the variant (default: noindex, nofollow)
+//   --gsc-verification=TOKEN  (or env GSC_VERIFICATION) adds the Google Search Console
+//                    "HTML tag" verification meta tag (token = the content="…" value)
 //
 // Always applied: a visible "test version, not the official site" notice; the owner's CNAME file is NOT copied.
 const fs = require('fs');
@@ -26,12 +28,14 @@ const siteUrl = (arg('site-url') || process.env.SITE_URL || '').replace(/\/+$/, 
 const wa = (arg('wa') || process.env.WA_NUMBER || '').replace(/\D/g, '');
 const contactUrl = arg('contact-url') || process.env.CONTACT_URL || '';
 const indexable = process.argv.includes('--index') || process.env.INDEX === '1';
+const gsc = (arg('gsc-verification') || process.env.GSC_VERIFICATION || '').trim();
 
 const fail = (msg) => { console.error(`build-variant: ${msg}`); process.exit(1); };
 if (!/^https:\/\/[^/\s]+(\/[^\s]*)?$/.test(siteUrl)) fail('--site-url must be an https URL, e.g. https://your-site.pages.dev');
 if (siteUrl === OWNER_URL) fail('--site-url must not be the product owner\'s domain');
 if (!wa && !contactUrl) fail('give your own contact: --wa=62812xxxxxxx or --contact-url=mailto:you@example.com');
 if (wa === OWNER_WA) fail('--wa must not be the product owner\'s number');
+if (gsc && !/^[A-Za-z0-9_-]{20,}$/.test(gsc)) fail('--gsc-verification must be the token only (the content="…" value of the Search Console HTML tag)');
 
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const mustReplace = (label, re, to, min) => {
@@ -60,7 +64,8 @@ const notice =
   'Versi uji untuk tugas kuliah (Kapita Selekta RPLD, UGM) — bukan situs resmi PBBSmart!. ' +
   `<a href="${OWNER_URL}/" rel="noopener" style="color:#7ee2a8;text-decoration:underline">Situs resmi</a></div>\n`;
 mustReplace('</body>', /<\/body>/, `${notice}</body>`, 1);
-mustReplace('</head>', /<\/head>/, '  <style>body{padding-bottom:44px}</style>\n</head>', 1);
+const gscMeta = gsc ? `  <meta name="google-site-verification" content="${gsc}" />\n` : '';
+mustReplace('</head>', /<\/head>/, `${gscMeta}  <style>body{padding-bottom:44px}</style>\n</head>`, 1);
 
 // 5. Write dist/.
 fs.rmSync(out, { recursive: true, force: true });
@@ -85,4 +90,5 @@ if (left !== 1 || leftWa !== 0) fail(`safety check failed: owner domain x${left}
 console.log(`Built dist/ for ${siteUrl}`);
 console.log(`  indexing: ${indexable ? 'ALLOWED (index, follow + sitemap)' : 'blocked (noindex, nofollow)'}`);
 console.log(`  contact:  ${contactUrl || `https://wa.me/${wa}`}`);
+console.log(`  search console verification tag: ${gsc ? 'added' : 'not added'}`);
 console.log('  notice:   visible "test version" bar added; owner CNAME not copied');
