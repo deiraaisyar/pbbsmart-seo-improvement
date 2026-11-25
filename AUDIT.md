@@ -147,13 +147,21 @@ The lecturer's stated aim is that the page appears on Google's first page. A lit
 
 The fixed six-query set from the proposal is kept. Extra candidate queries ("SISMIOP berbasis web", "aplikasi PBB dan SISMIOP") go in a separate list and are reported separately. Draft success criterion per query–engine–device: top-10 organic result in at least 4 of 6 standardised observations over the last two weeks of the window, compared with the baseline sessions; secondary: Search Console average position and impressions, only if access is granted.
 
+### Brand-name observation (2026-11-26, manual, one observation)
+Query "PBBSmart" on Google Indonesia (`hl=id&gl=id&pws=0`), observed by a group member in a Chrome window. Caveats: not confirmed to be a logged-out private window; Google displayed the location as Sleman, so results may be personalised or local; a single observation, not a trend.
+
+- Google rewrote the query: "Ini adalah hasil untuk *PBB Smart*. Atau telusuri PBBSmart". The rewrite seen in the 25 Nov baseline is confirmed.
+- The top organic results visible on screen were other regional-government services: Jogja Smart Service (jss.jogjakota.go.id), SMARTPBB Tarakan (smartpbb.tarakankota.go.id) and SMART-PBB Bangka Selatan (pbb.bangkaselatankab.go.id). Google's AI summary described "SMART PBB" as a PBB-P2 information and payment service used by several regional governments. The product's own page was not among the results visible in the screenshot (the baseline recorded it as outside the top 10).
+- Interpretation (inference, not proof): the problem is probably not only a typo. "Smart PBB" is already a generic or shared name used by several government services, so Google has little reason to treat "PBBSmart" as a distinct brand. Choosing between "PBBSmart" and "PBB Smart" is therefore unlikely to fix it on its own; a distinguishing element attached to the brand (for example the company name Technosmart, consistently on the page, in `Organization` markup and in third-party mentions) is a better hypothesis. The product owner decides the name.
+- Follow-up tests (not done): repeat in a logged-out private window and record both; search `"PBBSmart"` in quotes (if the page appears only with quotes, the page is known and the issue is query rewriting; if it does not appear either way, the issue is authority/indexing); repeat for "PBBSmart Technosmart" and record the result of each.
+
 ### Confounders to record
 - Google core updates: November 2026 (reported finished about 24 Nov, medium confidence, from summaries of Google's status dashboard) and a December 2026 core update announced in advance. The 25 Nov baseline was taken right after the November update, so repeat the baseline a few days later and log update dates next to results.
 - Personalisation and location; index lag (days to weeks, Google gives hours to months for effects); a copy hosted on another domain cannot be compared on ranking with the official domain (domain age and authority).
 
 ### New open items (not done)
 - Ask the product owner for Search Console and Bing Webmaster access.
-- Test and record whether Google shows "Showing results for PBB Smart" when searching "PBBSmart"; decide the official spelling.
+- ~~Test whether Google shows "Showing results for PBB Smart"~~ — yes, observed 2026-11-26 (see "Brand-name observation"); still to repeat logged-out and with quotes. Decide the official spelling and a distinguishing element (for example the company name) with the product owner.
 - Add `WebSite` (`name`, `alternateName`) and `Organization` (`sameAs`) markup on the homepage once the spelling and profile URLs are decided; not implemented yet.
 - Audit unverifiable claims (C01–C03 in `docs/claim-register.md`).
 - Repeat the search baseline after the core update has settled.
