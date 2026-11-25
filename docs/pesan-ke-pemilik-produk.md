@@ -19,9 +19,9 @@ Jika sampai **[tanggal tenggat]** belum ada data pendukung, kami akan menghapus 
 
 **3. Nomor WhatsApp untuk tombol "Jadwalkan Demo".** Saat ini semua tombol mengarah ke +62 818-269-291 dengan pesan "Halo Bapak Chairul, saya ingin menjadwalkan demo PBBSmart!." Apakah nomor dan pesan ini sudah tepat?
 
-**4. Kalimat judul utama dan FAQ.** Judul utama kami ubah menjadi "PBBSmart!: Sistem Pengelolaan PBB-P2 untuk Bapenda". Mohon persetujuan untuk kalimat ini dan untuk isi FAQ di halaman (apakah jawabannya sesuai dengan kemampuan produk saat ini).
+**4. Kalimat judul utama dan FAQ.** Judul utama kami ubah menjadi "PBBSmart!: Sistem Pengelolaan PBB-P2 untuk Bapenda". Mohon persetujuan untuk kalimat ini dan untuk isi FAQ di halaman (apakah jawabannya sesuai dengan kemampuan produk saat ini). Markup FAQ untuk mesin pencari sudah kami samakan dengan 6 pertanyaan yang tampil di halaman, sehingga persetujuan Bapak/Ibu atas isi FAQ juga berlaku untuk markup tersebut.
 
-**5. Publikasi.** Kode ada di branch `version-1.1` pada repositori [link repositori]. Bagaimana cara yang Bapak/Ibu inginkan untuk memasangnya ke pbb.technosmart.id:
+**5. Publikasi.** Kode ada di branch `version-1` pada repositori [link repositori] (repositori privat; kami akan menambahkan Bapak/Ibu sebagai pengakses jika diperlukan). Bagaimana cara yang Bapak/Ibu inginkan untuk memasangnya ke pbb.technosmart.id:
 - (a) Bapak/Ibu yang menggabungkan dan memasang perubahannya, atau
 - (b) kami ditambahkan sebagai collaborator di `technosmart-id/pbb-landing`?
 
