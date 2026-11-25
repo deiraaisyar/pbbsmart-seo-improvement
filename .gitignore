@@ -11,3 +11,4 @@ Thumbs.db
 
 # deps
 node_modules/
+dist/

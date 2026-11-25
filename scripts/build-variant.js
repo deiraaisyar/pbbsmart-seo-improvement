@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+// Builds a deployable TEST VARIANT of the page into dist/ for hosting on your own (free) host,
+// without pointing at the product owner's domain or WhatsApp number.
+//
+// Required:
+//   --site-url=https://your-site.pages.dev     (or env SITE_URL)   canonical/OG/sitemap base URL
+//   --wa=62812xxxxxxx                          (or env WA_NUMBER)  your own WhatsApp number, digits only
+//   or --contact-url=mailto:you@example.com    (or env CONTACT_URL) any other contact link
+// Optional:
+//   --index          allow search engines to index the variant (default: noindex, nofollow)
+//
+// Always applied: a visible "test version, not the official site" notice; the owner's CNAME file is NOT copied.
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const out = path.join(root, 'dist');
+const OWNER_URL = 'https://pbb.technosmart.id';
+const OWNER_WA = '62818269291';
+
+const arg = (name) => {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3) : undefined;
+};
+const siteUrl = (arg('site-url') || process.env.SITE_URL || '').replace(/\/+$/, '');
+const wa = (arg('wa') || process.env.WA_NUMBER || '').replace(/\D/g, '');
+const contactUrl = arg('contact-url') || process.env.CONTACT_URL || '';
+const indexable = process.argv.includes('--index') || process.env.INDEX === '1';
+
+const fail = (msg) => { console.error(`build-variant: ${msg}`); process.exit(1); };
+if (!/^https:\/\/[^/\s]+(\/[^\s]*)?$/.test(siteUrl)) fail('--site-url must be an https URL, e.g. https://your-site.pages.dev');
+if (siteUrl === OWNER_URL) fail('--site-url must not be the product owner\'s domain');
+if (!wa && !contactUrl) fail('give your own contact: --wa=62812xxxxxxx or --contact-url=mailto:you@example.com');
+if (wa === OWNER_WA) fail('--wa must not be the product owner\'s number');
+
+let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const mustReplace = (label, re, to, min) => {
+  const n = (html.match(re) || []).length;
+  if (n < min) fail(`expected at least ${min} match(es) for ${label}, found ${n}`);
+  html = html.replace(re, to);
+};
+
+// 1. Contact links (demo buttons): replace the owner's WhatsApp link.
+const waLink = /https:\/\/wa\.me\/62818269291\?text=[^"]*/g;
+const text = encodeURIComponent('Halo, saya ingin menjadwalkan demo PBBSmart! (versi uji tugas kuliah).');
+mustReplace('WhatsApp links', waLink, (contactUrl || `https://wa.me/${wa}?text=${text}`).replace(/&/g, '&amp;'), 4);
+
+// 2. Own URLs (canonical, og:url, og:image, twitter:*, JSON-LD).
+html = html.split(OWNER_URL).join(siteUrl);
+
+// 3. Robots meta.
+if (!indexable) {
+  mustReplace('robots meta', /<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex, nofollow"', 1);
+}
+
+// 4. Visible notice + room for it above the footer.
+const notice =
+  '\n  <div role="note" style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#16222f;color:#f5f1e6;' +
+  "font:600 12px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;padding:8px 12px;text-align:center\">" +
+  'Versi uji untuk tugas kuliah (Kapita Selekta RPLD, UGM) — bukan situs resmi PBBSmart!. ' +
+  `<a href="${OWNER_URL}/" rel="noopener" style="color:#7ee2a8;text-decoration:underline">Situs resmi</a></div>\n`;
+mustReplace('</body>', /<\/body>/, `${notice}</body>`, 1);
+mustReplace('</head>', /<\/head>/, '  <style>body{padding-bottom:44px}</style>\n</head>', 1);
+
+// 5. Write dist/.
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(path.join(out, 'index.html'), html);
+fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+const today = new Date().toISOString().slice(0, 10);
+if (indexable) {
+  fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+  fs.writeFileSync(path.join(out, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${siteUrl}/</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n</urlset>\n`);
+} else {
+  // Keep robots.txt permissive so crawlers can read the noindex meta tag; no sitemap in noindex mode.
+  fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+}
+
+// 6. Safety check: the owner's domain/number must only remain in the notice link.
+const left = (fs.readFileSync(path.join(out, 'index.html'), 'utf8').match(new RegExp(OWNER_URL.replace(/\./g, '\\.'), 'g')) || []).length;
+const leftWa = (html.match(new RegExp(OWNER_WA, 'g')) || []).length;
+if (left !== 1 || leftWa !== 0) fail(`safety check failed: owner domain x${left} (expected 1), owner number x${leftWa} (expected 0)`);
+
+console.log(`Built dist/ for ${siteUrl}`);
+console.log(`  indexing: ${indexable ? 'ALLOWED (index, follow + sitemap)' : 'blocked (noindex, nofollow)'}`);
+console.log(`  contact:  ${contactUrl || `https://wa.me/${wa}`}`);
+console.log('  notice:   visible "test version" bar added; owner CNAME not copied');

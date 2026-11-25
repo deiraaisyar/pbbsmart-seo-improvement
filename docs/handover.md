@@ -22,6 +22,7 @@ Deliverable from proposal Table 1.1 ("A maintenance and monitoring handover"). O
 | Search baseline (before publication) | `docs/search-baseline-2026-11-25.csv` |
 | User-test kit | `docs/user-test-kit.md` |
 | Message to product owner (draft) | `docs/pesan-ke-pemilik-produk.md` |
+| Test variant for own hosting | `scripts/build-variant.js`, `docs/deploy-test-variant.md` |
 | Raw Lighthouse JSON | Not committed. Re-run with the commands in section 4 |
 
 Versions: tag `v0-baseline` = original page; branch `version-1` = revised page.
