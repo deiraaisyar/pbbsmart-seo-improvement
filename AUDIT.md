@@ -123,6 +123,41 @@ Reading: Google returns the homepage at position 1 for "modernisasi SISMIOP", so
 
 Google Trends (Related queries → Rising) could not be collected: the Explore page did not load its widgets in the automated browser. To be done by hand.
 
+## Plan revision after an evidence review (2026-11-26)
+
+The lecturer's stated aim is that the page appears on Google's first page. A literature and documentation review (`docs/seo-first-page-research.md`; five strands, with its own list of weak or unverified sources) was done to check whether the proposal's methods are the strongest available. The proposal remains a guide, not a constraint; the deviations below are recorded with their reason.
+
+### Changes from the proposal
+| Proposal | Revision | Reason (see the review for source type and confidence) |
+|---|---|---|
+| Fix on-page / technical issues (A01–A11) as the main lever | Keep, but treat as prerequisites. Add: confirm indexing and Google's chosen canonical; test how Google handles the name ("PBBSmart" vs "PBB Smart"); one official spelling used everywhere | Google documents these as basics with small ranking effect. Baseline: Bing ranks the page 1 for most queries, Google only for "modernisasi SISMIOP", which points at entity/authority rather than markup (inference, testable) |
+| No off-page work | Add white-hat off-page work: visible links between technosmart.id and the subdomain, consistent profiles, a few editorial mentions (no paid links) | Links are a documented ranking input; correlations in third-party studies are weak and the number needed is unsourced |
+| Supporting pages optional (P2) | Stay optional. Only if there is original content per intent | No causal evidence either way for one vs several pages; doorway/scaled-content risk is real |
+| Before/after comparison of the six queries | Quasi-experiment: about 2 weeks before and 6 weeks after, control queries on the same page, difference-in-differences; CausalImpact only if impressions suffice | Plain before/after cannot separate updates, seasonality and concurrent changes; page-level split tests need many similar pages |
+| Success = observed first-page appearances | Success criteria written down **before** post-publication data (draft below); wording "consistent with", not "proves" | Single page, single domain, mixed bundle of changes |
+| Structured data (A04) | Keep the corrected JSON-LD. Do not expect ranking or rich-result benefit from FAQPage; do not add SoftwareApplication ratings without real reviews | FAQ rich results restricted/ended; SoftwareApplication rich result needs ratings or reviews |
+
+### Tiered targets (draft, group to confirm before the first post-publication observation)
+| Tier | Queries | Expectation within 8 weeks |
+|---|---|---|
+| T1 branded | PBBSmart; PBBSmart Technosmart | Achievable if the spelling rewrite is resolved |
+| T2 narrow | modernisasi SISMIOP (already position 1 on Google, used as a stability check) | Maintain |
+| T3 medium | aplikasi PBB untuk Bapenda; pengelolaan piutang PBB | Possible, not expected |
+| T4 generic | sistem informasi PBB-P2 | Not expected within 8 weeks |
+
+The fixed six-query set from the proposal is kept. Extra candidate queries ("SISMIOP berbasis web", "aplikasi PBB dan SISMIOP") go in a separate list and are reported separately. Draft success criterion per query–engine–device: top-10 organic result in at least 4 of 6 standardised observations over the last two weeks of the window, compared with the baseline sessions; secondary: Search Console average position and impressions, only if access is granted.
+
+### Confounders to record
+- Google core updates: November 2026 (reported finished about 24 Nov, medium confidence, from summaries of Google's status dashboard) and a December 2026 core update announced in advance. The 25 Nov baseline was taken right after the November update, so repeat the baseline a few days later and log update dates next to results.
+- Personalisation and location; index lag (days to weeks, Google gives hours to months for effects); a copy hosted on another domain cannot be compared on ranking with the official domain (domain age and authority).
+
+### New open items (not done)
+- Ask the product owner for Search Console and Bing Webmaster access.
+- Test and record whether Google shows "Showing results for PBB Smart" when searching "PBBSmart"; decide the official spelling.
+- Add `WebSite` (`name`, `alternateName`) and `Organization` (`sameAs`) markup on the homepage once the spelling and profile URLs are decided; not implemented yet.
+- Audit unverifiable claims (C01–C03 in `docs/claim-register.md`).
+- Repeat the search baseline after the core update has settled.
+
 ## Rebuild
 ```bash
 npm ci
