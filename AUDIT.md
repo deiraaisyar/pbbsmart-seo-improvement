@@ -62,10 +62,11 @@ Committed on branch `version-1` after the first-pass commits (d591ca7, f030fc9).
 |---|---|---|
 | A12 | Primary "Jadwalkan Demo" buttons use a new `on-green` text colour: white in light mode, near-black in dark mode | White on the dark-mode green (#46d98a) was 1.81:1 (Lighthouse `color-contrast`) |
 | A12 | Pulse animation moved from the whole "Ilustrasi" badge to its dot only | The fading label dropped to 3.7:1 and an informative label should not blink |
-| A12 | Coordinate ticks and footer tagline use `text-muted` instead of `text-muted/70`; light-mode `--c-muted` darkened from 108 118 130 to 96 105 117 | 10 px text was 3.5:1 (dark) and about 4.1:1 (light); now ≥ 4.5:1 |
+| A12 | Coordinate ticks and footer tagline use `text-muted` instead of `text-muted/70`; light-mode `--c-muted` darkened from 108 118 130 to 96 105 117 | 10 px text was 3.5:1 (dark) and about 4.1:1 (light). The first light-mode value (96 105 117) reached only 4.47:1 on `paper-2`; corrected in A16 |
 | A13 | `aria-label` on the two `<select>` elements in the dashboard mock-up | Lighthouse `select-name` |
 | A14 | Added `assets/favicon.svg` and `<link rel="icon">` | `/favicon.ico` 404 caused `errors-in-console` |
 | A15 | Fraunces (display font) loaded in its own stylesheet with `display=optional`; body fonts keep `display=swap` | Desktop CLS came from the hero heading reflowing when Fraunces swapped in |
+| A16 | Light-mode `--c-muted` darkened again, 96 105 117 → 88 97 109; "Ilustrasi" badge text uses `text-green-deep dark:text-green` | Independent re-check of A12 still failed `color-contrast` in light mode: muted text on `paper-2` was 4.46:1 and the badge 4.25:1 (needs 4.5:1). Now 5.04:1 and 6.61:1 |
 
 ### Lighthouse, Version 1 vs Version 1.1 (same machine, same session)
 Lighthouse 13.6.0, headless Chrome, 5 runs per cell, median (range), both versions on local `http-server` (ports 8082 / 8081). This machine is slower than the one used for the table above, so compare rows within this table only.
@@ -77,7 +78,21 @@ Lighthouse 13.6.0, headless Chrome, 5 runs per cell, median (range), both versio
 | Mobile | V1 | 81 (79–82) | 90 | 96 | 100 | 4369 (4182–4443) | 0.064 (0.058–0.065) |
 | Mobile | V1.1 | 81 (77–84) | 100 | 100 | 100 | 4383 (3965–4565) | 0 (0–0) |
 
-No failing accessibility, best-practice or SEO audits remain in Version 1.1 (all 10 runs).
+### Independent re-check and correction (A16)
+A second machine re-measured V1 (`f030fc9`), V1.1 (`b41fbeb`) and V1.2 (A16 fix), 5 runs per cell, interleaved, median (range). Accessibility 100 for V1.1 was **not** reproduced: `color-contrast` still failed in all 10 runs (accessibility 96) on light-mode muted text (4.46:1) and the "Ilustrasi" badge (4.25:1). A16 fixes both.
+
+| Preset | Version | Performance | Accessibility | Best practices | SEO | LCP (ms) | CLS | Failing audits |
+|---|---|---|---|---|---|---|---|---|
+| Desktop | V1 | 97 (96–97) | 90 | 96 | 100 | 1089 | 0.066 (0.066–0.083) | color-contrast, select-name, errors-in-console |
+| Desktop | V1.1 | 98 (97–98) | 96 | 100 | 100 | 1094 | 0.000 | color-contrast |
+| Desktop | V1.2 | 98 (97–99) | **100** (5/5 runs) | 100 | 100 | 1100 | 0.000 | none |
+| Mobile | V1 | 87 (86–91) | 90 | 96 | 100 | 3920 | 0.000 | color-contrast, select-name, errors-in-console |
+| Mobile | V1.1 | 90 (85–91) | 96 | 100 | 100 | 3531 | 0.000 | color-contrast |
+| Mobile | V1.2 | 87 (87–92) | **100** (5/5 runs) | 100 | 100 | 3926 | 0.000 | none |
+
+Mobile performance varies by about ±3 points between sessions (V1.2 differs from V1.1 only by two colours), so treat the mobile difference between V1.1 and V1.2 as noise. Lab data, light colour scheme, local server; Nu HTML Checker still 0 errors.
+
+Reported on the first machine: no failing accessibility, best-practice or SEO audits in Version 1.1 (all 10 runs). **Corrected:** a second machine still saw `color-contrast` failing in V1.1; fixed in A16, see "Independent re-check and correction" above.
 
 ### Verification cases run on Version 1.1 (local server)
 | ID | Result | Evidence |
