@@ -16,18 +16,18 @@
     })();
   </script>
   <meta name="description"
-    content="Aplikasi web pengelolaan PBB-P2 untuk Bapenda: pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, dan pemantauan pembayaran." />
+    content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="PBBSmart!" />
+  <meta name="author" content="Technosmart" />
   <meta name="theme-color" content="#16222f" />
-  <title>PBBSmart! — Aplikasi Pengelolaan PBB-P2 &amp; SISMIOP untuk Bapenda</title>
+  <title>PBBSmart! oleh Technosmart — Aplikasi PBB-P2 &amp; SISMIOP untuk Bapenda</title>
   <link rel="canonical" href="https://pbb.technosmart.id/" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pbb.technosmart.id/" />
-  <meta property="og:title" content="PBBSmart! — Aplikasi Pengelolaan PBB-P2 &amp; SISMIOP untuk Bapenda" />
-  <meta property="og:description" content="Aplikasi web pengelolaan PBB-P2 untuk Bapenda: pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, dan pemantauan pembayaran." />
+  <meta property="og:title" content="PBBSmart! oleh Technosmart — Aplikasi PBB-P2 &amp; SISMIOP untuk Bapenda" />
+  <meta property="og:description" content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
   <meta property="og:image" content="https://pbb.technosmart.id/assets/peta-bidang-1200.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="800" />
@@ -38,8 +38,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://pbb.technosmart.id/" />
-  <meta name="twitter:title" content="PBBSmart! — Aplikasi Pengelolaan PBB-P2 &amp; SISMIOP untuk Bapenda" />
-  <meta name="twitter:description" content="Aplikasi web pengelolaan PBB-P2 untuk Bapenda: pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, dan pemantauan pembayaran." />
+  <meta name="twitter:title" content="PBBSmart! oleh Technosmart — Aplikasi PBB-P2 &amp; SISMIOP untuk Bapenda" />
+  <meta name="twitter:description" content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
   <meta name="twitter:image" content="https://pbb.technosmart.id/assets/peta-bidang-1200.jpg" />
   <meta name="twitter:image:alt" content="Ilustrasi peta bidang tanah dan Zona Nilai Tanah pada PBBSmart!" />
 
@@ -50,6 +50,7 @@
     "@type": "SoftwareApplication",
     "name": "PBBSmart!",
     "alternateName": "PBBSmart",
+    "author": { "@type": "Organization", "name": "Technosmart", "url": "https://technosmart.id/" },
     "operatingSystem": "Web",
     "applicationCategory": "BusinessApplication",
     "description": "Aplikasi web untuk pengelolaan Pajak Bumi dan Bangunan Perdesaan dan Perkotaan (PBB-P2) bagi Bapenda: pemetaan spasial, Zona Nilai Tanah (ZNT), penilaian massal NJOP, e-SPPT, dan rekonsiliasi pembayaran bank.",
@@ -70,7 +71,17 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "PBBSmart!",
-    "url": "https://pbb.technosmart.id/"
+    "alternateName": ["PBBSmart", "PBB Smart"],
+    "url": "https://pbb.technosmart.id/",
+    "publisher": { "@type": "Organization", "name": "Technosmart", "url": "https://technosmart.id/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Technosmart",
+    "url": "https://technosmart.id/"
   }
   </script>
   <script type="application/ld+json">
@@ -938,6 +949,77 @@
     </section>
 
     <!-- ============================================================
+           PANDUAN: ISTILAH PBB-P2 DAN ALUR KERJA BAPENDA
+           TODO(owner): konfirmasi bahwa PBBSmart! dikembangkan oleh Technosmart
+           ============================================================ -->
+    <section id="panduan" class="relative overflow-hidden border-t border-line/70 bg-paper-2 py-24">
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll mx-auto max-w-2xl text-center">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-600 uppercase tracking-[0.2em] text-rust">
+            <svg class="h-4 w-4">
+              <use href="#i-layers" />
+            </svg>
+            Panduan · Istilah &amp; Alur Kerja
+          </div>
+          <h2 class="mt-5 font-display text-3xl font-700 text-balance sm:text-[2.6rem]">
+            Memahami PBB-P2 dan SISMIOP: istilah dan alur kerja Bapenda
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-soft">
+            PBBSmart! oleh Technosmart membantu Bapenda mengelola PBB-P2 dari pendataan sampai penagihan. Ringkasan istilah dan alur kerjanya ada di bawah ini.
+          </p>
+        </div>
+
+        <h3 class="mt-14 font-display text-xl font-700 text-ink">Istilah penting dalam pengelolaan PBB-P2</h3>
+        <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
+            <dt class="font-display text-base font-700 text-ink">PBB-P2</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Pajak Bumi dan Bangunan Perdesaan dan Perkotaan: pajak atas bumi dan/atau bangunan di wilayah perdesaan dan perkotaan yang dikelola pemerintah kabupaten/kota melalui Bapenda.</dd>
+          </div>
+          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
+            <dt class="font-display text-base font-700 text-ink">SISMIOP</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Sistem Manajemen Informasi Objek Pajak: sistem pengelolaan data objek pajak PBB yang lama dipakai di daerah. PBBSmart! memindahkannya ke aplikasi web modern.</dd>
+          </div>
+          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
+            <dt class="font-display text-base font-700 text-ink">NOP</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Nomor Objek Pajak: nomor identitas setiap objek pajak (bidang tanah dan bangunan).</dd>
+          </div>
+          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
+            <dt class="font-display text-base font-700 text-ink">SPPT dan e-SPPT</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Surat Pemberitahuan Pajak Terutang, yaitu pemberitahuan besaran pajak yang harus dibayar. e-SPPT adalah versi elektroniknya.</dd>
+          </div>
+          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
+            <dt class="font-display text-base font-700 text-ink">NJOP</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Nilai Jual Objek Pajak: nilai objek pajak yang menjadi salah satu dasar penghitungan PBB-P2.</dd>
+          </div>
+          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
+            <dt class="font-display text-base font-700 text-ink">ZNT</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Zona Nilai Tanah: pengelompokan wilayah dengan nilai tanah yang relatif sama, dipakai sebagai acuan penilaian.</dd>
+          </div>
+          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
+            <dt class="font-display text-base font-700 text-ink">Penilaian massal dan individual</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Penilaian massal menilai banyak objek pajak sekaligus. Penilaian individual dipakai untuk objek yang butuh penilaian tersendiri, misalnya Obyek Pajak Karakteristik Khusus.</dd>
+          </div>
+          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
+            <dt class="font-display text-base font-700 text-ink">Piutang PBB</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Pajak yang sudah ditetapkan tetapi belum dibayar (tunggakan), yang perlu dipantau dan ditagih Bapenda.</dd>
+          </div>
+        </dl>
+
+        <h3 class="mt-14 font-display text-xl font-700 text-ink">Alur kerja PBB-P2 di Bapenda</h3>
+        <ol class="mt-6 space-y-4">
+          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Pendataan dan pemetaan objek pajak.</strong> Data objek pajak dikumpulkan dan dipetakan secara spasial (SIG).</li>
+          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Penilaian.</strong> Zona Nilai Tanah ditetapkan dan penilaian massal atau individual dijalankan.</li>
+          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Penerbitan e-SPPT.</strong> Ketetapan pajak diterbitkan dan didistribusikan dalam bentuk e-SPPT.</li>
+          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Pembayaran dan rekonsiliasi.</strong> Pembayaran dari bank dan kanal pembayaran direkonsiliasi dengan data ketetapan.</li>
+          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Penagihan piutang.</strong> Tunggakan dipetakan menurut umur dan ditindaklanjuti, termasuk pembersihan data NOP ganda atau tidak valid.</li>
+        </ol>
+        <p class="mt-8 text-center text-sm text-ink-soft">
+          Ingin melihat tiap langkah di aplikasi? <a href="#kontak" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Jadwalkan demo</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
            FAQ & KNOWLEDGE BASE (SEO RICH SNIPPETS)
            ============================================================ -->
     <section id="faq" class="relative overflow-hidden py-24">
@@ -1102,13 +1184,14 @@
           <a href="#piutang" class="transition-colors hover:text-ink">Pemutakhiran Data</a>
           <a href="#fitur" class="transition-colors hover:text-ink">Modul Inti</a>
           <a href="#ekosistem" class="transition-colors hover:text-ink">Ekosistem</a>
+          <a href="#panduan" class="transition-colors hover:text-ink">Istilah PBB-P2</a>
           <a href="#faq" class="transition-colors hover:text-ink">FAQ &amp; Inovasi</a>
           <a href="#kontak" class="transition-colors hover:text-ink">Kontak</a>
         </nav>
       </div>
       <div
         class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line/70 pt-6 text-center md:flex-row md:text-left">
-        <p class="text-xs text-muted">&copy; <span id="year">2026</span> PBBSmart! · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
+        <p class="text-xs text-muted">&copy; <span id="year">2026</span> PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
         <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Teknologi Pengelolaan PBB Bapenda Modern · Web-Based</p>
       </div>
     </div>
