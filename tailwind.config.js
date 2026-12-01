@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // main.js toggles utility classes at runtime, so it must be scanned too.
-  content: ['./index.html', './src/main.js'],
+  content: ['./index.html', './istilah-pbb-p2/index.html', './alur-kerja-pbb-p2/index.html', './src/main.js'],
   darkMode: 'class',
   theme: {
     extend: {
