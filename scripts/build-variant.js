@@ -71,7 +71,7 @@ mustReplace('</body>', /<\/body>/, `${notice}</body>`, 1);
 const gscMeta = gsc ? `  <meta name="google-site-verification" content="${gsc}" />\n` : '';
 mustReplace('</head>', /<\/head>/, `${gscMeta}  <style>body{padding-bottom:44px}</style>\n</head>`, 1);
 
-const extraDirs = ['istilah-pbb-p2', 'alur-kerja-pbb-p2'].filter((d) => fs.existsSync(path.join(root, d, 'index.html')));
+const extraDirs = JSON.parse(fs.readFileSync(path.join(__dirname, 'pages.json'), 'utf8')).filter((d) => fs.existsSync(path.join(root, d, 'index.html')));
 // 5. Write dist/.
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
