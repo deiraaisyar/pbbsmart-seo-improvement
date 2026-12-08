@@ -20,13 +20,13 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Technosmart" />
   <meta name="theme-color" content="#16222f" />
-  <title>PBBSmart! oleh Technosmart — Aplikasi PBB-P2 &amp; SISMIOP untuk Bapenda</title>
+  <title>PBBSmart! (PBB Smart) — Aplikasi PBB-P2 untuk Bapenda</title>
   <link rel="canonical" href="https://pbb.technosmart.id/" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pbb.technosmart.id/" />
-  <meta property="og:title" content="PBBSmart! oleh Technosmart — Aplikasi PBB-P2 &amp; SISMIOP untuk Bapenda" />
+  <meta property="og:title" content="PBBSmart! (PBB Smart) — Aplikasi PBB-P2 untuk Bapenda" />
   <meta property="og:description" content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
   <meta property="og:image" content="https://pbb.technosmart.id/assets/peta-bidang-1200.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -38,7 +38,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://pbb.technosmart.id/" />
-  <meta name="twitter:title" content="PBBSmart! oleh Technosmart — Aplikasi PBB-P2 &amp; SISMIOP untuk Bapenda" />
+  <meta name="twitter:title" content="PBBSmart! (PBB Smart) — Aplikasi PBB-P2 untuk Bapenda" />
   <meta name="twitter:description" content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
   <meta name="twitter:image" content="https://pbb.technosmart.id/assets/peta-bidang-1200.jpg" />
   <meta name="twitter:image:alt" content="Ilustrasi peta bidang tanah dan Zona Nilai Tanah pada PBBSmart!" />
@@ -135,6 +135,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Tentu. PBBSmart! mengusung arsitektur API terbuka yang aman untuk integrasi Host-to-Host (H2H) dengan Bank BPD, Bank Himbara, QRIS, e-commerce, dan payment point untuk pelunasan seketika (H+0). Sistem juga siap disinkronkan dengan data bidang Kementerian ATR/BPN serta sistem e-BPHTB daerah untuk validasi sertifikasi dan transaksi tanah."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apa itu PBB Smart?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PBB Smart adalah cara lain menulis PBBSmart!, aplikasi web dari Technosmart untuk pengelolaan PBB-P2 di Bapenda. Cakupannya pendataan dan pemetaan objek pajak, penilaian NJOP, e-SPPT, pemantauan pembayaran, dan pengelolaan piutang. Untuk cek tagihan PBB, gunakan kanal resmi Bapenda daerah Anda."
         }
       }
     ]
@@ -288,20 +296,22 @@
         </a>
 
         <!-- desktop links -->
-        <div class="hidden items-center gap-8 md:flex">
+        <div class="hidden items-center gap-5 lg:flex xl:gap-8">
           <a href="#piutang"
             class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Pemutakhiran</a>
           <a href="#fitur" class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Modul
             Inti</a>
           <a href="#ekosistem"
             class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Ekosistem</a>
+          <a href="#panduan"
+            class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Panduan</a>
           <a href="#faq"
             class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">FAQ &amp; Inovasi</a>
           <a href="#kontak" class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Kontak</a>
         </div>
 
         <!-- desktop cta -->
-        <div class="hidden items-center gap-3 md:flex">
+        <div class="hidden items-center gap-3 lg:flex">
           <button id="theme-toggle" type="button" aria-label="Ganti tema terang/gelap"
             class="flex items-center gap-1.5 rounded-full border border-line-strong bg-card px-2.5 py-2.5 text-xs font-600 text-ink-soft transition-all hover:text-ink hover:border-green/50">
             <!-- Sun Icon (visible in dark mode) -->
@@ -335,7 +345,7 @@
 
         <!-- mobile toggle -->
         <button id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu"
-          class="grid h-10 w-10 place-items-center rounded-lg border border-line-strong/60 bg-card md:hidden">
+          class="grid h-10 w-10 place-items-center rounded-lg border border-line-strong/60 bg-card lg:hidden">
           <svg class="h-5 w-5 text-ink">
             <use href="#i-menu" />
           </svg>
@@ -344,7 +354,7 @@
     </div>
 
     <!-- mobile panel -->
-    <div id="mobile-menu" class="hidden border-t border-line/70 bg-paper/95 backdrop-blur-md md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-line/70 bg-paper/95 backdrop-blur-md lg:hidden">
       <div class="space-y-1 px-4 py-4">
         <a href="#piutang"
           class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">Pemutakhiran
@@ -354,6 +364,8 @@
           Inti</a>
         <a href="#ekosistem"
           class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">Ekosistem</a>
+        <a href="#panduan"
+          class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">Panduan</a>
         <a href="#faq"
           class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">FAQ &amp; Inovasi</a>
         <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21."
@@ -407,7 +419,7 @@
 
           <p class="reveal mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-soft lg:mx-0"
             style="animation-delay: 0.16s">
-            Pelajari dukungan PBBSmart! untuk pendataan objek pajak, pemetaan, penilaian, dan pemantauan pembayaran PBB-P2. Jadwalkan demo untuk membahas kebutuhan pengelolaan pajak daerah Anda.
+            PBBSmart!, atau PBB Smart, adalah aplikasi web dari Technosmart untuk pendataan objek pajak, pemetaan, penilaian, dan pemantauan pembayaran PBB-P2. Jadwalkan demo untuk membahas kebutuhan pengelolaan pajak daerah Anda.
           </p>
 
           <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start"
@@ -948,10 +960,6 @@
       </div>
     </section>
 
-    <!-- ============================================================
-           PANDUAN: ISTILAH PBB-P2 DAN ALUR KERJA BAPENDA
-           TODO(owner): konfirmasi bahwa PBBSmart! dikembangkan oleh Technosmart
-           ============================================================ -->
     <section id="panduan" class="relative overflow-hidden border-t border-line/70 bg-paper-2 py-24">
       <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div class="reveal-on-scroll mx-auto max-w-2xl text-center">
@@ -1014,7 +1022,7 @@
           <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Penagihan piutang.</strong> Tunggakan dipetakan menurut umur dan ditindaklanjuti, termasuk pembersihan data NOP ganda atau tidak valid.</li>
         </ol>
         <p class="mt-8 text-center text-sm text-ink-soft">
-          Penjelasan lengkap: <a href="/istilah-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">istilah PBB-P2</a> dan <a href="/alur-kerja-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">alur kerja PBB-P2 di Bapenda</a>; juga <a href="/sismiop-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">SISMIOP adalah</a>, <a href="/nop-pbb-p2-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">NOP PBB-P2 adalah</a>, <a href="/njoptkp-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">NJOPTKP adalah</a>, dan <a href="/piutang-pbb-p2-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">piutang PBB-P2 adalah</a>.
+          Penjelasan lengkap: <a href="/istilah-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">istilah PBB-P2</a> dan <a href="/alur-kerja-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">alur kerja PBB-P2 di Bapenda</a>; pengertian <a href="/sismiop-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">SISMIOP</a>, <a href="/nop-pbb-p2-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">NOP PBB-P2</a>, <a href="/njoptkp-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">NJOPTKP</a>, dan <a href="/piutang-pbb-p2-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">piutang PBB-P2</a>. Panduan kerja: <a href="/rekonsiliasi-pembayaran-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">cara rekonsiliasi pembayaran PBB-P2</a> dan <a href="/nir-zona-nilai-tanah-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">cara menentukan NIR dan ZNT</a>.
         </p>
         <p class="mt-4 text-center text-sm text-ink-soft">
           Ingin melihat tiap langkah di aplikasi? <a href="#kontak" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Jadwalkan demo</a>.
@@ -1121,6 +1129,19 @@
               <p>Tentu. PBBSmart! mengusung arsitektur API terbuka yang aman untuk integrasi Host-to-Host (H2H) dengan Bank BPD, Bank Himbara, QRIS, e-commerce, dan payment point untuk pelunasan seketika (H+0). Sistem juga siap disinkronkan dengan data bidang Kementerian ATR/BPN serta sistem e-BPHTB daerah untuk validasi sertifikasi dan transaksi tanah.</p>
             </div>
           </details>
+
+          <!-- FAQ 7 -->
+          <details class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 transition-all hover:border-green/40 open:border-green/50 open:shadow-sm" style="transition-delay: 0.28s">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-700 text-ink">
+              <span>Apa itu PBB Smart?</span>
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong/60 bg-paper-2 text-ink transition-transform duration-300 group-open:rotate-180">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </span>
+            </summary>
+            <div class="mt-4 border-t border-line/50 pt-4 text-sm leading-relaxed text-ink-soft">
+              <p>PBB Smart adalah cara lain menulis <strong>PBBSmart!</strong>, aplikasi web dari Technosmart untuk pengelolaan PBB-P2 di Bapenda. Cakupannya pendataan dan pemetaan objek pajak, penilaian NJOP, e-SPPT, pemantauan pembayaran, dan pengelolaan piutang. Untuk cek tagihan PBB, gunakan kanal resmi Bapenda daerah Anda.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -1187,6 +1208,7 @@
           <a href="#piutang" class="transition-colors hover:text-ink">Pemutakhiran Data</a>
           <a href="#fitur" class="transition-colors hover:text-ink">Modul Inti</a>
           <a href="#ekosistem" class="transition-colors hover:text-ink">Ekosistem</a>
+          <a href="#panduan" class="transition-colors hover:text-ink">Panduan</a>
           <a href="/istilah-pbb-p2/" class="transition-colors hover:text-ink">Istilah PBB-P2</a>
           <a href="/alur-kerja-pbb-p2/" class="transition-colors hover:text-ink">Alur kerja PBB-P2</a>
           <a href="#faq" class="transition-colors hover:text-ink">FAQ &amp; Inovasi</a>
