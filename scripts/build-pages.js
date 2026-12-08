@@ -152,18 +152,11 @@ const pages = [
 fs.writeFileSync(path.join(__dirname, 'pages.json'), JSON.stringify(pages.map((p) => p.dir), null, 2) + '\n');
 
 const head = (p) => `<!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    (function () {
-      const theme = localStorage.getItem('theme');
-      const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && isSystemDark)) { document.documentElement.classList.add('dark'); }
-    })();
-  </script>
   <title>${esc(p.title)}</title>
   <meta name="description" content="${esc(p.description)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -200,115 +193,118 @@ ${p.glossary ? `  <script type="application/ld+json">
 ` : ''}  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&display=optional" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/felt.css" />
 </head>
 `;
 
 const header = `
 <body>
-  <header class="border-b border-line/70 bg-paper">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6 lg:px-8">
-      <a href="/" class="font-display text-[1.35rem] font-700 leading-none tracking-tight text-ink">PBB<span class="text-green">Smart!</span></a>
-      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-600 text-ink-soft">
-        <a href="/" class="transition-colors hover:text-ink">Beranda</a>
-        <a href="/istilah-pbb-p2/" class="transition-colors hover:text-ink">Istilah PBB-P2</a>
-        <a href="/alur-kerja-pbb-p2/" class="transition-colors hover:text-ink">Alur kerja</a>
-        <a href="${WA}" target="_blank" rel="noopener" class="rounded-lg bg-green px-3.5 py-2 text-on-green transition-colors hover:bg-green-deep">Jadwalkan Demo</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="logo" href="/">PBB<span>Smart!</span></a>
+    <nav aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/#fitur">Modul Inti</a><a href="/#panduan">Panduan</a><a href="/alur-kerja-pbb-p2/">Alur kerja</a><a href="/#faq">FAQ &amp; Inovasi</a><a class="mcta" href="${WA}" target="_blank" rel="noopener">Jadwalkan Demo</a></nav>
+    <a class="btn" href="${WA}" target="_blank" rel="noopener">Jadwalkan Demo</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
   </header>
 `;
 
 const footer = `
-  <footer class="border-t border-line/70 bg-paper-2 py-10">
-    <div class="mx-auto max-w-4xl px-4 text-center text-xs text-muted sm:px-6 lg:px-8">
-      <p>&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
-      <p class="mt-2"><a href="/" class="underline underline-offset-4 hover:text-ink">Beranda</a> · <a href="/istilah-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Istilah PBB-P2</a> · <a href="/alur-kerja-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Alur kerja PBB-P2</a></p>
-      <p class="mt-2"><a href="/sismiop-adalah/" class="underline underline-offset-4 hover:text-ink">SISMIOP adalah</a> · <a href="/nop-pbb-p2-adalah/" class="underline underline-offset-4 hover:text-ink">NOP PBB-P2 adalah</a> · <a href="/njoptkp-adalah/" class="underline underline-offset-4 hover:text-ink">NJOPTKP adalah</a> · <a href="/piutang-pbb-p2-adalah/" class="underline underline-offset-4 hover:text-ink">Piutang PBB-P2 adalah</a></p>
-      <p class="mt-2"><a href="/rekonsiliasi-pembayaran-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Rekonsiliasi pembayaran PBB-P2</a> · <a href="/nir-zona-nilai-tanah-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Cara menentukan NIR dan ZNT</a></p>
-    </div>
+  <footer class="foot">
+    <p><a href="/">Beranda</a><a href="/istilah-pbb-p2/">Istilah PBB-P2</a><a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a><a href="/sismiop-adalah/">SISMIOP adalah</a><a href="/nop-pbb-p2-adalah/">NOP PBB-P2 adalah</a><a href="/njoptkp-adalah/">NJOPTKP adalah</a><a href="/piutang-pbb-p2-adalah/">Piutang PBB-P2 adalah</a><a href="/rekonsiliasi-pembayaran-pbb-p2/">Rekonsiliasi pembayaran PBB-P2</a><a href="/nir-zona-nilai-tanah-pbb-p2/">Cara menentukan NIR dan ZNT</a></p>
+    <p style="margin-top:14px">&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
   </footer>
+  <script src="/assets/menu.js"></script>
 </body>
 
 </html>
 `;
 
 const cta = (p) => `
-      <div class="mt-14 rounded-2xl border border-line/70 bg-card p-6 text-center">
-        <p class="font-display text-lg font-700 text-ink">Ingin melihat bagaimana PBBSmart! mendukung pekerjaan Bapenda Anda?</p>
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm font-600">
-          <a href="${WA}" target="_blank" rel="noopener" class="rounded-lg bg-green px-4 py-2.5 text-on-green transition-colors hover:bg-green-deep">Jadwalkan Demo</a>
-          <a href="${p.next[0]}" class="text-green-deep underline underline-offset-4 hover:text-ink">${esc(p.next[1])}</a>
-          <a href="/#fitur" class="text-green-deep underline underline-offset-4 hover:text-ink">Modul inti PBBSmart!</a>
+      <div class="box">
+        <p>Ingin melihat bagaimana PBBSmart! mendukung pekerjaan Bapenda Anda?</p>
+        <div>
+          <a class="btn" href="${WA}" target="_blank" rel="noopener">Jadwalkan Demo</a>
+          <a href="${p.next[0]}">${esc(p.next[1])}</a>
+          <a href="/#fitur">Modul inti PBBSmart!</a>
         </div>
       </div>`;
 
 const related = (p) => `
-      <section class="mt-10">
-        <h2 class="font-display text-xl font-700 text-ink">Baca juga</h2>
-        <ul class="mt-3 list-disc space-y-1 pl-5 text-base text-ink-soft">${p.related.map(([h, t]) => `
-          <li><a href="${h}" class="text-green-deep underline underline-offset-4 hover:text-ink">${esc(t)}</a></li>`).join('')}
+      <section>
+        <h2>Baca juga</h2>
+        <ul>${p.related.map(([h, t]) => `
+          <li><a href="${h}">${esc(t)}</a></li>`).join('')}
         </ul>
       </section>`;
 
 const faqBlock = (p) => `
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Pertanyaan yang sering diajukan</h2>${p.faq.map(([q, a]) => `
-        <h3 class="mt-5 font-display text-lg font-700 text-ink">${esc(q)}</h3>
-        <p class="mt-2 text-base leading-relaxed text-ink-soft">${esc(a)}</p>`).join('')}
+      <section>
+        <h2>Pertanyaan yang sering diajukan</h2>${p.faq.map(([q, a]) => `
+        <h3>${esc(q)}</h3>
+        <p>${esc(a)}</p>`).join('')}
       </section>`;
 
 const para = (t) => `
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">${esc(t)}</p>`;
+        <p>${esc(t)}</p>`;
 const list = (tag, cls, items) => `
-        <${tag} class="mt-3 ${cls} space-y-2 pl-5 text-base leading-relaxed text-ink-soft">${items.map((i) => `
+        <${tag}>${items.map((i) => `
           <li>${esc(i)}</li>`).join('')}
         </${tag}>`;
 const richSection = (x) => `
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">${esc(x.h)}</h2>${(x.p || []).map(para).join('')}${x.ol ? list('ol', 'list-decimal', x.ol) : ''}${x.ul ? list('ul', 'list-disc', x.ul) : ''}
+      <section>
+        <h2>${esc(x.h)}</h2>${(x.p || []).map(para).join('')}${x.ol ? list('ol', 'list-decimal', x.ol) : ''}${x.ul ? list('ul', 'list-disc', x.ul) : ''}
       </section>`;
 const sources = (p) => `
-      <section class="mt-10">
-        <h2 class="font-display text-xl font-700 text-ink">Sumber</h2>
-        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-soft">${p.sources.map(([h, t]) => `
-          <li><a href="${h}" target="_blank" rel="noopener" class="text-green-deep underline underline-offset-4 hover:text-ink">${esc(t)}</a></li>`).join('')}
+      <section>
+        <h2>Sumber</h2>
+        <ul>${p.sources.map(([h, t]) => `
+          <li><a href="${h}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}
         </ul>
       </section>`;
 
 const body = (p) => {
   const main = p.sections
     ? p.sections.map((x) => { if (!Array.isArray(x)) return richSection(x); const [t, d, link] = x; return `
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">${esc(t)}</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">${esc(d)}</p>${link ? `
-        <p class="mt-2 text-sm"><a href="${link[0]}" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Selengkapnya: ${esc(link[1])}</a></p>` : ''}
+      <section>
+        <h2>${esc(t)}</h2>
+        <p>${esc(d)}</p>${link ? `
+        <p><a href="${link[0]}">Selengkapnya: ${esc(link[1])}</a></p>` : ''}
       </section>`; }).join('')
     : p.steps.map(([t, work, care, support], i) => `
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">${i + 1}. ${esc(t)}</h2>
-        <dl class="mt-4 space-y-3 text-base leading-relaxed text-ink-soft">
-          <div><dt class="font-600 text-ink">Yang dikerjakan</dt><dd>${esc(work)}</dd></div>
-          <div><dt class="font-600 text-ink">Yang perlu dijaga</dt><dd>${esc(care)}</dd></div>
-          <div><dt class="font-600 text-ink">Dukungan di PBBSmart!</dt><dd>${esc(support)}</dd></div>
+      <section>
+        <h2>${i + 1}. ${esc(t)}</h2>
+        <dl>
+          <div><dt>Yang dikerjakan</dt><dd>${esc(work)}</dd></div>
+          <div><dt>Yang perlu dijaga</dt><dd>${esc(care)}</dd></div>
+          <div><dt>Dukungan di PBBSmart!</dt><dd>${esc(support)}</dd></div>
         </dl>
       </section>`).join('');
   return `
   <main>
-    <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-      <nav aria-label="Jejak halaman" class="text-xs text-muted"><a href="/" class="underline underline-offset-4 hover:text-ink">PBBSmart!</a> / ${esc(p.crumb)}</nav>
-      <h1 class="mt-4 font-display text-3xl font-700 leading-tight text-balance sm:text-5xl">${esc(p.h1)}</h1>
-      <p class="mt-5 text-base leading-relaxed text-ink-soft">${esc(p.intro)}</p>${main}${p.faq ? faqBlock(p) : ''}${p.sources ? sources(p) : ''}${p.related ? related(p) : ''}
-      <p class="mt-10 text-xs text-muted">${esc(p.note || NOTE)}</p>${cta(p)}
+    <article>
+      <nav class="crumb" aria-label="Jejak halaman"><a href="/">PBBSmart!</a> / ${esc(p.crumb)}</nav>
+      <h1>${esc(p.h1)}</h1>
+      <p>${esc(p.intro)}</p>${main}${p.faq ? faqBlock(p) : ''}${p.sources ? sources(p) : ''}${p.related ? related(p) : ''}
+      <p class="small">${esc(p.note || NOTE)}</p>${cta(p)}
     </article>
   </main>
 `;
 };
 
-for (const p of pages) {
+const STAGE = { 'nop-pbb-p2-adalah': 0, 'sismiop-adalah': 0, 'nir-zona-nilai-tanah-pbb-p2': 1, 'njoptkp-adalah': 2, 'rekonsiliasi-pembayaran-pbb-p2': 3, 'piutang-pbb-p2-adalah': 4 };
+const CROP = ['78% 30%', '25% 45%', '60% 55%', '45% 20%', '80% 70%', '15% 75%', '55% 35%', '35% 80%', '70% 15%'];
+const decorate = (html, p, i) => {
+  const toc = [];
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, t) => { toc.push(t); return `<h2 id="b${toc.length}">${t}</h2>`; });
+  const strip = p.dir in STAGE ? `<div class="strip" aria-label="Tahap kerja PBB-P2">${['Pendataan', 'Penilaian', 'e-SPPT', 'Bayar', 'Piutang'].map((n, k) => `<span${k === STAGE[p.dir] ? ' class="now"' : ''}>${k + 1} ${n}</span>`).join('')}</div>` : '';
+  return html
+    .replace('<main>', `<div class="banner" style="background-position:${CROP[i]}" role="img" aria-label="Ilustrasi desa dengan petak sawah dan rumah"></div>\n  <main>\n    <div class="doc">\n    <details class="toc" open><summary>Daftar isi</summary>${toc.map((t, k) => `<a href="#b${k + 1}">${t}</a>`).join('')}<a href="/#panduan">Semua panduan</a></details>`)
+    .replace(/(<nav class="crumb"[\s\S]*?<\/nav>)/, `$1\n      ${strip}`)
+    .replace('</main>', '  </div>\n  </main>');
+};
+
+for (const [i, p] of pages.entries()) {
   fs.mkdirSync(path.join(root, p.dir), { recursive: true });
-  fs.writeFileSync(path.join(root, p.dir, 'index.html'), head(p) + header + body(p) + footer);
+  fs.writeFileSync(path.join(root, p.dir, 'index.html'), decorate(head(p) + header + body(p) + footer, p, i));
   console.log('wrote', p.dir + '/index.html');
 }

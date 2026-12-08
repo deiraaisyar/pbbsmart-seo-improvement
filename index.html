@@ -4,17 +4,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    (function () {
-      const theme = localStorage.getItem('theme');
-      const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && isSystemDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    })();
-  </script>
   <meta name="description"
     content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -28,10 +17,10 @@
   <meta property="og:url" content="https://pbb.technosmart.id/" />
   <meta property="og:title" content="PBBSmart! (PBB Smart) — Aplikasi PBB-P2 untuk Bapenda" />
   <meta property="og:description" content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
-  <meta property="og:image" content="https://pbb.technosmart.id/assets/peta-bidang-1200.jpg" />
+  <meta property="og:image" content="https://pbb.technosmart.id/assets/desa-1200.jpg" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="800" />
-  <meta property="og:image:alt" content="Ilustrasi peta bidang tanah dan Zona Nilai Tanah pada PBBSmart!" />
+  <meta property="og:image:height" content="960" />
+  <meta property="og:image:alt" content="Ilustrasi desa dilihat dari atas dengan petak sawah dan rumah" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="PBBSmart!" />
 
@@ -40,8 +29,8 @@
   <meta name="twitter:url" content="https://pbb.technosmart.id/" />
   <meta name="twitter:title" content="PBBSmart! (PBB Smart) — Aplikasi PBB-P2 untuk Bapenda" />
   <meta name="twitter:description" content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
-  <meta name="twitter:image" content="https://pbb.technosmart.id/assets/peta-bidang-1200.jpg" />
-  <meta name="twitter:image:alt" content="Ilustrasi peta bidang tanah dan Zona Nilai Tanah pada PBBSmart!" />
+  <meta name="twitter:image" content="https://pbb.technosmart.id/assets/desa-1200.jpg" />
+  <meta name="twitter:image:alt" content="Ilustrasi desa dilihat dari atas dengan petak sawah dan rumah" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -149,1082 +138,215 @@
   }
   </script>
 
-  <!-- Fonts: Fraunces (civic display) + Plus Jakarta Sans (Indonesian-designed body) + JetBrains Mono (coordinate ticks) -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Fraunces uses display=optional so the hero heading does not shift when the web font arrives (CLS); body fonts keep display=swap -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&display=optional"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-
-  <!-- Compiled Tailwind CSS (npm run build) -->
-  <link rel="stylesheet" href="assets/site.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/felt.css" />
 </head>
-
 <body>
-  <!-- ===================== SVG ICON SPRITE ===================== -->
-  <svg width="0" height="0" class="absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-      </symbol>
-      <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-        stroke-linejoin="round">
-        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6" />
-        <line x1="9" y1="3" x2="9" y2="18" />
-        <line x1="15" y1="6" x2="15" y2="21" />
-      </symbol>
-      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="16" y1="13" x2="8" y2="13" />
-        <line x1="16" y1="17" x2="8" y2="17" />
-        <line x1="10" y1="9" x2="8" y2="9" />
-      </symbol>
-      <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3" />
-        <path
-          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-      </symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <polyline points="9 12 11 14 15 10" />
-      </symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round">
-        <line x1="5" y1="12" x2="19" y2="12" />
-        <polyline points="12 5 19 12 12 19" />
-      </symbol>
-      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-        <polyline points="22 4 12 14.01 9 11.01" />
-      </symbol>
-      <symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="7" height="7" />
-        <rect x="14" y="3" width="7" height="7" />
-        <rect x="14" y="14" width="7" height="7" />
-        <rect x="3" y="14" width="7" height="7" />
-      </symbol>
-      <symbol id="i-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-        <polyline points="17 6 23 6 23 12" />
-      </symbol>
-      <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <rect x="1" y="4" width="22" height="16" rx="2" />
-        <line x1="1" y1="10" x2="23" y2="10" />
-      </symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="2" y1="12" x2="22" y2="12" />
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-      </symbol>
-      <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="2" width="16" height="20" rx="2" />
-        <path d="M9 22v-4h6v4" />
-        <line x1="8" y1="6" x2="8" y2="6" />
-        <line x1="12" y1="6" x2="12" y2="6" />
-        <line x1="16" y1="6" x2="16" y2="6" />
-        <line x1="8" y1="10" x2="8" y2="10" />
-        <line x1="12" y1="10" x2="12" y2="10" />
-        <line x1="16" y1="10" x2="16" y2="10" />
-        <line x1="8" y1="14" x2="8" y2="14" />
-        <line x1="12" y1="14" x2="12" y2="14" />
-        <line x1="16" y1="14" x2="16" y2="14" />
-      </symbol>
-      <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <circle cx="12" cy="12" r="6" />
-        <circle cx="12" cy="12" r="2" />
-      </symbol>
-      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 17 12 22 22 17" />
-        <polyline points="2 12 12 17 22 12" />
-      </symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
-      </symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round">
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="3" y1="18" x2="21" y2="18" />
-      </symbol>
-      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18" />
-        <line x1="6" y1="6" x2="18" y2="18" />
-      </symbol>
-      <symbol id="i-north" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 3 17 16 12 12.5 7 16 12 3" />
-      </symbol>
-      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-      </symbol>
-    </defs>
-  </svg>
+<header class="top">
+  <a class="logo" href="#">PBB<span>Smart!</span></a>
+  <nav aria-label="Navigasi utama"><a href="#piutang">Pemutakhiran</a><a href="#fitur">Modul Inti</a><a href="#ekosistem">Ekosistem</a><a href="#panduan">Panduan</a><a href="#faq">FAQ &amp; Inovasi</a><a href="#kontak">Kontak</a><a class="mcta" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo via WhatsApp</a></nav>
+  <a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+</header>
+<main>
+  <div class="hero">
+    <div class="copy">
+      <div class="kicker">INOVASI SISTEM INFORMASI PBB-P2 · MODERNISASI SISMIOP</div>
+      <h1>PBBSmart!: Sistem Pengelolaan <span style="white-space:nowrap;color:var(--green)"><i>PBB-P2</i></span> untuk Bapenda</h1>
+      <p>PBBSmart!, atau PBB Smart, adalah aplikasi web dari Technosmart untuk pendataan objek pajak, pemetaan, penilaian, dan pemantauan pembayaran PBB-P2. Jadwalkan demo untuk membahas kebutuhan pengelolaan pajak daerah Anda.</p>
+      <div class="cta"><a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a><a class="btn line" href="#fitur">Jelajahi Modul Spasial</a></div>
+      <div class="steps" role="tablist" aria-label="Tahap kerja PBB-P2"></div>
+    </div>
+    <div class="scene">
+    <div class="card summary" aria-live="polite"><h2 id="s-title"></h2><ul id="s-list"></ul></div>
+    <div class="art">
+    <img width="1600" height="1280" fetchpriority="high" src="assets/desa-1600.webp" srcset="assets/desa-800.webp 800w, assets/desa-1600.webp 1600w" sizes="(min-width:960px) 58vw, 100vw" alt="Ilustrasi desa dilihat dari atas: petak sawah, rumah, jalan, saluran air, dan kolam">
+    <svg viewBox="0 0 500 400" aria-hidden="true">
+      <g class="layer" data-for="0">
+        <polygon class="parcel" points="272,195 345,168 392,210 322,252"/>
+        <polygon class="parcel" points="283,118 345,92 388,130 322,160"/>
+        <polygon class="parcel" points="322,262 462,212 478,232 372,298"/>
+        <polygon class="parcel" points="22,196 118,148 192,176 92,232"/>
+        <polygon class="parcel" points="232,336 322,296 402,358 312,388"/>
+      </g>
+      <g class="layer" data-for="1">
+        <polygon class="zone" fill="rgba(177,81,28,.45)" stroke="#7A3310" points="252,150 330,70 410,22 492,40 484,200 372,262 262,292 168,338 118,372 92,350 190,252"/>
+        <polygon class="zone" fill="rgba(156,114,18,.40)" stroke="#6E500B" points="270,300 386,264 480,214 497,320 430,386 236,388"/>
+        <polygon class="zone" fill="rgba(35,64,143,.30)" stroke="#23408F" points="4,138 150,66 304,28 296,112 196,222 64,300 4,310"/>
+      </g>
+    </svg>
+    <svg class="labels" viewBox="0 0 500 400" aria-hidden="true"><g class="layer" data-for="1"><text x="428" y="170">ZNT AA</text><text x="368" y="326">ZNT AB</text><text x="40" y="226">ZNT AC</text></g></svg>
+    <div id="pins"></div>
+    <div class="card object" id="object" hidden></div>
+    </div>
+    <div class="card notes"><h2>Catatan petugas (contoh)</h2><div id="msgs"></div></div>
+    <div class="fiction">Ilustrasi. Semua objek dan angka fiktif.</div>
+  </div>
+  </div>
 
-  <!-- ===================== NAVBAR ===================== -->
-  <nav id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex h-16 items-center justify-between">
-        <!-- brand -->
-        <a href="#top" class="group flex items-center gap-2.5">
-          <span class="font-display text-[1.35rem] font-700 leading-none tracking-tight">
-            PBB<span class="text-green">Smart!</span>
-          </span>
-        </a>
+  <section id="piutang" class="sec split">
+    <div>
+      <div class="kick">Validasi Data SISMIOP &amp; Pemutakhiran PBB-P2</div>
+      <h2>Dari data yang berserakan, menjadi strategi PAD yang terukur.</h2>
+      <p class="lead">Tantangan terbesar pengelolaan Pajak Bumi dan Bangunan Perdesaan dan Perkotaan (PBB-P2) bukan sekadar memungut pajak — melainkan validitas penetapan NJOP, pemutakhiran Zona Nilai Tanah (ZNT), dan tumpukan piutang bertahun-tahun.</p>
+      <p class="lead" style="margin-top:14px">PBBSmart! memfasilitasi Bapenda melakukan rekonsiliasi data SISMIOP, penilaian massal NJOP yang transparan, perhitungan NJOPTKP &amp; NJKP, hingga memetakan piutang tak tertagih secara visual dan terstruktur.</p>
+      <ul class="checks">
+        <li>Identifikasi &amp; pemetaan objek pajak baru pedesaan dan perkotaan (ekstensifikasi)</li>
+        <li>Perhitungan NJOP otomatis, NJOPTKP, NJKP, &amp; penilaian objek pajak karakteristik khusus</li>
+        <li>Klasifikasi piutang, cleansing NOP ganda, &amp; surat teguran terjadwal otomatis</li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <small>DASHBOARD · CONTOH DATA · TAHUN PAJAK 2026</small>
+      <h3 style="margin-top:6px">Persentase Realisasi Pembayaran</h3>
+      <div class="big">75,4%</div>
+      <div class="bar"><i style="--w:75.4%"></i></div>
+      <p class="sample" style="margin-top:8px">Rp 377.000.000 / Rp 500.000.000</p>
+      <div class="tiles"><div><b>100</b><span>Total Objek Pajak</span></div><div><b>100</b><span>SPPT 2026 diterbitkan</span></div><div><b>3</b><span>Pelayanan aktif</span></div><div><b>75</b><span>SPPT lunas</span></div><div><b>25</b><span>Belum bayar</span></div><div><b>Rp 377 jt</b><span>Realisasi</span></div></div>
+    </div>
+  </section>
 
-        <!-- desktop links -->
-        <div class="hidden items-center gap-5 lg:flex xl:gap-8">
-          <a href="#piutang"
-            class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Pemutakhiran</a>
-          <a href="#fitur" class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Modul
-            Inti</a>
-          <a href="#ekosistem"
-            class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Ekosistem</a>
-          <a href="#panduan"
-            class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Panduan</a>
-          <a href="#faq"
-            class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">FAQ &amp; Inovasi</a>
-          <a href="#kontak" class="nav-link text-sm font-600 text-ink-soft transition-colors hover:text-ink">Kontak</a>
-        </div>
+  <section id="fitur" class="sec">
+    <div class="kick">Modul Inti</div>
+    <h2>Tata kelola PBB-P2 yang menyatukan seluruh siklus</h2>
+    <p class="lead">Sistem end-to-end yang mengawal administrasi PBB: dari pendataan, penetapan, pencetakan, hingga penagihan dan pelaporan.</p>
+    <div class="mods">
+      <article class="mod reveal">
+        <div class="vis" aria-hidden="true"><div class="cols"><i style="--h:52%"></i><i style="--h:68%"></i><i style="--h:44%"></i><i style="--h:81%"></i><i style="--h:73%"></i><i style="--h:90%"></i><i style="--h:61%"></i><i style="--h:77%"></i></div><span class="sample">Contoh realisasi per kecamatan</span></div>
+        <h3>Dashboard Eksekutif &amp; Realisasi PAD</h3>
+        <p>Pantau tren penerimaan PBB Pedesaan Perkotaan secara harian, bandingkan target ketetapan vs realisasi per kecamatan/desa, dan buat kebijakan pendapatan daerah berbasis data akurat.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis" aria-hidden="true"><div class="doc-sppt"><span class="qr"></span><b>e-SPPT 2026</b><br>NOP contoh<br>Luas 214 m²<br>Zona AA<br>Status: terbit</div><span class="sample">Contoh dokumen</span></div>
+        <h3>e-SPPT &amp; Pelayanan PBB Online</h3>
+        <p>Pengembangan pelayanan PBB berbasis web. Wajib pajak dapat cek NOP, unduh e-SPPT mandiri dengan verifikasi QR Code, dan mengajukan permohonan mutasi objek pajak secara online.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis map" style="background-size:190%;background-position:78% 38%" aria-hidden="true"><svg viewBox="0 0 400 230" preserveAspectRatio="none"><g fill="rgba(255,253,246,.18)" stroke="#16222F" stroke-width="1.6"><path d="M78 62L170 40L212 92L122 120Z"/><path d="M170 40L268 24L304 70L212 92Z"/><path d="M122 120L212 92L262 154L166 190Z"/><path d="M212 92L304 70L356 126L262 154Z"/></g><circle cx="190" cy="132" r="8" fill="#B1511C" stroke="#fff" stroke-width="3"/></svg><span class="sample">Ilustrasi</span></div>
+        <h3>Pemetaan SIG &amp; Bidang Tanah</h3>
+        <p>Teknologi pemetaan spasial menghubungkan data NOP dengan peta persil bidang tanah. Deteksi pergeseran batas, objek pajak ganda, serta potensi ekstensifikasi wilayah baru.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis map" style="background-size:150%;background-position:30% 40%" aria-hidden="true"><svg viewBox="0 0 400 230" preserveAspectRatio="none" style="mix-blend-mode:multiply"><path d="M0 0H150L110 230H0Z" fill="rgba(35,64,143,.34)"/><path d="M150 0H270L240 230H110Z" fill="rgba(156,114,18,.42)"/><path d="M270 0H400V230H240Z" fill="rgba(177,81,28,.46)"/></svg><span class="sample">Ilustrasi zona AC, AB, AA</span></div>
+        <h3>Zona Nilai Tanah &amp; Penilaian Massal</h3>
+        <p>Simulasikan penyesuaian ZNT dan rumus penilaian massal NJOP. Hitung otomatis batas NJOPTKP, NJKP, hingga modul penilaian individu untuk objek pajak karakteristik khusus.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis" aria-hidden="true"><div class="rows"><div><span>1 tahun</span><span class="bar"><i style="--w:72%;--c:#9C7212"></i></span><span>prioritas 3</span></div><div><span>2 tahun</span><span class="bar"><i style="--w:44%;--c:#B1511C"></i></span><span>prioritas 2</span></div><div><span>3 tahun</span><span class="bar"><i style="--w:26%;--c:#6E2A0C"></i></span><span>prioritas 1</span></div><div><span>NOP ganda</span><span class="bar"><i style="--w:15%;--c:#23408F"></i></span><span>periksa</span></div></div><span class="sample">Contoh data</span></div>
+        <h3>Otomatisasi Penagihan Piutang</h3>
+        <p>Terobosan penyelesaian piutang PBB-P2 menumpuk. Filter data tunggakan beruntun, susun profil wajib pajak prioritas, dan terbitkan surat teguran massal otomatis dalam hitungan menit.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis" aria-hidden="true"><div class="flow"><div class="wire"></div><span class="coin"></span><span class="coin"></span><div class="node">Bank<br>BPD</div><div class="node main">PBBSmart!</div><div class="node">Status<br>lunas</div></div></div>
+        <h3>Modernisasi SISMIOP &amp; Bank H+0</h3>
+        <p>Terhubung langsung dengan BPD dan kanal pembayaran lainnya. Status lunas tercatat saat itu juga — tanpa jeda H+1.</p>
+      </article>
+    </div>
+  </section>
 
-        <!-- desktop cta -->
-        <div class="hidden items-center gap-3 lg:flex">
-          <button id="theme-toggle" type="button" aria-label="Ganti tema terang/gelap"
-            class="flex items-center gap-1.5 rounded-full border border-line-strong bg-card px-2.5 py-2.5 text-xs font-600 text-ink-soft transition-all hover:text-ink hover:border-green/50">
-            <!-- Sun Icon (visible in dark mode) -->
-            <svg class="hidden dark:block h-3.5 w-3.5 text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            <!-- Moon Icon (visible in light mode) -->
-            <svg class="block dark:hidden h-3.5 w-3.5 text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
-          <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21."
-            target="_blank" rel="noopener"
-            class="group inline-flex items-center gap-2 rounded-full bg-green px-5 py-2.5 text-sm font-700 text-on-green shadow-glow transition-all hover:bg-green-deep">
-            Jadwalkan Demo
-            <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5">
-              <use href="#i-whatsapp" />
-            </svg>
-          </a>
-        </div>
-
-        <!-- mobile toggle -->
-        <button id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu"
-          class="grid h-10 w-10 place-items-center rounded-lg border border-line-strong/60 bg-card lg:hidden">
-          <svg class="h-5 w-5 text-ink">
-            <use href="#i-menu" />
-          </svg>
-        </button>
+  <section id="ekosistem" class="band">
+    <div class="sec">
+      <div class="kick">Ekosistem Terhubung</div>
+      <h2>PBB yang saling terhubung lintas instansi</h2>
+      <p class="lead">PBBSmart! tidak berdiri sendiri. API terbuka yang dijamin aman menghubungkan Bapenda dengan seluruh pemangku kepentingan.</p>
+      <div class="eco">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 25C40 25 40 50 50 50"/><path d="M25 75C40 75 40 50 50 50"/><path d="M50 50C60 50 60 25 75 25"/><path d="M50 50C60 50 60 75 75 75"/></svg>
+        <div class="panel"><h3>Kementerian ATR/BPN</h3><p>Sinkronisasi data persil tanah &amp; zona nilai.</p></div>
+        <div class="hub">PBBSmart!</div>
+        <div class="panel"><h3>Kanal Pembayaran</h3><p>BPD, QRIS, e-Commerce, retail &amp; Bank Himbara.</p></div>
+        <div class="panel"><h3>Notaris &amp; PPAT</h3><p>Validasi status lunas PBB untuk e-BPHTB.</p></div>
+        <div class="panel"><h3>Portal Wajib Pajak</h3><p>Cek tagihan, unduh e-SPPT, &amp; bayar online.</p></div>
       </div>
     </div>
+  </section>
 
-    <!-- mobile panel -->
-    <div id="mobile-menu" class="hidden border-t border-line/70 bg-paper/95 backdrop-blur-md lg:hidden">
-      <div class="space-y-1 px-4 py-4">
-        <a href="#piutang"
-          class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">Pemutakhiran
-          Data</a>
-        <a href="#fitur"
-          class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">Modul
-          Inti</a>
-        <a href="#ekosistem"
-          class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">Ekosistem</a>
-        <a href="#panduan"
-          class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">Panduan</a>
-        <a href="#faq"
-          class="mobile-link block rounded-lg px-3 py-2.5 text-sm font-600 text-ink-soft hover:bg-paper-2">FAQ &amp; Inovasi</a>
-        <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21."
-          target="_blank" rel="noopener"
-          class="mobile-link mt-2 flex items-center justify-center gap-2 rounded-full bg-green px-5 py-3 text-sm font-700 text-on-green">Jadwalkan
-          Demo <svg class="h-4 w-4">
-            <use href="#i-whatsapp" />
-          </svg></a>
-      </div>
+  <section id="panduan" class="sec">
+    <div class="kick">Panduan · Istilah &amp; Alur Kerja</div>
+    <h2>Memahami PBB-P2 dan SISMIOP: istilah dan alur kerja Bapenda</h2>
+    <p class="lead">PBBSmart! oleh Technosmart membantu Bapenda mengelola PBB-P2 dari pendataan sampai penagihan. Ringkasan istilah dan alur kerjanya ada di bawah ini.</p>
+    <ul class="list">
+        <li><a href="/alur-kerja-pbb-p2/"><div><b>Alur kerja PBB-P2 di Bapenda</b><span>Semua tahap</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/sismiop-adalah/"><div><b>SISMIOP adalah</b><span>Basis data</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/nop-pbb-p2-adalah/"><div><b>NOP PBB-P2 adalah</b><span>Pendataan</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/nir-zona-nilai-tanah-pbb-p2/"><div><b>Cara menentukan NIR dan ZNT</b><span>Penilaian</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/njoptkp-adalah/"><div><b>NJOPTKP adalah</b><span>Penetapan</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/rekonsiliasi-pembayaran-pbb-p2/"><div><b>Cara rekonsiliasi pembayaran PBB-P2</b><span>Pembayaran</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/piutang-pbb-p2-adalah/"><div><b>Piutang PBB-P2 adalah</b><span>Piutang</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/istilah-pbb-p2/"><div><b>Istilah PBB-P2</b><span>Rujukan</span></div><i aria-hidden="true">&rarr;</i></a></li>
+    </ul>
+    <h3 class="sub">Istilah penting dalam pengelolaan PBB-P2</h3>
+    <dl class="terms">
+        <div><dt>PBB-P2</dt><dd>Pajak Bumi dan Bangunan Perdesaan dan Perkotaan: pajak atas bumi dan/atau bangunan di wilayah perdesaan dan perkotaan yang dikelola pemerintah kabupaten/kota melalui Bapenda.</dd></div>
+        <div><dt>SISMIOP</dt><dd>Sistem Manajemen Informasi Objek Pajak: sistem pengelolaan data objek pajak PBB yang lama dipakai di daerah. PBBSmart! memindahkannya ke aplikasi web modern.</dd></div>
+        <div><dt>NOP</dt><dd>Nomor Objek Pajak: nomor identitas setiap objek pajak (bidang tanah dan bangunan).</dd></div>
+        <div><dt>SPPT dan e-SPPT</dt><dd>Surat Pemberitahuan Pajak Terutang, yaitu pemberitahuan besaran pajak yang harus dibayar. e-SPPT adalah versi elektroniknya.</dd></div>
+        <div><dt>NJOP</dt><dd>Nilai Jual Objek Pajak: nilai objek pajak yang menjadi salah satu dasar penghitungan PBB-P2.</dd></div>
+        <div><dt>ZNT</dt><dd>Zona Nilai Tanah: pengelompokan wilayah dengan nilai tanah yang relatif sama, dipakai sebagai acuan penilaian.</dd></div>
+        <div><dt>Penilaian massal dan individual</dt><dd>Penilaian massal menilai banyak objek pajak sekaligus. Penilaian individual dipakai untuk objek yang butuh penilaian tersendiri, misalnya Obyek Pajak Karakteristik Khusus.</dd></div>
+        <div><dt>Piutang PBB</dt><dd>Pajak yang sudah ditetapkan tetapi belum dibayar (tunggakan), yang perlu dipantau dan ditagih Bapenda.</dd></div>
+    </dl>
+    <h3 class="sub">Alur kerja PBB-P2 di Bapenda</h3>
+    <ol class="flowlist">
+        <li><strong>Pendataan dan pemetaan objek pajak.</strong> Data objek pajak dikumpulkan dan dipetakan secara spasial (SIG).</li>
+        <li><strong>Penilaian.</strong> Zona Nilai Tanah ditetapkan dan penilaian massal atau individual dijalankan.</li>
+        <li><strong>Penerbitan e-SPPT.</strong> Ketetapan pajak diterbitkan dan didistribusikan dalam bentuk e-SPPT.</li>
+        <li><strong>Pembayaran dan rekonsiliasi.</strong> Pembayaran dari bank dan kanal pembayaran direkonsiliasi dengan data ketetapan.</li>
+        <li><strong>Penagihan piutang.</strong> Tunggakan dipetakan menurut umur dan ditindaklanjuti, termasuk pembersihan data NOP ganda atau tidak valid.</li>
+    </ol>
+    <p class="note">Ingin melihat tiap langkah di aplikasi? <a href="#kontak">Jadwalkan demo</a>.</p>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="sec faq">
+      <div class="kick">FAQ &amp; Inovasi Teknologi PBB</div>
+      <h2>Pertanyaan Seputar Aplikasi PBB, SISMIOP &amp; Penilaian Massal</h2>
+      <details>
+        <summary>Apa itu PBBSmart! dan apa bedanya dengan SISMIOP konvensional?</summary>
+        <div><p>PBBSmart! adalah <strong>aplikasi Sistem Informasi Manajemen PBB-P2 (SIM PBB)</strong> modern berbasis web yang dikembangkan khusus untuk menyempurnakan SISMIOP (Sistem Manajemen Informasi Objek Pajak) legacy. Berbeda dengan SISMIOP lama yang terisolasi di jaringan lokal kantor, PBBSmart! mengintegrasikan data atribut dengan <strong>peta spasial SIG</strong>, simulasi <strong>Zona Nilai Tanah (ZNT)</strong>, kalkulasi NJOP dinamis, dan terhubung langsung secara online dengan Bank Persepsi (H+0).</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana sistem mengelola Penilaian Massal, ZNT, dan penetapan NJOP?</summary>
+        <div><p>PBBSmart! memfasilitasi siklus <strong>Penilaian Massal</strong> tanah dan bangunan sesuai regulasi terbaru. Pengguna dapat mendefinisikan batas <strong>Zona Nilai Tanah (ZNT)</strong>, menganalisis data transaksi pasar properti, menghitung Nilai Indikasi Rata-rata (NIR), serta mengotomatisasi perhitungan <strong>NJOP, NJOPTKP, dan NJKP</strong>. Tersedia pula fitur simulasi dampak perubahan tarif terhadap proyeksi realisasi PAD sebelum SK Kepala Daerah disahkan.</p></div>
+      </details>
+      <details>
+        <summary>Apakah mendukung Penilaian Obyek Pajak Karakteristik Khusus?</summary>
+        <div><p>Ya. Selain penilaian massal untuk objek standar pedesaan dan perkotaan, PBBSmart! mendukung <strong>Penilaian Individual</strong> untuk <strong>Obyek Pajak Karakteristik Khusus</strong> seperti jalan tol, bandar udara, pelabuhan, stasiun pengisian bahan bakar, instalasi pipa migas/telekomunikasi, kawasan industri, serta perkebunan dengan formula komponen biaya penggantian terstandarisasi.</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana pengembangan pelayanan PBB online bagi Wajib Pajak?</summary>
+        <div><p>PBBSmart! mendorong <strong>inovasi &amp; digitalisasi pelayanan PBB berbasis web</strong>. Wajib Pajak dapat mengakses portal <strong>PBB Web / Online</strong> untuk mengecek ketetapan NOP, mengunduh <strong>e-SPPT resmi</strong> dengan tanda tangan elektronik &amp; QR Code, serta mengajukan pelayanan administrasi seperti pendaftaran objek baru, mutasi subjek/objek, pemecahan, penggabungan, pembetulan data, dan permohonan pengurangan secara mandiri tanpa harus antre di kantor Bapenda.</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana teknologi PBBSmart! mengatasi masalah piutang PBB-P2 menumpuk?</summary>
+        <div><p>Melalui modul <strong>Pengelolaan Piutang &amp; Cleansing NOP</strong>, PBBSmart! memetakan piutang berdasarkan segmentasi umur tunggakan, mendeteksi NOP fiktif atau objek ganda, dan menyajikan dasbor prioritas penagihan. Bapenda dapat mencetak surat teguran atau surat paksa secara massal, mengekspor daftar piutang untuk penagihan terarah di lapangan, serta mengamankan penerimaan kas daerah secara terukur.</p></div>
+      </details>
+      <details>
+        <summary>Apakah aplikasi PBB ini bisa diintegrasikan dengan Bank Daerah dan sistem BPN?</summary>
+        <div><p>Tentu. PBBSmart! mengusung arsitektur API terbuka yang aman untuk integrasi Host-to-Host (H2H) dengan Bank BPD, Bank Himbara, QRIS, e-commerce, dan payment point untuk pelunasan seketika (H+0). Sistem juga siap disinkronkan dengan data bidang Kementerian ATR/BPN serta sistem e-BPHTB daerah untuk validasi sertifikasi dan transaksi tanah.</p></div>
+      </details>
+      <details>
+        <summary>Apa itu PBB Smart?</summary>
+        <div><p>PBB Smart adalah cara lain menulis <strong>PBBSmart!</strong>, aplikasi web dari Technosmart untuk pengelolaan PBB-P2 di Bapenda. Cakupannya pendataan dan pemetaan objek pajak, penilaian NJOP, e-SPPT, pemantauan pembayaran, dan pengelolaan piutang. Untuk cek tagihan PBB, gunakan kanal resmi Bapenda daerah Anda.</p></div>
+      </details>
     </div>
-  </nav>
+  </section>
 
-  <main id="top">
-    <!-- ============================================================
-           HERO
-           ============================================================ -->
-    <section class="relative overflow-hidden border-b border-line/70 pb-20 pt-28 lg:pb-32 lg:pt-40">
-      <!-- atmosphere -->
-      <div class="pointer-events-none absolute inset-0 field-grid opacity-60"></div>
-      <div class="pointer-events-none absolute inset-0 paper-grain opacity-50"></div>
-      <div
-        class="pointer-events-none absolute left-1/2 top-[300px] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-green/10 blur-[130px]">
-      </div>
-      <!-- coordinate corner ticks -->
-      <span class="pointer-events-none absolute left-6 top-24 font-mono text-[10px] tracking-widest text-muted">N
-        08°39′ · E 115°13′</span>
-      <span
-        class="pointer-events-none absolute right-6 top-24 font-mono text-[10px] tracking-widest text-muted">SKALA 1
-        : 1000</span>
-
-      <div
-        class="relative mx-auto grid max-w-7xl items-start gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
-        <!-- copy -->
-        <div class="text-center lg:text-left">
-          <div
-            class="reveal inline-flex items-center gap-2 rounded-full border border-line-strong/70 bg-card/70 px-4 py-1.5 text-xs font-600 uppercase tracking-[0.15em] text-green backdrop-blur-sm">
-            <svg class="h-3.5 w-3.5">
-              <use href="#i-target" />
-            </svg>
-            Inovasi Sistem Informasi PBB-P2 · Modernisasi SISMIOP
-          </div>
-
-          <h1
-            class="reveal mt-6 font-display text-[2.6rem] font-700 leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[4.4rem]"
-            style="animation-delay: 0.08s">
-            PBBSmart!: Sistem Pengelolaan
-            <span class="relative text-green">
-              <em class="font-500 italic">PBB-P2</em>
-            </span> untuk Bapenda
-          </h1>
-
-          <p class="reveal mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-soft lg:mx-0"
-            style="animation-delay: 0.16s">
-            PBBSmart!, atau PBB Smart, adalah aplikasi web dari Technosmart untuk pendataan objek pajak, pemetaan, penilaian, dan pemantauan pembayaran PBB-P2. Jadwalkan demo untuk membahas kebutuhan pengelolaan pajak daerah Anda.
-          </p>
-
-          <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start"
-            style="animation-delay: 0.24s">
-            <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener"
-              class="group inline-flex items-center justify-center gap-2 rounded-full bg-green px-7 py-3.5 text-base font-700 text-on-green shadow-glow transition-all hover:bg-green-deep">
-              <svg class="h-5 w-5">
-                <use href="#i-whatsapp" />
-              </svg>
-              Jadwalkan Demo
-            </a>
-            <a href="#fitur"
-              class="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong/70 bg-card/60 px-7 py-3.5 text-base font-700 text-ink backdrop-blur-sm transition-all hover:border-green/50 hover:text-green">
-              <svg class="h-5 w-5 text-green">
-                <use href="#i-map" />
-              </svg>
-              Jelajahi Modul Spasial
-            </a>
-          </div>
-
-          <!-- keyword tags / quick pill highlights -->
-          <div class="reveal mt-6 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-ink-soft lg:justify-start"
-            style="animation-delay: 0.28s">
-            <span class="rounded-md border border-line-strong/60 bg-card/80 px-2.5 py-1">PBB Pedesaan &amp; Perkotaan</span>
-            <span class="rounded-md border border-line-strong/60 bg-card/80 px-2.5 py-1">Software PBB Web</span>
-            <span class="rounded-md border border-line-strong/60 bg-card/80 px-2.5 py-1">Penilaian Massal &amp; ZNT</span>
-            <span class="rounded-md border border-line-strong/60 bg-card/80 px-2.5 py-1">e-SPPT Online</span>
-          </div>
-
-          <!-- trust  TODO(A02): klaim "banyak kabupaten/kota" butuh bukti/izin referensi dari pemilik -->
-          <div class="reveal mt-10 border-t border-line/70 pt-7" style="animation-delay: 0.32s">
-            <div class="flex items-center justify-center gap-3 lg:justify-start">
-              <span
-                class="inline-flex items-center gap-2.5 rounded-full border border-green/30 bg-green/10 px-4 py-2 text-sm font-700 text-green backdrop-blur-sm">
-                <svg class="h-4 w-4">
-                  <use href="#i-globe" />
-                </svg>
-                Dipercaya oleh banyak kabupaten/kota yang tersebar di Indonesia
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- HERO CADASTRAL MAP -->
-        <div class="reveal-scale relative" style="animation-delay: 0.2s">
-          <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-green/15 blur-[70px]"></div>
-
-          <div class="relative rounded-[1.4rem] border-2 border-line-strong/70 bg-card p-2.5 shadow-plot">
-            <!-- panel header -->
-            <div class="flex items-center justify-between px-2 pb-2 pt-1">
-              <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                <svg class="h-3.5 w-3.5 text-green">
-                  <use href="#i-map" />
-                </svg>
-                Peta Bidang · Zona Nilai Tanah
-              </div>
-              <span
-                class="flex items-center gap-1 rounded-full bg-green/15 px-2 py-0.5 text-[10px] font-600 text-green-deep dark:text-green"><span
-                  class="beam h-1.5 w-1.5 rounded-full bg-green"></span>Ilustrasi</span>
-            </div>
-
-            <!-- framed map -->
-            <div class="relative overflow-hidden rounded-xl border border-line-strong/60 bg-paper-2">
-              <picture>
-                <source type="image/webp" srcset="assets/peta-bidang-640.webp 640w, assets/peta-bidang-1200.webp 1200w" sizes="(min-width: 1024px) 560px, 100vw" />
-                <img src="assets/peta-bidang-1200.jpg" width="1200" height="800" fetchpriority="high" decoding="async"
-                  alt="Ilustrasi peta bidang tanah dengan Zona Nilai Tanah, NOP, dan NJOP pada PBBSmart!"
-                  class="block h-[360px] sm:h-[420px] w-full object-cover" />
-              </picture>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== STATS STRIP =====
-         TODO(A02): angka di bawah belum punya sumber/periode/izin publikasi. Verifikasi ke pemilik produk, atau hapus. -->
-      <div class="relative mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          class="grid grid-cols-2 divide-x divide-y divide-line/70 overflow-hidden rounded-2xl border border-line-strong/60 bg-card sm:grid-cols-4 sm:divide-y-0">
-          <div class="p-6">
-            <div class="font-display text-3xl font-700 text-green">+18,4%</div>
-            <div class="mt-1 text-xs font-500 text-muted">rata-rata kenaikan realisasi PAD (YoY)</div>
-          </div>
-          <div class="p-6">
-            <div class="font-display text-3xl font-700 text-ink">342K<span class="text-green">+</span></div>
-            <div class="mt-1 text-xs font-500 text-muted">Nomor Objek Pajak aktif dikelola</div>
-          </div>
-          <div class="p-6">
-            <div class="font-display text-3xl font-700 text-ink">H+0</div>
-            <div class="mt-1 text-xs font-500 text-muted">rekonsiliasi pembayaran bank real-time</div>
-          </div>
-          <div class="p-6">
-            <div class="font-display text-3xl font-700 text-ink">1<span class="text-green"> klik</span></div>
-            <div class="mt-1 text-xs font-500 text-muted">cetak e-SPPT massal terjadwal</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-           VALUE PROPOSITION
-           ============================================================ -->
-    <section id="piutang" class="relative overflow-hidden border-b border-line/70 py-24">
-      <div class="pointer-events-none absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-green/8 to-transparent">
-      </div>
-      <div class="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <!-- copy -->
-        <div class="reveal-on-scroll">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-600 uppercase tracking-[0.2em] text-rust">
-            <svg class="h-4 w-4">
-              <use href="#i-gear" />
-            </svg>
-            Validasi Data SISMIOP &amp; Pemutakhiran PBB-P2
-          </div>
-          <h2 class="mt-5 font-display text-3xl font-700 leading-tight text-balance sm:text-[2.6rem]">
-            Dari data yang berserakan, menjadi
-            <span class="text-green"><em class="font-500 italic">strategi PAD</em></span> yang terukur.
-          </h2>
-          <p class="mt-6 text-lg leading-relaxed text-ink-soft">
-            Tantangan terbesar pengelolaan Pajak Bumi dan Bangunan Perdesaan dan Perkotaan (PBB-P2) bukan sekadar memungut pajak — melainkan
-            <strong class="font-700 text-ink">validitas penetapan NJOP</strong>, pemutakhiran
-            <strong class="font-700 text-ink">Zona Nilai Tanah (ZNT)</strong>, dan
-            <strong class="font-700 text-ink">tumpukan piutang bertahun-tahun</strong>.
-          </p>
-          <p class="mt-4 text-lg leading-relaxed text-ink-soft">
-            PBBSmart! memfasilitasi Bapenda melakukan rekonsiliasi data SISMIOP, penilaian massal NJOP yang transparan, perhitungan NJOPTKP &amp; NJKP, hingga memetakan piutang tak tertagih secara visual dan terstruktur.
-          </p>
-
-          <ul class="mt-8 space-y-3">
-            <li class="flex items-center gap-3 rounded-xl border border-line/70 bg-card/60 p-3.5">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-green/15"><svg
-                  class="h-5 w-5 text-green">
-                  <use href="#i-check" />
-                </svg></span>
-              <span class="text-sm font-600 text-ink">Identifikasi &amp; pemetaan objek pajak baru pedesaan dan perkotaan (ekstensifikasi)</span>
-            </li>
-            <li class="flex items-center gap-3 rounded-xl border border-line/70 bg-card/60 p-3.5">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-green/15"><svg
-                  class="h-5 w-5 text-green">
-                  <use href="#i-check" />
-                </svg></span>
-              <span class="text-sm font-600 text-ink">Perhitungan NJOP otomatis, NJOPTKP, NJKP, &amp; penilaian objek pajak karakteristik khusus</span>
-            </li>
-            <li class="flex items-center gap-3 rounded-xl border border-line/70 bg-card/60 p-3.5">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-green/15"><svg
-                  class="h-5 w-5 text-green">
-                  <use href="#i-check" />
-                </svg></span>
-              <span class="text-sm font-600 text-ink">Klasifikasi piutang, cleansing NOP ganda, &amp; surat teguran terjadwal otomatis</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- analytics panel -->
-        <div class="reveal-on-scroll relative" style="transition-delay: 0.12s">
-          <div class="pointer-events-none absolute -inset-5 rounded-full bg-blue/10 blur-[70px]"></div>
-          <div class="relative overflow-hidden rounded-[1.4rem] border-2 border-line-strong/70 bg-card p-5 shadow-plot">
-            <!-- cadastral grid texture -->
-            <div class="pointer-events-none absolute inset-0 field-grid-fine opacity-25"></div>
-
-            <div class="relative z-10 space-y-4">
-              <!-- dashboard header -->
-              <div class="flex flex-wrap items-start justify-between gap-4 border-b border-line/70 pb-4">
-                <div>
-                  <h3 class="font-sans text-xl font-800 tracking-tight text-ink">Dashboard</h3>
-                  <p class="text-xs text-ink-soft">Ringkasan data PBB-P2 dan realisasi ketetapan pajak.</p>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="font-mono text-[9px] font-700 uppercase tracking-wider text-muted">TAMPILAN:</span>
-                  <div class="relative">
-                    <select aria-label="Pilih tampilan dashboard"
-                      class="cursor-pointer appearance-none rounded-lg border border-line-strong/60 bg-card px-2.5 py-1 pr-7 text-[11px] font-600 text-ink hover:bg-paper focus:outline-none">
-                      <option>Ringkasan PBB</option>
-                    </select>
-                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-muted">
-                      <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- filter row -->
-              <div class="flex items-center justify-between gap-4 rounded-xl border border-line/60 bg-paper-2/40 p-2.5">
-                <span class="text-xs font-700 text-ink-soft">Filter Tahun Pajak:</span>
-                <div class="relative">
-                  <select aria-label="Filter tahun pajak"
-                    class="cursor-pointer appearance-none rounded-lg border border-line-strong/60 bg-card px-2.5 py-1 pr-7 text-[11px] font-600 text-ink hover:bg-paper focus:outline-none">
-                    <option>Tahun 2026</option>
-                  </select>
-                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-muted">
-                    <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              <!-- persentase realisasi -->
-              <div class="rounded-xl border border-line/70 bg-card p-3.5 shadow-sm">
-                <div class="text-[11px] font-700 text-ink-soft">Persentase Realisasi Pembayaran (2026)</div>
-                <div class="mt-1.5 flex flex-wrap items-baseline gap-1.5">
-                  <span class="text-xl font-800 text-ink">75.4%</span>
-                  <span class="text-xs font-600 text-muted">Rp 377.000.000 / Rp 500.000.000</span>
-                </div>
-                <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-line/50">
-                  <div class="h-full rounded-full bg-green transition-all duration-1000" style="width: 75.4%"></div>
-                </div>
-              </div>
-
-              <!-- grid of 7 cards -->
-              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-                <!-- Card 1: Total Objek Pajak -->
-                <div class="flex flex-col justify-between rounded-xl border border-line/60 bg-card p-3 shadow-sm">
-                  <div>
-                    <div class="flex items-start justify-between gap-1.5">
-                      <span class="text-[10px] font-700 leading-tight text-ink-soft">Total Objek Pajak</span>
-                      <span class="rounded bg-paper p-0.5 text-muted border border-line/40">
-                        <svg class="h-3.5 w-3.5">
-                          <use href="#i-dashboard" />
-                        </svg>
-                      </span>
-                    </div>
-                    <div class="mt-2 text-lg font-800 text-ink">100</div>
-                  </div>
-                  <div class="mt-1.5 text-[9px] text-muted leading-tight">Jumlah SPOP terdaftar</div>
-                </div>
-
-                <!-- Card 2: SPPT 2026 -->
-                <div class="flex flex-col justify-between rounded-xl border border-line/60 bg-card p-3 shadow-sm">
-                  <div>
-                    <div class="flex items-start justify-between gap-1.5">
-                      <span class="text-[10px] font-700 leading-tight text-ink-soft">SPPT 2026</span>
-                      <span class="rounded bg-paper p-0.5 text-muted border border-line/40">
-                        <svg class="h-3.5 w-3.5">
-                          <use href="#i-file" />
-                        </svg>
-                      </span>
-                    </div>
-                    <div class="mt-2 text-lg font-800 text-ink">100</div>
-                  </div>
-                  <div class="mt-1.5 text-[9px] text-muted leading-tight">Jumlah SPPT diterbitkan</div>
-                </div>
-
-                <!-- Card 3: Ketetapan -->
-                <div class="flex flex-col justify-between rounded-xl border border-line/60 bg-card p-3 shadow-sm">
-                  <div>
-                    <div class="flex items-start justify-between gap-1.5">
-                      <span class="text-[10px] font-700 leading-tight text-ink-soft">Ketetapan</span>
-                      <span class="rounded bg-paper p-0.5 text-muted border border-line/40">
-                        <svg class="h-3.5 w-3.5">
-                          <use href="#i-trending" />
-                        </svg>
-                      </span>
-                    </div>
-                    <div class="mt-2 text-xs sm:text-sm lg:text-xs xl:text-sm font-800 text-ink tracking-tight">Rp
-                      500.000.000</div>
-                  </div>
-                  <div class="mt-1.5 text-[9px] text-muted leading-tight">Total PBB harus dibayar</div>
-                </div>
-
-                <!-- Card 4: Realisasi -->
-                <div class="flex flex-col justify-between rounded-xl border border-line/60 bg-card p-3 shadow-sm">
-                  <div>
-                    <div class="flex items-start justify-between gap-1.5">
-                      <span class="text-[10px] font-700 leading-tight text-ink-soft">Realisasi</span>
-                      <span class="rounded bg-paper p-0.5 text-muted border border-line/40">
-                        <svg class="h-3.5 w-3.5">
-                          <use href="#i-card" />
-                        </svg>
-                      </span>
-                    </div>
-                    <div class="mt-2 text-xs sm:text-sm lg:text-xs xl:text-sm font-800 text-ink tracking-tight">Rp
-                      377.000.000</div>
-                  </div>
-                  <div class="mt-1.5 text-[9px] text-muted leading-tight">Total Pembayaran diterima</div>
-                </div>
-
-                <!-- Card 5: Lunas -->
-                <div class="flex flex-col justify-between rounded-xl border border-line/60 bg-card p-3 shadow-sm">
-                  <div>
-                    <div class="flex items-start justify-between gap-1.5">
-                      <span class="text-[10px] font-700 leading-tight text-ink-soft">Lunas</span>
-                      <span class="rounded-full bg-green/10 p-0.5 text-green border border-green/20">
-                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5"
-                          viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                      </span>
-                    </div>
-                    <div class="mt-2 text-lg font-800 text-ink">75</div>
-                  </div>
-                  <div class="mt-1.5 text-[9px] text-muted leading-tight">SPPT telah lunas</div>
-                </div>
-
-                <!-- Card 6: Belum Bayar -->
-                <div class="flex flex-col justify-between rounded-xl border border-line/60 bg-card p-3 shadow-sm">
-                  <div>
-                    <div class="flex items-start justify-between gap-1.5">
-                      <span class="text-[10px] font-700 leading-tight text-ink-soft">Belum Bayar</span>
-                      <span class="rounded-full bg-rust/10 p-0.5 text-rust border border-rust/20">
-                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                        </svg>
-                      </span>
-                    </div>
-                    <div class="mt-2 text-lg font-800 text-ink">25</div>
-                  </div>
-                  <div class="mt-1.5 text-[9px] text-muted leading-tight">SPPT belum lunas</div>
-                </div>
-
-                <!-- Card 7: Pelayanan Aktif -->
-                <div
-                  class="flex flex-col justify-between rounded-xl border border-line/60 bg-card p-3 shadow-sm col-span-2 sm:col-span-1 lg:col-span-2 xl:col-span-1">
-                  <div>
-                    <div class="flex items-start justify-between gap-1.5">
-                      <span class="text-[10px] font-700 leading-tight text-ink-soft">Pelayanan Aktif</span>
-                      <span class="rounded bg-paper p-0.5 text-muted border border-line/40">
-                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                        </svg>
-                      </span>
-                    </div>
-                    <div class="mt-2 text-lg font-800 text-ink">3</div>
-                  </div>
-                  <div class="mt-1.5 text-[9px] text-muted leading-tight">Berkas dalam proses</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-           FEATURES
-           ============================================================ -->
-    <section id="fitur" class="relative overflow-hidden py-24">
-      <div class="pointer-events-none absolute inset-0 field-grid opacity-40"></div>
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal-on-scroll mx-auto max-w-2xl text-center">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-600 uppercase tracking-[0.2em] text-rust">
-            <svg class="h-4 w-4">
-              <use href="#i-layers" />
-            </svg>
-            SEC.03 · Modul Inti
-          </div>
-          <h2 class="mt-5 font-display text-3xl font-700 text-balance sm:text-[2.6rem]">Tata kelola PBB-P2 yang
-            menyatukan seluruh siklus</h2>
-          <p class="mt-4 text-lg leading-relaxed text-ink-soft">Sistem end-to-end yang mengawal administrasi PBB: dari
-            pendataan, penetapan, pencetakan, hingga penagihan dan pelaporan.</p>
-        </div>
-
-        <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <!-- card -->
-          <article
-            class="reveal-on-scroll group relative overflow-hidden rounded-2xl border border-line/70 bg-card p-7 transition-all hover:-translate-y-1 hover:border-green/40 hover:shadow-plot"
-            style="transition-delay: 0.04s">
-            <div
-              class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-green/5 blur-2xl transition-opacity group-hover:bg-green/15">
-            </div>
-            <div
-              class="relative grid h-12 w-12 place-items-center rounded-xl border border-line-strong/60 bg-paper-2 text-green transition-transform group-hover:scale-110">
-              <svg class="h-6 w-6">
-                <use href="#i-dashboard" />
-              </svg>
-            </div>
-            <h3 class="relative mt-5 font-display text-lg font-700 text-ink">Dashboard Eksekutif &amp; Realisasi PAD</h3>
-            <p class="relative mt-2 text-sm leading-relaxed text-ink-soft">Pantau tren penerimaan PBB Pedesaan Perkotaan secara harian, bandingkan target ketetapan vs realisasi per kecamatan/desa, dan buat kebijakan pendapatan daerah berbasis data akurat.</p>
-          </article>
-
-          <article
-            class="reveal-on-scroll group relative overflow-hidden rounded-2xl border border-line/70 bg-card p-7 transition-all hover:-translate-y-1 hover:border-green/40 hover:shadow-plot"
-            style="transition-delay: 0.1s">
-            <div
-              class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-blue/5 blur-2xl transition-opacity group-hover:bg-blue/15">
-            </div>
-            <div
-              class="relative grid h-12 w-12 place-items-center rounded-xl border border-line-strong/60 bg-paper-2 text-blue transition-transform group-hover:scale-110">
-              <svg class="h-6 w-6">
-                <use href="#i-file" />
-              </svg>
-            </div>
-            <h3 class="relative mt-5 font-display text-lg font-700 text-ink">e-SPPT &amp; Pelayanan PBB Online</h3>
-            <p class="relative mt-2 text-sm leading-relaxed text-ink-soft">Pengembangan pelayanan PBB berbasis web. Wajib pajak dapat cek NOP, unduh e-SPPT mandiri dengan verifikasi QR Code, dan mengajukan permohonan mutasi objek pajak secara online.</p>
-          </article>
-
-          <article
-            class="reveal-on-scroll group relative overflow-hidden rounded-2xl border border-line/70 bg-card p-7 transition-all hover:-translate-y-1 hover:border-green/40 hover:shadow-plot"
-            style="transition-delay: 0.16s">
-            <div
-              class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-green/5 blur-2xl transition-opacity group-hover:bg-green/15">
-            </div>
-            <div
-              class="relative grid h-12 w-12 place-items-center rounded-xl border border-line-strong/60 bg-paper-2 text-green transition-transform group-hover:scale-110">
-              <svg class="h-6 w-6">
-                <use href="#i-map" />
-              </svg>
-            </div>
-            <h3 class="relative mt-5 font-display text-lg font-700 text-ink">Pemetaan SIG &amp; Bidang Tanah</h3>
-            <p class="relative mt-2 text-sm leading-relaxed text-ink-soft">Teknologi pemetaan spasial menghubungkan data NOP dengan peta persil bidang tanah. Deteksi pergeseran batas, objek pajak ganda, serta potensi ekstensifikasi wilayah baru.</p>
-          </article>
-
-          <article
-            class="reveal-on-scroll group relative overflow-hidden rounded-2xl border border-line/70 bg-card p-7 transition-all hover:-translate-y-1 hover:border-green/40 hover:shadow-plot"
-            style="transition-delay: 0.04s">
-            <div
-              class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-blue/5 blur-2xl transition-opacity group-hover:bg-blue/15">
-            </div>
-            <div
-              class="relative grid h-12 w-12 place-items-center rounded-xl border border-line-strong/60 bg-paper-2 text-blue transition-transform group-hover:scale-110">
-              <svg class="h-6 w-6">
-                <use href="#i-building" />
-              </svg>
-            </div>
-            <h3 class="relative mt-5 font-display text-lg font-700 text-ink">Zona Nilai Tanah &amp; Penilaian Massal</h3>
-            <p class="relative mt-2 text-sm leading-relaxed text-ink-soft">Simulasikan penyesuaian ZNT dan rumus penilaian massal NJOP. Hitung otomatis batas NJOPTKP, NJKP, hingga modul penilaian individu untuk objek pajak karakteristik khusus.</p>
-          </article>
-
-          <article
-            class="reveal-on-scroll group relative overflow-hidden rounded-2xl border border-line/70 bg-card p-7 transition-all hover:-translate-y-1 hover:border-green/40 hover:shadow-plot"
-            style="transition-delay: 0.1s">
-            <div
-              class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-rust/5 blur-2xl transition-opacity group-hover:bg-rust/15">
-            </div>
-            <div
-              class="relative grid h-12 w-12 place-items-center rounded-xl border border-line-strong/60 bg-paper-2 text-rust transition-transform group-hover:scale-110">
-              <svg class="h-6 w-6">
-                <use href="#i-shield" />
-              </svg>
-            </div>
-            <h3 class="relative mt-5 font-display text-lg font-700 text-ink">Otomatisasi Penagihan Piutang</h3>
-            <p class="relative mt-2 text-sm leading-relaxed text-ink-soft">Terobosan penyelesaian piutang PBB-P2 menumpuk. Filter data tunggakan beruntun, susun profil wajib pajak prioritas, dan terbitkan surat teguran massal otomatis dalam hitungan menit.</p>
-          </article>
-
-          <article
-            class="reveal-on-scroll group relative overflow-hidden rounded-2xl border border-line/70 bg-card p-7 transition-all hover:-translate-y-1 hover:border-green/40 hover:shadow-plot"
-            style="transition-delay: 0.16s">
-            <div
-              class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-blue/5 blur-2xl transition-opacity group-hover:bg-blue/15">
-            </div>
-            <div
-              class="relative grid h-12 w-12 place-items-center rounded-xl border border-line-strong/60 bg-paper-2 text-blue transition-transform group-hover:scale-110">
-              <svg class="h-6 w-6">
-                <use href="#i-card" />
-              </svg>
-            </div>
-            <h3 class="relative mt-5 font-display text-lg font-700 text-ink">Modernisasi SISMIOP &amp; Bank H+0</h3>
-            <p class="relative mt-2 text-sm leading-relaxed text-ink-soft">Terhubung langsung dengan BPD dan kanal
-              pembayaran lainnya. Status lunas tercatat saat itu juga — tanpa jeda H+1.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-           ECOSYSTEM
-           ============================================================ -->
-    <section id="ekosistem" class="relative overflow-hidden border-y border-line/70 bg-paper-2 py-24">
-      <div class="pointer-events-none absolute inset-0 paper-grain opacity-50"></div>
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal-on-scroll mx-auto max-w-2xl text-center">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-600 uppercase tracking-[0.2em] text-rust">
-            <svg class="h-4 w-4">
-              <use href="#i-globe" />
-            </svg>
-            SEC.04 · Ekosistem Terhubung
-          </div>
-          <h2 class="mt-5 font-display text-3xl font-700 text-balance sm:text-[2.6rem]">PBB yang saling terhubung lintas
-            instansi</h2>
-          <p class="mt-4 text-lg leading-relaxed text-ink-soft">PBBSmart! tidak berdiri sendiri. API terbuka yang
-            dijamin
-            aman menghubungkan Bapenda dengan seluruh pemangku kepentingan.</p>
-        </div>
-
-        <div class="mt-16 flex flex-col items-center justify-center gap-8 md:flex-row md:gap-12">
-          <!-- left nodes -->
-          <div class="flex w-full flex-col gap-5 md:w-60">
-            <div
-              class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 text-center transition-colors hover:border-blue/50">
-              <div class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-blue/10 text-blue"><svg
-                  class="h-7 w-7">
-                  <use href="#i-building" />
-                </svg></div>
-              <h3 class="mt-3 font-display text-base font-700 text-ink">Kementerian ATR/BPN</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-muted">Sinkronisasi data persil tanah &amp; zona nilai.</p>
-            </div>
-            <div
-              class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 text-center transition-colors hover:border-rust/50"
-              style="transition-delay: 0.1s">
-              <div class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-rust/10 text-rust"><svg
-                  class="h-7 w-7">
-                  <use href="#i-file" />
-                </svg></div>
-              <h3 class="mt-3 font-display text-base font-700 text-ink">Notaris &amp; PPAT</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-muted">Validasi status lunas PBB untuk e-BPHTB.</p>
-            </div>
-          </div>
-
-          <!-- core -->
-          <div class="reveal-on-scroll relative grid place-items-center">
-            <div class="pointer-events-none absolute h-56 w-56 rounded-full bg-green/20 blur-[55px]"></div>
-            <div class="spin-slow absolute h-52 w-52 rounded-full border border-dashed border-green/30"></div>
-            <div
-              class="relative grid h-44 w-44 place-items-center rounded-full border-2 border-green/50 bg-card text-center shadow-glow">
-              <div class="mt-1 font-display text-xl font-700 leading-tight text-ink">
-                PBB<span class="text-green">Smart!</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- right nodes -->
-          <div class="flex w-full flex-col gap-5 md:w-60">
-            <div
-              class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 text-center transition-colors hover:border-blue/50">
-              <div class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-blue/10 text-blue"><svg
-                  class="h-7 w-7">
-                  <use href="#i-card" />
-                </svg></div>
-              <h3 class="mt-3 font-display text-base font-700 text-ink">Kanal Pembayaran</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-muted">BPD, QRIS, e-Commerce, retail &amp; Bank Himbara.</p>
-            </div>
-            <div
-              class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 text-center transition-colors hover:border-green/50"
-              style="transition-delay: 0.1s">
-              <div class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-green/10 text-green"><svg
-                  class="h-7 w-7">
-                  <use href="#i-globe" />
-                </svg></div>
-              <h3 class="mt-3 font-display text-base font-700 text-ink">Portal Wajib Pajak</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-muted">Cek tagihan, unduh e-SPPT, &amp; bayar online.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="panduan" class="relative overflow-hidden border-t border-line/70 bg-paper-2 py-24">
-      <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal-on-scroll mx-auto max-w-2xl text-center">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-600 uppercase tracking-[0.2em] text-rust">
-            <svg class="h-4 w-4">
-              <use href="#i-layers" />
-            </svg>
-            Panduan · Istilah &amp; Alur Kerja
-          </div>
-          <h2 class="mt-5 font-display text-3xl font-700 text-balance sm:text-[2.6rem]">
-            Memahami PBB-P2 dan SISMIOP: istilah dan alur kerja Bapenda
-          </h2>
-          <p class="mt-4 text-base leading-relaxed text-ink-soft">
-            PBBSmart! oleh Technosmart membantu Bapenda mengelola PBB-P2 dari pendataan sampai penagihan. Ringkasan istilah dan alur kerjanya ada di bawah ini.
-          </p>
-        </div>
-
-        <h3 class="mt-14 font-display text-xl font-700 text-ink">Istilah penting dalam pengelolaan PBB-P2</h3>
-        <dl class="mt-6 grid gap-4 sm:grid-cols-2">
-          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
-            <dt class="font-display text-base font-700 text-ink">PBB-P2</dt>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Pajak Bumi dan Bangunan Perdesaan dan Perkotaan: pajak atas bumi dan/atau bangunan di wilayah perdesaan dan perkotaan yang dikelola pemerintah kabupaten/kota melalui Bapenda.</dd>
-          </div>
-          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
-            <dt class="font-display text-base font-700 text-ink">SISMIOP</dt>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Sistem Manajemen Informasi Objek Pajak: sistem pengelolaan data objek pajak PBB yang lama dipakai di daerah. PBBSmart! memindahkannya ke aplikasi web modern.</dd>
-          </div>
-          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
-            <dt class="font-display text-base font-700 text-ink">NOP</dt>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Nomor Objek Pajak: nomor identitas setiap objek pajak (bidang tanah dan bangunan).</dd>
-          </div>
-          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
-            <dt class="font-display text-base font-700 text-ink">SPPT dan e-SPPT</dt>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Surat Pemberitahuan Pajak Terutang, yaitu pemberitahuan besaran pajak yang harus dibayar. e-SPPT adalah versi elektroniknya.</dd>
-          </div>
-          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
-            <dt class="font-display text-base font-700 text-ink">NJOP</dt>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Nilai Jual Objek Pajak: nilai objek pajak yang menjadi salah satu dasar penghitungan PBB-P2.</dd>
-          </div>
-          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
-            <dt class="font-display text-base font-700 text-ink">ZNT</dt>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Zona Nilai Tanah: pengelompokan wilayah dengan nilai tanah yang relatif sama, dipakai sebagai acuan penilaian.</dd>
-          </div>
-          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
-            <dt class="font-display text-base font-700 text-ink">Penilaian massal dan individual</dt>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Penilaian massal menilai banyak objek pajak sekaligus. Penilaian individual dipakai untuk objek yang butuh penilaian tersendiri, misalnya Obyek Pajak Karakteristik Khusus.</dd>
-          </div>
-          <div class="reveal-on-scroll rounded-2xl border border-line/70 bg-card p-5">
-            <dt class="font-display text-base font-700 text-ink">Piutang PBB</dt>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">Pajak yang sudah ditetapkan tetapi belum dibayar (tunggakan), yang perlu dipantau dan ditagih Bapenda.</dd>
-          </div>
-        </dl>
-
-        <h3 class="mt-14 font-display text-xl font-700 text-ink">Alur kerja PBB-P2 di Bapenda</h3>
-        <ol class="mt-6 space-y-4">
-          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Pendataan dan pemetaan objek pajak.</strong> Data objek pajak dikumpulkan dan dipetakan secara spasial (SIG).</li>
-          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Penilaian.</strong> Zona Nilai Tanah ditetapkan dan penilaian massal atau individual dijalankan.</li>
-          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Penerbitan e-SPPT.</strong> Ketetapan pajak diterbitkan dan didistribusikan dalam bentuk e-SPPT.</li>
-          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Pembayaran dan rekonsiliasi.</strong> Pembayaran dari bank dan kanal pembayaran direkonsiliasi dengan data ketetapan.</li>
-          <li class="rounded-2xl border border-line/70 bg-card p-5 text-sm leading-relaxed text-ink-soft"><strong class="font-display text-base font-700 text-ink">Penagihan piutang.</strong> Tunggakan dipetakan menurut umur dan ditindaklanjuti, termasuk pembersihan data NOP ganda atau tidak valid.</li>
-        </ol>
-        <p class="mt-8 text-center text-sm text-ink-soft">
-          Penjelasan lengkap: <a href="/istilah-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">istilah PBB-P2</a> dan <a href="/alur-kerja-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">alur kerja PBB-P2 di Bapenda</a>; pengertian <a href="/sismiop-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">SISMIOP</a>, <a href="/nop-pbb-p2-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">NOP PBB-P2</a>, <a href="/njoptkp-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">NJOPTKP</a>, dan <a href="/piutang-pbb-p2-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">piutang PBB-P2</a>. Panduan kerja: <a href="/rekonsiliasi-pembayaran-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">cara rekonsiliasi pembayaran PBB-P2</a> dan <a href="/nir-zona-nilai-tanah-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">cara menentukan NIR dan ZNT</a>.
-        </p>
-        <p class="mt-4 text-center text-sm text-ink-soft">
-          Ingin melihat tiap langkah di aplikasi? <a href="#kontak" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Jadwalkan demo</a>.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-           FAQ & KNOWLEDGE BASE (SEO RICH SNIPPETS)
-           ============================================================ -->
-    <section id="faq" class="relative overflow-hidden py-24">
-      <div class="pointer-events-none absolute inset-0 field-grid opacity-30"></div>
-      <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal-on-scroll mx-auto max-w-2xl text-center">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-600 uppercase tracking-[0.2em] text-rust">
-            <svg class="h-4 w-4">
-              <use href="#i-spark" />
-            </svg>
-            SEC.05 · FAQ &amp; Inovasi Teknologi PBB
-          </div>
-          <h2 class="mt-5 font-display text-3xl font-700 text-balance sm:text-[2.6rem]">
-            Pertanyaan Seputar Aplikasi PBB, SISMIOP &amp; Penilaian Massal
-          </h2>
-          <p class="mt-4 text-base leading-relaxed text-ink-soft">
-            Panduan komprehensif mengenai tata kelola Pajak Bumi dan Bangunan Perdesaan dan Perkotaan (PBB-P2), modernisasi sistem SISMIOP, dan integrasi Bapenda.
-          </p>
-        </div>
-
-        <div class="mt-14 space-y-4">
-          <!-- FAQ 1 -->
-          <details class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 transition-all hover:border-green/40 open:border-green/50 open:shadow-sm" style="transition-delay: 0.04s">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-700 text-ink">
-              <span>Apa itu PBBSmart! dan apa bedanya dengan SISMIOP konvensional?</span>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong/60 bg-paper-2 text-ink transition-transform duration-300 group-open:rotate-180">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="mt-4 border-t border-line/50 pt-4 text-sm leading-relaxed text-ink-soft">
-              <p>PBBSmart! adalah <strong>aplikasi Sistem Informasi Manajemen PBB-P2 (SIM PBB)</strong> modern berbasis web yang dikembangkan khusus untuk menyempurnakan SISMIOP (Sistem Manajemen Informasi Objek Pajak) legacy. Berbeda dengan SISMIOP lama yang terisolasi di jaringan lokal kantor, PBBSmart! mengintegrasikan data atribut dengan <strong>peta spasial SIG</strong>, simulasi <strong>Zona Nilai Tanah (ZNT)</strong>, kalkulasi NJOP dinamis, dan terhubung langsung secara online dengan Bank Persepsi (H+0).</p>
-            </div>
-          </details>
-
-          <!-- FAQ 2 -->
-          <details class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 transition-all hover:border-green/40 open:border-green/50 open:shadow-sm" style="transition-delay: 0.08s">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-700 text-ink">
-              <span>Bagaimana sistem mengelola Penilaian Massal, ZNT, dan penetapan NJOP?</span>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong/60 bg-paper-2 text-ink transition-transform duration-300 group-open:rotate-180">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="mt-4 border-t border-line/50 pt-4 text-sm leading-relaxed text-ink-soft">
-              <p>PBBSmart! memfasilitasi siklus <strong>Penilaian Massal</strong> tanah dan bangunan sesuai regulasi terbaru. Pengguna dapat mendefinisikan batas <strong>Zona Nilai Tanah (ZNT)</strong>, menganalisis data transaksi pasar properti, menghitung Nilai Indikasi Rata-rata (NIR), serta mengotomatisasi perhitungan <strong>NJOP, NJOPTKP, dan NJKP</strong>. Tersedia pula fitur simulasi dampak perubahan tarif terhadap proyeksi realisasi PAD sebelum SK Kepala Daerah disahkan.</p>
-            </div>
-          </details>
-
-          <!-- FAQ 3 -->
-          <details class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 transition-all hover:border-green/40 open:border-green/50 open:shadow-sm" style="transition-delay: 0.12s">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-700 text-ink">
-              <span>Apakah mendukung Penilaian Obyek Pajak Karakteristik Khusus?</span>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong/60 bg-paper-2 text-ink transition-transform duration-300 group-open:rotate-180">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="mt-4 border-t border-line/50 pt-4 text-sm leading-relaxed text-ink-soft">
-              <p>Ya. Selain penilaian massal untuk objek standar pedesaan dan perkotaan, PBBSmart! mendukung <strong>Penilaian Individual</strong> untuk <strong>Obyek Pajak Karakteristik Khusus</strong> seperti jalan tol, bandar udara, pelabuhan, stasiun pengisian bahan bakar, instalasi pipa migas/telekomunikasi, kawasan industri, serta perkebunan dengan formula komponen biaya penggantian terstandarisasi.</p>
-            </div>
-          </details>
-
-          <!-- FAQ 4 -->
-          <details class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 transition-all hover:border-green/40 open:border-green/50 open:shadow-sm" style="transition-delay: 0.16s">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-700 text-ink">
-              <span>Bagaimana pengembangan pelayanan PBB online bagi Wajib Pajak?</span>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong/60 bg-paper-2 text-ink transition-transform duration-300 group-open:rotate-180">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="mt-4 border-t border-line/50 pt-4 text-sm leading-relaxed text-ink-soft">
-              <p>PBBSmart! mendorong <strong>inovasi &amp; digitalisasi pelayanan PBB berbasis web</strong>. Wajib Pajak dapat mengakses portal <strong>PBB Web / Online</strong> untuk mengecek ketetapan NOP, mengunduh <strong>e-SPPT resmi</strong> dengan tanda tangan elektronik &amp; QR Code, serta mengajukan pelayanan administrasi seperti pendaftaran objek baru, mutasi subjek/objek, pemecahan, penggabungan, pembetulan data, dan permohonan pengurangan secara mandiri tanpa harus antre di kantor Bapenda.</p>
-            </div>
-          </details>
-
-          <!-- FAQ 5 -->
-          <details class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 transition-all hover:border-green/40 open:border-green/50 open:shadow-sm" style="transition-delay: 0.2s">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-700 text-ink">
-              <span>Bagaimana teknologi PBBSmart! mengatasi masalah piutang PBB-P2 menumpuk?</span>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong/60 bg-paper-2 text-ink transition-transform duration-300 group-open:rotate-180">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="mt-4 border-t border-line/50 pt-4 text-sm leading-relaxed text-ink-soft">
-              <p>Melalui modul <strong>Pengelolaan Piutang &amp; Cleansing NOP</strong>, PBBSmart! memetakan piutang berdasarkan segmentasi umur tunggakan, mendeteksi NOP fiktif atau objek ganda, dan menyajikan dasbor prioritas penagihan. Bapenda dapat mencetak surat teguran atau surat paksa secara massal, mengekspor daftar piutang untuk penagihan terarah di lapangan, serta mengamankan penerimaan kas daerah secara terukur.</p>
-            </div>
-          </details>
-
-          <!-- FAQ 6 -->
-          <details class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 transition-all hover:border-green/40 open:border-green/50 open:shadow-sm" style="transition-delay: 0.24s">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-700 text-ink">
-              <span>Apakah aplikasi PBB ini bisa diintegrasikan dengan Bank Daerah dan sistem BPN?</span>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong/60 bg-paper-2 text-ink transition-transform duration-300 group-open:rotate-180">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="mt-4 border-t border-line/50 pt-4 text-sm leading-relaxed text-ink-soft">
-              <p>Tentu. PBBSmart! mengusung arsitektur API terbuka yang aman untuk integrasi Host-to-Host (H2H) dengan Bank BPD, Bank Himbara, QRIS, e-commerce, dan payment point untuk pelunasan seketika (H+0). Sistem juga siap disinkronkan dengan data bidang Kementerian ATR/BPN serta sistem e-BPHTB daerah untuk validasi sertifikasi dan transaksi tanah.</p>
-            </div>
-          </details>
-
-          <!-- FAQ 7 -->
-          <details class="reveal-on-scroll group rounded-2xl border border-line/70 bg-card p-5 transition-all hover:border-green/40 open:border-green/50 open:shadow-sm" style="transition-delay: 0.28s">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-700 text-ink">
-              <span>Apa itu PBB Smart?</span>
-              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong/60 bg-paper-2 text-ink transition-transform duration-300 group-open:rotate-180">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="mt-4 border-t border-line/50 pt-4 text-sm leading-relaxed text-ink-soft">
-              <p>PBB Smart adalah cara lain menulis <strong>PBBSmart!</strong>, aplikasi web dari Technosmart untuk pengelolaan PBB-P2 di Bapenda. Cakupannya pendataan dan pemetaan objek pajak, penilaian NJOP, e-SPPT, pemantauan pembayaran, dan pengelolaan piutang. Untuk cek tagihan PBB, gunakan kanal resmi Bapenda daerah Anda.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-           CTA
-           ============================================================ -->
-    <section id="kontak" class="relative overflow-hidden py-24">
-      <div class="pointer-events-none absolute inset-0 bg-green/8"></div>
-      <div class="pointer-events-none absolute inset-0 field-grid opacity-40"></div>
-      <div
-        class="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green/15 blur-[120px]">
-      </div>
-      <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green to-transparent">
-      </div>
-
-      <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <div
-          class="reveal-on-scroll inline-flex items-center gap-2 rounded-full border border-green/30 bg-green/10 px-4 py-1.5 text-xs font-600 uppercase tracking-[0.15em] text-green">
-          <svg class="h-3.5 w-3.5">
-            <use href="#i-spark" />
-          </svg>
-          Mulai Transformasi
-        </div>
-        <h2 class="reveal-on-scroll mt-6 font-display text-3xl font-700 leading-tight text-balance sm:text-5xl"
-          style="transition-delay: 0.08s">
-          Siap melampaui target PBB-P2 <span class="text-green"><em class="font-500 italic">tahun ini?</em></span>
-        </h2>
-        <p class="reveal-on-scroll mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-soft"
-          style="transition-delay: 0.16s">
-          Tingkatkan sistem informasi PBB Anda ke level berikutnya tanpa disrupsi operasional — pengalaman
-          layanan digital terbaik bagi warga, sekaligus penerimaan daerah yang teramankan.
-        </p>
-        <div class="reveal-on-scroll mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
-          style="transition-delay: 0.24s">
-          <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21."
-            target="_blank" rel="noopener"
-            class="group inline-flex items-center justify-center gap-2 rounded-full bg-green px-8 py-4 text-base font-700 text-on-green shadow-glow transition-all hover:bg-green-deep">
-            <span>Jadwalkan Demo via WhatsApp</span>
-            <svg class="h-5 w-5 transition-transform group-hover:translate-x-1">
-              <use href="#i-whatsapp" />
-            </svg>
-          </a>
-          <a href="#fitur"
-            class="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong/70 bg-card/60 px-8 py-4 text-base font-700 text-ink backdrop-blur-sm transition-all hover:border-green/50 hover:text-green">Lihat
-            Modul Lengkap</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="border-t border-line/70 bg-paper-2 py-12">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
-        <div class="flex items-center gap-2.5">
-          <span class="grid h-9 w-9 place-items-center rounded-lg border border-line-strong/70 bg-card"><svg
-              class="h-5 w-5 text-muted">
-              <use href="#i-compass" />
-            </svg></span>
-          <span class="font-display text-xl font-700 text-ink">PBB<span class="text-green">Smart!</span></span>
-        </div>
-        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-500 text-muted">
-          <a href="#piutang" class="transition-colors hover:text-ink">Pemutakhiran Data</a>
-          <a href="#fitur" class="transition-colors hover:text-ink">Modul Inti</a>
-          <a href="#ekosistem" class="transition-colors hover:text-ink">Ekosistem</a>
-          <a href="#panduan" class="transition-colors hover:text-ink">Panduan</a>
-          <a href="/istilah-pbb-p2/" class="transition-colors hover:text-ink">Istilah PBB-P2</a>
-          <a href="/alur-kerja-pbb-p2/" class="transition-colors hover:text-ink">Alur kerja PBB-P2</a>
-          <a href="#faq" class="transition-colors hover:text-ink">FAQ &amp; Inovasi</a>
-          <a href="#kontak" class="transition-colors hover:text-ink">Kontak</a>
-        </nav>
-      </div>
-      <div
-        class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line/70 pt-6 text-center md:flex-row md:text-left">
-        <p class="text-xs text-muted">&copy; <span id="year">2026</span> PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
-        <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Teknologi Pengelolaan PBB Bapenda Modern · Web-Based</p>
-      </div>
+  <section id="kontak" class="close">
+    <div class="sec">
+      <h2>Siap melampaui target PBB-P2 tahun ini?</h2>
+      <p class="lead">Tingkatkan sistem informasi PBB Anda ke level berikutnya tanpa disrupsi operasional — pengalaman layanan digital terbaik bagi warga, sekaligus penerimaan daerah yang teramankan.</p>
+      <div class="cta"><a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo via WhatsApp</a><a class="btn line" href="#fitur">Lihat Modul Lengkap</a></div>
     </div>
-  </footer>
-
-  <!-- ===================== MINIMAL INTERACTION SCRIPT ===================== -->
-  <script src="assets/main.js" defer></script>
+  </section>
+</main>
+<footer class="foot">
+  <p><a href="#piutang">Pemutakhiran</a><a href="#fitur">Modul Inti</a><a href="#ekosistem">Ekosistem</a><a href="#panduan">Panduan</a><a href="#faq">FAQ &amp; Inovasi</a><a href="#kontak">Kontak</a><a href="/istilah-pbb-p2/">Istilah PBB-P2</a><a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a></p>
+  <p style="margin-top:14px">&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
+</footer>
+<script src="assets/felt.js"></script>
 </body>
 
 </html>

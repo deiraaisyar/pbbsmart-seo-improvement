@@ -1,16 +1,9 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    (function () {
-      const theme = localStorage.getItem('theme');
-      const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && isSystemDark)) { document.documentElement.classList.add('dark'); }
-    })();
-  </script>
   <title>SISMIOP Adalah: Pengertian dan Fungsinya untuk Bapenda | PBBSmart!</title>
   <meta name="description" content="SISMIOP (Sistem Manajemen Informasi Objek Pajak) adalah sistem pengelolaan data objek pajak PBB. Pelajari fungsinya dan arah modernisasinya ke aplikasi web." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -49,78 +42,74 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&display=optional" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/felt.css" />
 </head>
 
 <body>
-  <header class="border-b border-line/70 bg-paper">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6 lg:px-8">
-      <a href="/" class="font-display text-[1.35rem] font-700 leading-none tracking-tight text-ink">PBB<span class="text-green">Smart!</span></a>
-      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-600 text-ink-soft">
-        <a href="/" class="transition-colors hover:text-ink">Beranda</a>
-        <a href="/istilah-pbb-p2/" class="transition-colors hover:text-ink">Istilah PBB-P2</a>
-        <a href="/alur-kerja-pbb-p2/" class="transition-colors hover:text-ink">Alur kerja</a>
-        <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener" class="rounded-lg bg-green px-3.5 py-2 text-on-green transition-colors hover:bg-green-deep">Jadwalkan Demo</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="logo" href="/">PBB<span>Smart!</span></a>
+    <nav aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/#fitur">Modul Inti</a><a href="/#panduan">Panduan</a><a href="/alur-kerja-pbb-p2/">Alur kerja</a><a href="/#faq">FAQ &amp; Inovasi</a><a class="mcta" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a></nav>
+    <a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
   </header>
 
+  <div class="banner" style="background-position:60% 55%" role="img" aria-label="Ilustrasi desa dengan petak sawah dan rumah"></div>
   <main>
-    <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-      <nav aria-label="Jejak halaman" class="text-xs text-muted"><a href="/" class="underline underline-offset-4 hover:text-ink">PBBSmart!</a> / SISMIOP adalah</nav>
-      <h1 class="mt-4 font-display text-3xl font-700 leading-tight text-balance sm:text-5xl">SISMIOP adalah sistem pengelolaan data objek pajak PBB</h1>
-      <p class="mt-5 text-base leading-relaxed text-ink-soft">SISMIOP adalah singkatan dari Sistem Manajemen Informasi Objek Pajak. Sistem ini dipakai untuk mengelola data objek pajak Pajak Bumi dan Bangunan (PBB): data bidang tanah dan bangunan, subjek pajaknya, nilainya, sampai pajak yang terutang. Di banyak daerah, SISMIOP lama menjadi dasar pengelolaan PBB-P2 oleh Bapenda.</p>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Apa yang dikelola SISMIOP</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">Secara umum SISMIOP mencakup pendataan objek dan subjek pajak, penilaian untuk menentukan NJOP, penetapan pajak yang terutang (SPPT), dan pelayanan serta pencatatan pembayaran. Data utamanya dikenali lewat NOP, yaitu nomor identitas setiap objek pajak.</p>
+    <div class="doc">
+    <details class="toc" open><summary>Daftar isi</summary><a href="#b1">Apa yang dikelola SISMIOP</a><a href="#b2">Mengapa daerah memodernisasi SISMIOP</a><a href="#b3">Modernisasi SISMIOP dengan PBBSmart!</a><a href="#b4">Pertanyaan yang sering diajukan</a><a href="#b5">Baca juga</a><a href="/#panduan">Semua panduan</a></details>
+    <article>
+      <nav class="crumb" aria-label="Jejak halaman"><a href="/">PBBSmart!</a> / SISMIOP adalah</nav>
+      <div class="strip" aria-label="Tahap kerja PBB-P2"><span class="now">1 Pendataan</span><span>2 Penilaian</span><span>3 e-SPPT</span><span>4 Bayar</span><span>5 Piutang</span></div>
+      <h1>SISMIOP adalah sistem pengelolaan data objek pajak PBB</h1>
+      <p>SISMIOP adalah singkatan dari Sistem Manajemen Informasi Objek Pajak. Sistem ini dipakai untuk mengelola data objek pajak Pajak Bumi dan Bangunan (PBB): data bidang tanah dan bangunan, subjek pajaknya, nilainya, sampai pajak yang terutang. Di banyak daerah, SISMIOP lama menjadi dasar pengelolaan PBB-P2 oleh Bapenda.</p>
+      <section>
+        <h2 id="b1">Apa yang dikelola SISMIOP</h2>
+        <p>Secara umum SISMIOP mencakup pendataan objek dan subjek pajak, penilaian untuk menentukan NJOP, penetapan pajak yang terutang (SPPT), dan pelayanan serta pencatatan pembayaran. Data utamanya dikenali lewat NOP, yaitu nomor identitas setiap objek pajak.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Mengapa daerah memodernisasi SISMIOP</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">Daerah yang ingin datanya terhubung dengan peta digital, bank, dan layanan online membutuhkan sistem berbasis web. Karena itu banyak Bapenda memindahkan pengelolaan data dari SISMIOP lama ke aplikasi yang lebih modern. Proses ini biasanya mencakup migrasi basis data dan pembersihan data yang sudah lama menumpuk.</p>
+      <section>
+        <h2 id="b2">Mengapa daerah memodernisasi SISMIOP</h2>
+        <p>Daerah yang ingin datanya terhubung dengan peta digital, bank, dan layanan online membutuhkan sistem berbasis web. Karena itu banyak Bapenda memindahkan pengelolaan data dari SISMIOP lama ke aplikasi yang lebih modern. Proses ini biasanya mencakup migrasi basis data dan pembersihan data yang sudah lama menumpuk.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Modernisasi SISMIOP dengan PBBSmart!</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">PBBSmart! oleh Technosmart adalah aplikasi pengelolaan PBB-P2 berbasis web untuk Bapenda. Aplikasi ini mendukung modernisasi dan migrasi basis data SISMIOP, pemetaan objek pajak berbasis SIG, penilaian massal dan individual, penerbitan e-SPPT, rekonsiliasi pembayaran dengan bank, serta pengelolaan piutang dan pembersihan data NOP.</p>
+      <section>
+        <h2 id="b3">Modernisasi SISMIOP dengan PBBSmart!</h2>
+        <p>PBBSmart! oleh Technosmart adalah aplikasi pengelolaan PBB-P2 berbasis web untuk Bapenda. Aplikasi ini mendukung modernisasi dan migrasi basis data SISMIOP, pemetaan objek pajak berbasis SIG, penilaian massal dan individual, penerbitan e-SPPT, rekonsiliasi pembayaran dengan bank, serta pengelolaan piutang dan pembersihan data NOP.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Pertanyaan yang sering diajukan</h2>
-        <h3 class="mt-5 font-display text-lg font-700 text-ink">Apakah SISMIOP sama dengan PBB-P2?</h3>
-        <p class="mt-2 text-base leading-relaxed text-ink-soft">Tidak. PBB-P2 adalah pajaknya, sedangkan SISMIOP adalah sistem untuk mengelola data objek pajak PBB.</p>
-        <h3 class="mt-5 font-display text-lg font-700 text-ink">Apakah SISMIOP masih dipakai?</h3>
-        <p class="mt-2 text-base leading-relaxed text-ink-soft">Kondisinya berbeda antar daerah. Sebagian daerah masih memakai SISMIOP, sebagian sudah berpindah ke aplikasi lain. Tanyakan ke Bapenda setempat untuk keadaan di daerah Anda.</p>
-        <h3 class="mt-5 font-display text-lg font-700 text-ink">Apa yang perlu disiapkan saat memodernisasi SISMIOP?</h3>
-        <p class="mt-2 text-base leading-relaxed text-ink-soft">Umumnya Bapenda menginventarisasi data yang ada, membersihkan NOP ganda atau tidak valid, merencanakan migrasi basis data, lalu menguji hasil migrasi sebelum sistem baru dipakai penuh.</p>
+      <section>
+        <h2 id="b4">Pertanyaan yang sering diajukan</h2>
+        <h3>Apakah SISMIOP sama dengan PBB-P2?</h3>
+        <p>Tidak. PBB-P2 adalah pajaknya, sedangkan SISMIOP adalah sistem untuk mengelola data objek pajak PBB.</p>
+        <h3>Apakah SISMIOP masih dipakai?</h3>
+        <p>Kondisinya berbeda antar daerah. Sebagian daerah masih memakai SISMIOP, sebagian sudah berpindah ke aplikasi lain. Tanyakan ke Bapenda setempat untuk keadaan di daerah Anda.</p>
+        <h3>Apa yang perlu disiapkan saat memodernisasi SISMIOP?</h3>
+        <p>Umumnya Bapenda menginventarisasi data yang ada, membersihkan NOP ganda atau tidak valid, merencanakan migrasi basis data, lalu menguji hasil migrasi sebelum sistem baru dipakai penuh.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-xl font-700 text-ink">Baca juga</h2>
-        <ul class="mt-3 list-disc space-y-1 pl-5 text-base text-ink-soft">
-          <li><a href="/istilah-pbb-p2/" class="text-green-deep underline underline-offset-4 hover:text-ink">Istilah PBB-P2</a></li>
-          <li><a href="/nop-pbb-p2-adalah/" class="text-green-deep underline underline-offset-4 hover:text-ink">NOP PBB-P2 adalah</a></li>
-          <li><a href="/piutang-pbb-p2-adalah/" class="text-green-deep underline underline-offset-4 hover:text-ink">Piutang PBB-P2 adalah</a></li>
+      <section>
+        <h2 id="b5">Baca juga</h2>
+        <ul>
+          <li><a href="/istilah-pbb-p2/">Istilah PBB-P2</a></li>
+          <li><a href="/nop-pbb-p2-adalah/">NOP PBB-P2 adalah</a></li>
+          <li><a href="/piutang-pbb-p2-adalah/">Piutang PBB-P2 adalah</a></li>
         </ul>
       </section>
-      <p class="mt-10 text-xs text-muted">Ringkasan umum untuk memahami istilah. Besaran, tarif, dan ketentuan teknis mengikuti peraturan daerah dan petunjuk instansi yang berwenang.</p>
-      <div class="mt-14 rounded-2xl border border-line/70 bg-card p-6 text-center">
-        <p class="font-display text-lg font-700 text-ink">Ingin melihat bagaimana PBBSmart! mendukung pekerjaan Bapenda Anda?</p>
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm font-600">
-          <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener" class="rounded-lg bg-green px-4 py-2.5 text-on-green transition-colors hover:bg-green-deep">Jadwalkan Demo</a>
-          <a href="/alur-kerja-pbb-p2/" class="text-green-deep underline underline-offset-4 hover:text-ink">Alur kerja PBB-P2</a>
-          <a href="/#fitur" class="text-green-deep underline underline-offset-4 hover:text-ink">Modul inti PBBSmart!</a>
+      <p class="small">Ringkasan umum untuk memahami istilah. Besaran, tarif, dan ketentuan teknis mengikuti peraturan daerah dan petunjuk instansi yang berwenang.</p>
+      <div class="box">
+        <p>Ingin melihat bagaimana PBBSmart! mendukung pekerjaan Bapenda Anda?</p>
+        <div>
+          <a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a>
+          <a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a>
+          <a href="/#fitur">Modul inti PBBSmart!</a>
         </div>
       </div>
     </article>
+    </div>
   </main>
 
-  <footer class="border-t border-line/70 bg-paper-2 py-10">
-    <div class="mx-auto max-w-4xl px-4 text-center text-xs text-muted sm:px-6 lg:px-8">
-      <p>&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
-      <p class="mt-2"><a href="/" class="underline underline-offset-4 hover:text-ink">Beranda</a> · <a href="/istilah-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Istilah PBB-P2</a> · <a href="/alur-kerja-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Alur kerja PBB-P2</a></p>
-      <p class="mt-2"><a href="/sismiop-adalah/" class="underline underline-offset-4 hover:text-ink">SISMIOP adalah</a> · <a href="/nop-pbb-p2-adalah/" class="underline underline-offset-4 hover:text-ink">NOP PBB-P2 adalah</a> · <a href="/njoptkp-adalah/" class="underline underline-offset-4 hover:text-ink">NJOPTKP adalah</a> · <a href="/piutang-pbb-p2-adalah/" class="underline underline-offset-4 hover:text-ink">Piutang PBB-P2 adalah</a></p>
-      <p class="mt-2"><a href="/rekonsiliasi-pembayaran-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Rekonsiliasi pembayaran PBB-P2</a> · <a href="/nir-zona-nilai-tanah-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Cara menentukan NIR dan ZNT</a></p>
-    </div>
+  <footer class="foot">
+    <p><a href="/">Beranda</a><a href="/istilah-pbb-p2/">Istilah PBB-P2</a><a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a><a href="/sismiop-adalah/">SISMIOP adalah</a><a href="/nop-pbb-p2-adalah/">NOP PBB-P2 adalah</a><a href="/njoptkp-adalah/">NJOPTKP adalah</a><a href="/piutang-pbb-p2-adalah/">Piutang PBB-P2 adalah</a><a href="/rekonsiliasi-pembayaran-pbb-p2/">Rekonsiliasi pembayaran PBB-P2</a><a href="/nir-zona-nilai-tanah-pbb-p2/">Cara menentukan NIR dan ZNT</a></p>
+    <p style="margin-top:14px">&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
   </footer>
+  <script src="/assets/menu.js"></script>
 </body>
 
 </html>

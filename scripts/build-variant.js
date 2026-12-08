@@ -13,7 +13,8 @@
 //   --gsc-file=googleXXXXXXXXXXXXXXXX.html  (or env GSC_FILE) writes the Search Console
 //                    "HTML file" verification file into dist/ (keep it in every later build)
 //
-// Always applied: a visible "test version, not the official site" notice; the owner's CNAME file is NOT copied.
+//   --no-notice      omit the visible "test version, not the official site" bar (only with the owner's permission)
+// Always applied: the owner's CNAME file is NOT copied.
 const fs = require('fs');
 const path = require('path');
 
@@ -29,6 +30,7 @@ const arg = (name) => {
 const siteUrl = (arg('site-url') || process.env.SITE_URL || '').replace(/\/+$/, '');
 const wa = (arg('wa') || process.env.WA_NUMBER || '').replace(/\D/g, '');
 const contactUrl = arg('contact-url') || process.env.CONTACT_URL || '';
+const showNotice = !process.argv.includes('--no-notice');
 const indexable = process.argv.includes('--index') || process.env.INDEX === '1';
 const gsc = (arg('gsc-verification') || process.env.GSC_VERIFICATION || '').trim();
 const gscFile = (arg('gsc-file') || process.env.GSC_FILE || '').trim();
@@ -53,6 +55,9 @@ const waLink = /https:\/\/wa\.me\/62818269291\?text=[^"]*/g;
 const text = encodeURIComponent('Halo, saya ingin menjadwalkan demo PBBSmart! (versi uji tugas kuliah).');
 mustReplace('WhatsApp links', waLink, (contactUrl || `https://wa.me/${wa}?text=${text}`).replace(/&/g, '&amp;'), 4);
 
+// An email or other non-WhatsApp contact must not be labelled as WhatsApp.
+if (contactUrl && !contactUrl.includes('wa.me')) html = html.split('Jadwalkan Demo via WhatsApp').join('Jadwalkan Demo');
+
 // 2. Own URLs (canonical, og:url, og:image, twitter:*, JSON-LD).
 html = html.split(OWNER_URL).join(siteUrl);
 
@@ -62,14 +67,14 @@ if (!indexable) {
 }
 
 // 4. Visible notice + room for it above the footer.
-const notice =
+const notice = !showNotice ? '' :
   '\n  <div role="note" style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#16222f;color:#f5f1e6;' +
   "font:600 12px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;padding:8px 12px;text-align:center\">" +
   'Versi uji untuk tugas kuliah (Kapita Selekta RPLD, UGM) — bukan situs resmi PBBSmart!. ' +
   `<a href="${OWNER_URL}/" rel="noopener" style="color:#7ee2a8;text-decoration:underline">Situs resmi</a></div>\n`;
 mustReplace('</body>', /<\/body>/, `${notice}</body>`, 1);
 const gscMeta = gsc ? `  <meta name="google-site-verification" content="${gsc}" />\n` : '';
-mustReplace('</head>', /<\/head>/, `${gscMeta}  <style>body{padding-bottom:44px}</style>\n</head>`, 1);
+mustReplace('</head>', /<\/head>/, `${gscMeta}${showNotice ? '  <style>body{padding-bottom:44px}</style>\n' : ''}</head>`, 1);
 
 const extraDirs = JSON.parse(fs.readFileSync(path.join(__dirname, 'pages.json'), 'utf8')).filter((d) => fs.existsSync(path.join(root, d, 'index.html')));
 // 5. Write dist/.
@@ -95,23 +100,24 @@ for (const d of extraDirs) {
   h = h.replace(waLink, (contactUrl || `https://wa.me/${wa}?text=${text}`).replace(/&/g, '&amp;'));
   h = h.split(OWNER_URL).join(siteUrl);
   if (!indexable) h = h.replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex, nofollow"');
-  h = h.replace(/<\/body>/, `${notice}</body>`).replace(/<\/head>/, '  <style>body{padding-bottom:44px}</style>\n</head>');
+  h = h.replace(/<\/body>/, `${notice}</body>`).replace(/<\/head>/, `${showNotice ? '  <style>body{padding-bottom:44px}</style>\n' : ''}</head>`);
   fs.mkdirSync(path.join(out, d), { recursive: true });
   fs.writeFileSync(path.join(out, d, 'index.html'), h);
 }
 
 // 6. Safety check: the owner's domain/number must only remain in the notice link.
+const expected = showNotice ? 1 : 0;
 const left = (fs.readFileSync(path.join(out, 'index.html'), 'utf8').match(new RegExp(OWNER_URL.replace(/\./g, '\\.'), 'g')) || []).length;
 const leftWa = (html.match(new RegExp(OWNER_WA, 'g')) || []).length;
 for (const d of extraDirs) {
   const c = (fs.readFileSync(path.join(out, d, 'index.html'), 'utf8').match(new RegExp(OWNER_URL.replace(/\./g, '\\.'), 'g')) || []).length;
-  if (c !== 1) fail(`safety check failed: owner domain x${c} in ${d}/index.html (expected 1)`);
+  if (c !== expected) fail(`safety check failed: owner domain x${c} in ${d}/index.html (expected ${expected})`);
 }
-if (left !== 1 || leftWa !== 0) fail(`safety check failed: owner domain x${left} (expected 1), owner number x${leftWa} (expected 0)`);
+if (left !== expected || leftWa !== 0) fail(`safety check failed: owner domain x${left} (expected ${expected}), owner number x${leftWa} (expected 0)`);
 
 console.log(`Built dist/ for ${siteUrl}`);
 console.log(`  indexing: ${indexable ? 'ALLOWED (index, follow + sitemap)' : 'blocked (noindex, nofollow)'}`);
 console.log(`  contact:  ${contactUrl || `https://wa.me/${wa}`}`);
 console.log(`  search console verification tag: ${gsc ? 'added' : 'not added'}`);
 console.log(`  search console verification file: ${gscFile || 'not added'}`);
-console.log('  notice:   visible "test version" bar added; owner CNAME not copied');
+console.log(`  notice:   ${showNotice ? 'visible "test version" bar added' : 'omitted (--no-notice)'}; owner CNAME not copied`);

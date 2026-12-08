@@ -1,16 +1,9 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    (function () {
-      const theme = localStorage.getItem('theme');
-      const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && isSystemDark)) { document.documentElement.classList.add('dark'); }
-    })();
-  </script>
   <title>Cara Rekonsiliasi Pembayaran PBB-P2: Langkah dan Daftar Periksa | PBBSmart!</title>
   <meta name="description" content="Cara rekonsiliasi pembayaran PBB-P2 untuk petugas Bapenda: data yang disiapkan, urutan pencocokan, jenis selisih dan penanganannya, serta daftar periksa harian." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -49,46 +42,44 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&display=optional" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/felt.css" />
 </head>
 
 <body>
-  <header class="border-b border-line/70 bg-paper">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6 lg:px-8">
-      <a href="/" class="font-display text-[1.35rem] font-700 leading-none tracking-tight text-ink">PBB<span class="text-green">Smart!</span></a>
-      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-600 text-ink-soft">
-        <a href="/" class="transition-colors hover:text-ink">Beranda</a>
-        <a href="/istilah-pbb-p2/" class="transition-colors hover:text-ink">Istilah PBB-P2</a>
-        <a href="/alur-kerja-pbb-p2/" class="transition-colors hover:text-ink">Alur kerja</a>
-        <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener" class="rounded-lg bg-green px-3.5 py-2 text-on-green transition-colors hover:bg-green-deep">Jadwalkan Demo</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="logo" href="/">PBB<span>Smart!</span></a>
+    <nav aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/#fitur">Modul Inti</a><a href="/#panduan">Panduan</a><a href="/alur-kerja-pbb-p2/">Alur kerja</a><a href="/#faq">FAQ &amp; Inovasi</a><a class="mcta" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a></nav>
+    <a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
   </header>
 
+  <div class="banner" style="background-position:55% 35%" role="img" aria-label="Ilustrasi desa dengan petak sawah dan rumah"></div>
   <main>
-    <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-      <nav aria-label="Jejak halaman" class="text-xs text-muted"><a href="/" class="underline underline-offset-4 hover:text-ink">PBBSmart!</a> / Rekonsiliasi pembayaran PBB-P2</nav>
-      <h1 class="mt-4 font-display text-3xl font-700 leading-tight text-balance sm:text-5xl">Cara rekonsiliasi pembayaran PBB-P2</h1>
-      <p class="mt-5 text-base leading-relaxed text-ink-soft">Rekonsiliasi pembayaran PBB-P2 adalah pencocokan uang yang diterima bank atau penyedia pembayaran dengan data ketetapan dan penerimaan di sistem pajak daerah. Tujuannya agar setiap setoran tercatat pada objek pajak dan tahun pajak yang benar. Urutan di bawah adalah saran praktik, bukan prosedur baku nasional.</p>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Dasar yang perlu diketahui</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">PP 35/2023 mengatur pembayaran pajak daerah melalui sistem pembayaran berbasis elektronik, dan pembayaran tunai dapat dipakai bila sistem itu belum tersedia. PP 12/2019 (Pasal 137) mewajibkan Bendahara Penerimaan menyetor penerimaan ke Rekening Kas Umum Daerah paling lambat satu hari, dengan pengecualian tertentu. Tenggat bagi bank atau penyedia pembayaran serta jadwal rekonsiliasi mengikuti peraturan daerah dan perjanjian kerja sama.</p>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">Contoh satu daerah: Peraturan Bupati Malang 190/2024 (Pasal 33) mewajibkan bank dan tempat pembayaran yang ditunjuk menyetor ke Rekening Kas Umum Daerah dan menyerahkan rincian transaksi paling lambat satu hari kerja berikutnya, lalu Bapenda merekonsiliasinya setiap hari kerja atau sewaktu-waktu bila diperlukan. Daerah lain dapat menetapkan ketentuan berbeda.</p>
+    <div class="doc">
+    <details class="toc" open><summary>Daftar isi</summary><a href="#b1">Dasar yang perlu diketahui</a><a href="#b2">Data yang disiapkan</a><a href="#b3">Urutan kerja</a><a href="#b4">Jenis selisih dan tindak lanjutnya</a><a href="#b5">Contoh pencocokan total (angka ilustrasi)</a><a href="#b6">Daftar periksa harian</a><a href="#b7">Dukungan di PBBSmart!</a><a href="#b8">Sumber</a><a href="#b9">Baca juga</a><a href="/#panduan">Semua panduan</a></details>
+    <article>
+      <nav class="crumb" aria-label="Jejak halaman"><a href="/">PBBSmart!</a> / Rekonsiliasi pembayaran PBB-P2</nav>
+      <div class="strip" aria-label="Tahap kerja PBB-P2"><span>1 Pendataan</span><span>2 Penilaian</span><span>3 e-SPPT</span><span class="now">4 Bayar</span><span>5 Piutang</span></div>
+      <h1>Cara rekonsiliasi pembayaran PBB-P2</h1>
+      <p>Rekonsiliasi pembayaran PBB-P2 adalah pencocokan uang yang diterima bank atau penyedia pembayaran dengan data ketetapan dan penerimaan di sistem pajak daerah. Tujuannya agar setiap setoran tercatat pada objek pajak dan tahun pajak yang benar. Urutan di bawah adalah saran praktik, bukan prosedur baku nasional.</p>
+      <section>
+        <h2 id="b1">Dasar yang perlu diketahui</h2>
+        <p>PP 35/2023 mengatur pembayaran pajak daerah melalui sistem pembayaran berbasis elektronik, dan pembayaran tunai dapat dipakai bila sistem itu belum tersedia. PP 12/2019 (Pasal 137) mewajibkan Bendahara Penerimaan menyetor penerimaan ke Rekening Kas Umum Daerah paling lambat satu hari, dengan pengecualian tertentu. Tenggat bagi bank atau penyedia pembayaran serta jadwal rekonsiliasi mengikuti peraturan daerah dan perjanjian kerja sama.</p>
+        <p>Contoh satu daerah: Peraturan Bupati Malang 190/2024 (Pasal 33) mewajibkan bank dan tempat pembayaran yang ditunjuk menyetor ke Rekening Kas Umum Daerah dan menyerahkan rincian transaksi paling lambat satu hari kerja berikutnya, lalu Bapenda merekonsiliasinya setiap hari kerja atau sewaktu-waktu bila diperlukan. Daerah lain dapat menetapkan ketentuan berbeda.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Data yang disiapkan</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-soft">
+      <section>
+        <h2 id="b2">Data yang disiapkan</h2>
+        <ul>
           <li>Rekap harian dan rincian transaksi dari bank atau penyedia pembayaran, untuk semua kanal</li>
           <li>Rekening koran rekening penampungan dan Rekening Kas Umum Daerah</li>
           <li>Data ketetapan (SPPT) dan status pembayaran di sistem PBB</li>
           <li>Daftar selisih hari sebelumnya yang belum selesai</li>
         </ul>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Urutan kerja</h2>
-        <ol class="mt-3 list-decimal space-y-2 pl-5 text-base leading-relaxed text-ink-soft">
+      <section>
+        <h2 id="b3">Urutan kerja</h2>
+        <ol>
           <li>Terima rekap dan rincian transaksi dari setiap kanal.</li>
           <li>Pastikan dana di rekening penampungan sudah disetor ke kas daerah sesuai tenggat daerah.</li>
           <li>Cocokkan total: jumlah transaksi dan nilai rupiah pada rekap, rekening koran, dan sistem.</li>
@@ -99,9 +90,9 @@
           <li>Buat laporan harian dan tutup bulanan: penerimaan, piutang, dan pembukuan.</li>
         </ol>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Jenis selisih dan tindak lanjutnya</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-soft">
+      <section>
+        <h2 id="b4">Jenis selisih dan tindak lanjutnya</h2>
+        <ul>
           <li>Beda waktu (transaksi lewat batas jam tutup): cocokkan pada hari berikutnya.</li>
           <li>Sudah dibayar di bank tetapi belum tercatat di sistem: minta bukti dan nomor referensi, lalu posting setelah diverifikasi.</li>
           <li>Tercatat di sistem tetapi dana tidak ada: jangan tandai lunas dulu dan konfirmasi ke bank.</li>
@@ -110,13 +101,13 @@
           <li>Transaksi dibatalkan (reversal): pastikan status di sistem ikut dibatalkan.</li>
         </ul>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Contoh pencocokan total (angka ilustrasi)</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">Rekap bank menunjukkan 120 transaksi senilai Rp48.000.000, sedangkan sistem mencatat 118 transaksi senilai Rp47.400.000. Selisihnya 2 transaksi senilai Rp600.000. Petugas mencari dua nomor referensi yang ada di rekap bank tetapi tidak ada di sistem, memeriksa NOP dan tahun pajaknya, lalu mencatat hasilnya. Pencocokan per transaksi tetap diperlukan walaupun total sama, karena selisih bisa saling menutupi. Hari itu belum dianggap selesai sebelum kedua transaksi diposting atau masuk daftar belum teridentifikasi.</p>
+      <section>
+        <h2 id="b5">Contoh pencocokan total (angka ilustrasi)</h2>
+        <p>Rekap bank menunjukkan 120 transaksi senilai Rp48.000.000, sedangkan sistem mencatat 118 transaksi senilai Rp47.400.000. Selisihnya 2 transaksi senilai Rp600.000. Petugas mencari dua nomor referensi yang ada di rekap bank tetapi tidak ada di sistem, memeriksa NOP dan tahun pajaknya, lalu mencatat hasilnya. Pencocokan per transaksi tetap diperlukan walaupun total sama, karena selisih bisa saling menutupi. Hari itu belum dianggap selesai sebelum kedua transaksi diposting atau masuk daftar belum teridentifikasi.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Daftar periksa harian</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-soft">
+      <section>
+        <h2 id="b6">Daftar periksa harian</h2>
+        <ul>
           <li>Berkas semua kanal sudah diterima</li>
           <li>Total jumlah dan nilai sama, atau selisihnya sudah terdaftar</li>
           <li>Setoran ke kas daerah sudah terkonfirmasi</li>
@@ -126,46 +117,44 @@
           <li>Berita acara sudah ditandatangani</li>
         </ul>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Dukungan di PBBSmart!</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">PBBSmart! oleh Technosmart mendukung rekonsiliasi pembayaran dengan Bank BPD melalui integrasi Host-to-Host, serta pengelolaan piutang dan pembersihan data NOP.</p>
+      <section>
+        <h2 id="b7">Dukungan di PBBSmart!</h2>
+        <p>PBBSmart! oleh Technosmart mendukung rekonsiliasi pembayaran dengan Bank BPD melalui integrasi Host-to-Host, serta pengelolaan piutang dan pembersihan data NOP.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-xl font-700 text-ink">Sumber</h2>
-        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-soft">
-          <li><a href="https://jdih.kemenkeu.go.id/download/06195e1e-c66b-4254-b3b0-877cfa443aa3/35TAHUN2023PP.pdf" target="_blank" rel="noopener" class="text-green-deep underline underline-offset-4 hover:text-ink">PP 35/2023 tentang Ketentuan Umum Pajak Daerah dan Retribusi Daerah (Pasal 59)</a></li>
-          <li><a href="https://jdih.kemenkeu.go.id/FullText/2019/12TAHUN2019PP.pdf" target="_blank" rel="noopener" class="text-green-deep underline underline-offset-4 hover:text-ink">PP 12/2019 tentang Pengelolaan Keuangan Daerah (Pasal 137)</a></li>
-          <li><a href="https://jdih.malangkab.go.id/dokumen/peraturan-bupati-190-2024/berkas/document" target="_blank" rel="noopener" class="text-green-deep underline underline-offset-4 hover:text-ink">Peraturan Bupati Malang 190/2024 (Pasal 32 dan 33), sebagai contoh ketentuan daerah</a></li>
+      <section>
+        <h2 id="b8">Sumber</h2>
+        <ul>
+          <li><a href="https://jdih.kemenkeu.go.id/download/06195e1e-c66b-4254-b3b0-877cfa443aa3/35TAHUN2023PP.pdf" target="_blank" rel="noopener">PP 35/2023 tentang Ketentuan Umum Pajak Daerah dan Retribusi Daerah (Pasal 59)</a></li>
+          <li><a href="https://jdih.kemenkeu.go.id/FullText/2019/12TAHUN2019PP.pdf" target="_blank" rel="noopener">PP 12/2019 tentang Pengelolaan Keuangan Daerah (Pasal 137)</a></li>
+          <li><a href="https://jdih.malangkab.go.id/dokumen/peraturan-bupati-190-2024/berkas/document" target="_blank" rel="noopener">Peraturan Bupati Malang 190/2024 (Pasal 32 dan 33), sebagai contoh ketentuan daerah</a></li>
         </ul>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-xl font-700 text-ink">Baca juga</h2>
-        <ul class="mt-3 list-disc space-y-1 pl-5 text-base text-ink-soft">
-          <li><a href="/piutang-pbb-p2-adalah/" class="text-green-deep underline underline-offset-4 hover:text-ink">Piutang PBB-P2 adalah</a></li>
-          <li><a href="/nop-pbb-p2-adalah/" class="text-green-deep underline underline-offset-4 hover:text-ink">NOP PBB-P2 adalah</a></li>
-          <li><a href="/istilah-pbb-p2/" class="text-green-deep underline underline-offset-4 hover:text-ink">Istilah PBB-P2</a></li>
+      <section>
+        <h2 id="b9">Baca juga</h2>
+        <ul>
+          <li><a href="/piutang-pbb-p2-adalah/">Piutang PBB-P2 adalah</a></li>
+          <li><a href="/nop-pbb-p2-adalah/">NOP PBB-P2 adalah</a></li>
+          <li><a href="/istilah-pbb-p2/">Istilah PBB-P2</a></li>
         </ul>
       </section>
-      <p class="mt-10 text-xs text-muted">Panduan umum, bukan nasihat hukum. Tenggat, format, dan kewenangan mengikuti peraturan daerah, perjanjian dengan bank, dan petunjuk instansi yang berwenang. Peraturan dapat berubah; periksa versi terbaru sebelum dipakai.</p>
-      <div class="mt-14 rounded-2xl border border-line/70 bg-card p-6 text-center">
-        <p class="font-display text-lg font-700 text-ink">Ingin melihat bagaimana PBBSmart! mendukung pekerjaan Bapenda Anda?</p>
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm font-600">
-          <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener" class="rounded-lg bg-green px-4 py-2.5 text-on-green transition-colors hover:bg-green-deep">Jadwalkan Demo</a>
-          <a href="/alur-kerja-pbb-p2/" class="text-green-deep underline underline-offset-4 hover:text-ink">Alur kerja PBB-P2</a>
-          <a href="/#fitur" class="text-green-deep underline underline-offset-4 hover:text-ink">Modul inti PBBSmart!</a>
+      <p class="small">Panduan umum, bukan nasihat hukum. Tenggat, format, dan kewenangan mengikuti peraturan daerah, perjanjian dengan bank, dan petunjuk instansi yang berwenang. Peraturan dapat berubah; periksa versi terbaru sebelum dipakai.</p>
+      <div class="box">
+        <p>Ingin melihat bagaimana PBBSmart! mendukung pekerjaan Bapenda Anda?</p>
+        <div>
+          <a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a>
+          <a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a>
+          <a href="/#fitur">Modul inti PBBSmart!</a>
         </div>
       </div>
     </article>
+    </div>
   </main>
 
-  <footer class="border-t border-line/70 bg-paper-2 py-10">
-    <div class="mx-auto max-w-4xl px-4 text-center text-xs text-muted sm:px-6 lg:px-8">
-      <p>&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
-      <p class="mt-2"><a href="/" class="underline underline-offset-4 hover:text-ink">Beranda</a> · <a href="/istilah-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Istilah PBB-P2</a> · <a href="/alur-kerja-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Alur kerja PBB-P2</a></p>
-      <p class="mt-2"><a href="/sismiop-adalah/" class="underline underline-offset-4 hover:text-ink">SISMIOP adalah</a> · <a href="/nop-pbb-p2-adalah/" class="underline underline-offset-4 hover:text-ink">NOP PBB-P2 adalah</a> · <a href="/njoptkp-adalah/" class="underline underline-offset-4 hover:text-ink">NJOPTKP adalah</a> · <a href="/piutang-pbb-p2-adalah/" class="underline underline-offset-4 hover:text-ink">Piutang PBB-P2 adalah</a></p>
-      <p class="mt-2"><a href="/rekonsiliasi-pembayaran-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Rekonsiliasi pembayaran PBB-P2</a> · <a href="/nir-zona-nilai-tanah-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Cara menentukan NIR dan ZNT</a></p>
-    </div>
+  <footer class="foot">
+    <p><a href="/">Beranda</a><a href="/istilah-pbb-p2/">Istilah PBB-P2</a><a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a><a href="/sismiop-adalah/">SISMIOP adalah</a><a href="/nop-pbb-p2-adalah/">NOP PBB-P2 adalah</a><a href="/njoptkp-adalah/">NJOPTKP adalah</a><a href="/piutang-pbb-p2-adalah/">Piutang PBB-P2 adalah</a><a href="/rekonsiliasi-pembayaran-pbb-p2/">Rekonsiliasi pembayaran PBB-P2</a><a href="/nir-zona-nilai-tanah-pbb-p2/">Cara menentukan NIR dan ZNT</a></p>
+    <p style="margin-top:14px">&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
   </footer>
+  <script src="/assets/menu.js"></script>
 </body>
 
 </html>

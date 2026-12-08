@@ -1,16 +1,9 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    (function () {
-      const theme = localStorage.getItem('theme');
-      const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && isSystemDark)) { document.documentElement.classList.add('dark'); }
-    })();
-  </script>
   <title>Istilah PBB-P2: Arti NOP, SPPT, NJOP, ZNT &amp; SISMIOP | PBBSmart!</title>
   <meta name="description" content="Penjelasan singkat istilah pengelolaan PBB-P2 untuk Bapenda: PBB-P2, NOP, SPPT dan e-SPPT, NJOP, ZNT, penilaian massal, SISMIOP, dan piutang PBB." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -103,91 +96,87 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&display=optional" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/felt.css" />
 </head>
 
 <body>
-  <header class="border-b border-line/70 bg-paper">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6 lg:px-8">
-      <a href="/" class="font-display text-[1.35rem] font-700 leading-none tracking-tight text-ink">PBB<span class="text-green">Smart!</span></a>
-      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-600 text-ink-soft">
-        <a href="/" class="transition-colors hover:text-ink">Beranda</a>
-        <a href="/istilah-pbb-p2/" class="transition-colors hover:text-ink">Istilah PBB-P2</a>
-        <a href="/alur-kerja-pbb-p2/" class="transition-colors hover:text-ink">Alur kerja</a>
-        <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener" class="rounded-lg bg-green px-3.5 py-2 text-on-green transition-colors hover:bg-green-deep">Jadwalkan Demo</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="logo" href="/">PBB<span>Smart!</span></a>
+    <nav aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/#fitur">Modul Inti</a><a href="/#panduan">Panduan</a><a href="/alur-kerja-pbb-p2/">Alur kerja</a><a href="/#faq">FAQ &amp; Inovasi</a><a class="mcta" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a></nav>
+    <a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a>
+    <button class="menu" type="button" aria-expanded="false">Menu</button>
   </header>
 
+  <div class="banner" style="background-position:78% 30%" role="img" aria-label="Ilustrasi desa dengan petak sawah dan rumah"></div>
   <main>
-    <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-      <nav aria-label="Jejak halaman" class="text-xs text-muted"><a href="/" class="underline underline-offset-4 hover:text-ink">PBBSmart!</a> / Istilah PBB-P2</nav>
-      <h1 class="mt-4 font-display text-3xl font-700 leading-tight text-balance sm:text-5xl">Istilah penting dalam pengelolaan PBB-P2</h1>
-      <p class="mt-5 text-base leading-relaxed text-ink-soft">Halaman ini menjelaskan istilah yang sering muncul saat Bapenda mengelola Pajak Bumi dan Bangunan Perdesaan dan Perkotaan (PBB-P2). Penjelasannya ringkas dan bersifat umum. Untuk ketentuan yang berlaku di daerah Anda, rujuk peraturan daerah dan petunjuk dari instansi yang berwenang.</p>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">PBB-P2 adalah</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">PBB-P2 adalah Pajak Bumi dan Bangunan sektor Perdesaan dan Perkotaan, yaitu pajak atas bumi dan/atau bangunan yang dipungut oleh pemerintah kabupaten/kota dan dikelola oleh Bapenda. PBBSmart! mendukung pengelolaannya dari pendataan objek pajak sampai penagihan.</p>
+    <div class="doc">
+    <details class="toc" open><summary>Daftar isi</summary><a href="#b1">PBB-P2 adalah</a><a href="#b2">NOP (Nomor Objek Pajak) adalah</a><a href="#b3">SPPT dan e-SPPT adalah</a><a href="#b4">NJOP, NJOPTKP, dan NJKP adalah</a><a href="#b5">ZNT (Zona Nilai Tanah) adalah</a><a href="#b6">Penilaian massal dan penilaian individual</a><a href="#b7">SISMIOP adalah</a><a href="#b8">Piutang PBB-P2 adalah</a><a href="#b9">Rekonsiliasi pembayaran dan Host-to-Host (H2H)</a><a href="/#panduan">Semua panduan</a></details>
+    <article>
+      <nav class="crumb" aria-label="Jejak halaman"><a href="/">PBBSmart!</a> / Istilah PBB-P2</nav>
+      
+      <h1>Istilah penting dalam pengelolaan PBB-P2</h1>
+      <p>Halaman ini menjelaskan istilah yang sering muncul saat Bapenda mengelola Pajak Bumi dan Bangunan Perdesaan dan Perkotaan (PBB-P2). Penjelasannya ringkas dan bersifat umum. Untuk ketentuan yang berlaku di daerah Anda, rujuk peraturan daerah dan petunjuk dari instansi yang berwenang.</p>
+      <section>
+        <h2 id="b1">PBB-P2 adalah</h2>
+        <p>PBB-P2 adalah Pajak Bumi dan Bangunan sektor Perdesaan dan Perkotaan, yaitu pajak atas bumi dan/atau bangunan yang dipungut oleh pemerintah kabupaten/kota dan dikelola oleh Bapenda. PBBSmart! mendukung pengelolaannya dari pendataan objek pajak sampai penagihan.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">NOP (Nomor Objek Pajak) adalah</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">NOP adalah nomor identitas setiap objek pajak, yaitu satu bidang tanah dan/atau bangunan. Nomor ini terdiri dari 18 digit yang menunjukkan wilayah dan urutan objek. NOP ganda atau tidak valid membuat data pajak tidak akurat, sehingga Bapenda perlu membersihkan (cleansing) data NOP secara berkala.</p>
-        <p class="mt-2 text-sm"><a href="/nop-pbb-p2-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Selengkapnya: NOP PBB-P2 adalah</a></p>
+      <section>
+        <h2 id="b2">NOP (Nomor Objek Pajak) adalah</h2>
+        <p>NOP adalah nomor identitas setiap objek pajak, yaitu satu bidang tanah dan/atau bangunan. Nomor ini terdiri dari 18 digit yang menunjukkan wilayah dan urutan objek. NOP ganda atau tidak valid membuat data pajak tidak akurat, sehingga Bapenda perlu membersihkan (cleansing) data NOP secara berkala.</p>
+        <p><a href="/nop-pbb-p2-adalah/">Selengkapnya: NOP PBB-P2 adalah</a></p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">SPPT dan e-SPPT adalah</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">SPPT (Surat Pemberitahuan Pajak Terutang) memberitahukan besaran pajak yang harus dibayar Wajib Pajak untuk satu objek pajak. e-SPPT adalah versi elektroniknya, yang dapat didistribusikan secara massal dan diunduh Wajib Pajak.</p>
+      <section>
+        <h2 id="b3">SPPT dan e-SPPT adalah</h2>
+        <p>SPPT (Surat Pemberitahuan Pajak Terutang) memberitahukan besaran pajak yang harus dibayar Wajib Pajak untuk satu objek pajak. e-SPPT adalah versi elektroniknya, yang dapat didistribusikan secara massal dan diunduh Wajib Pajak.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">NJOP, NJOPTKP, dan NJKP adalah</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">NJOP (Nilai Jual Objek Pajak) adalah nilai objek pajak yang menjadi salah satu dasar penghitungan PBB-P2. NJOPTKP (NJOP Tidak Kena Pajak) adalah bagian nilai yang tidak dikenai pajak, dan besarnya mengikuti ketentuan daerah. NJKP (Nilai Jual Kena Pajak) adalah bagian NJOP yang menjadi dasar pengenaan pajak.</p>
-        <p class="mt-2 text-sm"><a href="/njoptkp-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Selengkapnya: NJOPTKP adalah</a></p>
+      <section>
+        <h2 id="b4">NJOP, NJOPTKP, dan NJKP adalah</h2>
+        <p>NJOP (Nilai Jual Objek Pajak) adalah nilai objek pajak yang menjadi salah satu dasar penghitungan PBB-P2. NJOPTKP (NJOP Tidak Kena Pajak) adalah bagian nilai yang tidak dikenai pajak, dan besarnya mengikuti ketentuan daerah. NJKP (Nilai Jual Kena Pajak) adalah bagian NJOP yang menjadi dasar pengenaan pajak.</p>
+        <p><a href="/njoptkp-adalah/">Selengkapnya: NJOPTKP adalah</a></p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">ZNT (Zona Nilai Tanah) adalah</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">ZNT adalah pengelompokan wilayah yang nilai tanahnya relatif sama. Zona ini menjadi acuan saat menilai tanah, sehingga batas zona dan datanya perlu diperbarui agar nilai objek pajak tetap wajar.</p>
-        <p class="mt-2 text-sm"><a href="/nir-zona-nilai-tanah-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Selengkapnya: Cara menentukan NIR dan ZNT</a></p>
+      <section>
+        <h2 id="b5">ZNT (Zona Nilai Tanah) adalah</h2>
+        <p>ZNT adalah pengelompokan wilayah yang nilai tanahnya relatif sama. Zona ini menjadi acuan saat menilai tanah, sehingga batas zona dan datanya perlu diperbarui agar nilai objek pajak tetap wajar.</p>
+        <p><a href="/nir-zona-nilai-tanah-pbb-p2/">Selengkapnya: Cara menentukan NIR dan ZNT</a></p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Penilaian massal dan penilaian individual</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">Penilaian massal menilai banyak objek pajak sekaligus berdasarkan zona dan data pasar. Penilaian individual dipakai untuk objek yang memerlukan penilaian tersendiri, misalnya Obyek Pajak Karakteristik Khusus seperti jalan tol, bandar udara, dan pelabuhan.</p>
+      <section>
+        <h2 id="b6">Penilaian massal dan penilaian individual</h2>
+        <p>Penilaian massal menilai banyak objek pajak sekaligus berdasarkan zona dan data pasar. Penilaian individual dipakai untuk objek yang memerlukan penilaian tersendiri, misalnya Obyek Pajak Karakteristik Khusus seperti jalan tol, bandar udara, dan pelabuhan.</p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">SISMIOP adalah</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">SISMIOP (Sistem Manajemen Informasi Objek Pajak) adalah sistem pengelolaan data objek pajak PBB yang lama dipakai di daerah. PBBSmart! memodernisasi pengelolaan data tersebut ke aplikasi berbasis web.</p>
-        <p class="mt-2 text-sm"><a href="/sismiop-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Selengkapnya: SISMIOP adalah</a></p>
+      <section>
+        <h2 id="b7">SISMIOP adalah</h2>
+        <p>SISMIOP (Sistem Manajemen Informasi Objek Pajak) adalah sistem pengelolaan data objek pajak PBB yang lama dipakai di daerah. PBBSmart! memodernisasi pengelolaan data tersebut ke aplikasi berbasis web.</p>
+        <p><a href="/sismiop-adalah/">Selengkapnya: SISMIOP adalah</a></p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Piutang PBB-P2 adalah</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">Piutang PBB-P2 adalah pajak yang sudah ditetapkan tetapi belum dibayar (tunggakan). Bapenda perlu memantau umur tunggakan, menerbitkan surat teguran, dan memastikan datanya bersih dari NOP ganda atau objek yang tidak valid.</p>
-        <p class="mt-2 text-sm"><a href="/piutang-pbb-p2-adalah/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Selengkapnya: Piutang PBB-P2 adalah</a></p>
+      <section>
+        <h2 id="b8">Piutang PBB-P2 adalah</h2>
+        <p>Piutang PBB-P2 adalah pajak yang sudah ditetapkan tetapi belum dibayar (tunggakan). Bapenda perlu memantau umur tunggakan, menerbitkan surat teguran, dan memastikan datanya bersih dari NOP ganda atau objek yang tidak valid.</p>
+        <p><a href="/piutang-pbb-p2-adalah/">Selengkapnya: Piutang PBB-P2 adalah</a></p>
       </section>
-      <section class="mt-10">
-        <h2 class="font-display text-2xl font-700 text-ink">Rekonsiliasi pembayaran dan Host-to-Host (H2H)</h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">Rekonsiliasi adalah pencocokan data pembayaran dari bank dengan data ketetapan di sistem. Integrasi Host-to-Host (H2H) menghubungkan sistem pajak langsung dengan bank, sehingga pembayaran tercatat tanpa input manual.</p>
-        <p class="mt-2 text-sm"><a href="/rekonsiliasi-pembayaran-pbb-p2/" class="font-600 text-green-deep underline underline-offset-4 hover:text-ink">Selengkapnya: Cara rekonsiliasi pembayaran PBB-P2</a></p>
+      <section>
+        <h2 id="b9">Rekonsiliasi pembayaran dan Host-to-Host (H2H)</h2>
+        <p>Rekonsiliasi adalah pencocokan data pembayaran dari bank dengan data ketetapan di sistem. Integrasi Host-to-Host (H2H) menghubungkan sistem pajak langsung dengan bank, sehingga pembayaran tercatat tanpa input manual.</p>
+        <p><a href="/rekonsiliasi-pembayaran-pbb-p2/">Selengkapnya: Cara rekonsiliasi pembayaran PBB-P2</a></p>
       </section>
-      <p class="mt-10 text-xs text-muted">Ringkasan umum untuk memahami istilah. Besaran, tarif, dan ketentuan teknis mengikuti peraturan daerah dan petunjuk instansi yang berwenang.</p>
-      <div class="mt-14 rounded-2xl border border-line/70 bg-card p-6 text-center">
-        <p class="font-display text-lg font-700 text-ink">Ingin melihat bagaimana PBBSmart! mendukung pekerjaan Bapenda Anda?</p>
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm font-600">
-          <a href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener" class="rounded-lg bg-green px-4 py-2.5 text-on-green transition-colors hover:bg-green-deep">Jadwalkan Demo</a>
-          <a href="/alur-kerja-pbb-p2/" class="text-green-deep underline underline-offset-4 hover:text-ink">Alur kerja PBB-P2</a>
-          <a href="/#fitur" class="text-green-deep underline underline-offset-4 hover:text-ink">Modul inti PBBSmart!</a>
+      <p class="small">Ringkasan umum untuk memahami istilah. Besaran, tarif, dan ketentuan teknis mengikuti peraturan daerah dan petunjuk instansi yang berwenang.</p>
+      <div class="box">
+        <p>Ingin melihat bagaimana PBBSmart! mendukung pekerjaan Bapenda Anda?</p>
+        <div>
+          <a class="btn" href="https://wa.me/62818269291?text=Halo%20Bapak%20Chairul%2C%20saya%20ingin%20menjadwalkan%20demo%20PBBSmart%21." target="_blank" rel="noopener">Jadwalkan Demo</a>
+          <a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a>
+          <a href="/#fitur">Modul inti PBBSmart!</a>
         </div>
       </div>
     </article>
+    </div>
   </main>
 
-  <footer class="border-t border-line/70 bg-paper-2 py-10">
-    <div class="mx-auto max-w-4xl px-4 text-center text-xs text-muted sm:px-6 lg:px-8">
-      <p>&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
-      <p class="mt-2"><a href="/" class="underline underline-offset-4 hover:text-ink">Beranda</a> · <a href="/istilah-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Istilah PBB-P2</a> · <a href="/alur-kerja-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Alur kerja PBB-P2</a></p>
-      <p class="mt-2"><a href="/sismiop-adalah/" class="underline underline-offset-4 hover:text-ink">SISMIOP adalah</a> · <a href="/nop-pbb-p2-adalah/" class="underline underline-offset-4 hover:text-ink">NOP PBB-P2 adalah</a> · <a href="/njoptkp-adalah/" class="underline underline-offset-4 hover:text-ink">NJOPTKP adalah</a> · <a href="/piutang-pbb-p2-adalah/" class="underline underline-offset-4 hover:text-ink">Piutang PBB-P2 adalah</a></p>
-      <p class="mt-2"><a href="/rekonsiliasi-pembayaran-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Rekonsiliasi pembayaran PBB-P2</a> · <a href="/nir-zona-nilai-tanah-pbb-p2/" class="underline underline-offset-4 hover:text-ink">Cara menentukan NIR dan ZNT</a></p>
-    </div>
+  <footer class="foot">
+    <p><a href="/">Beranda</a><a href="/istilah-pbb-p2/">Istilah PBB-P2</a><a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a><a href="/sismiop-adalah/">SISMIOP adalah</a><a href="/nop-pbb-p2-adalah/">NOP PBB-P2 adalah</a><a href="/njoptkp-adalah/">NJOPTKP adalah</a><a href="/piutang-pbb-p2-adalah/">Piutang PBB-P2 adalah</a><a href="/rekonsiliasi-pembayaran-pbb-p2/">Rekonsiliasi pembayaran PBB-P2</a><a href="/nir-zona-nilai-tanah-pbb-p2/">Cara menentukan NIR dan ZNT</a></p>
+    <p style="margin-top:14px">&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
   </footer>
+  <script src="/assets/menu.js"></script>
 </body>
 
 </html>
