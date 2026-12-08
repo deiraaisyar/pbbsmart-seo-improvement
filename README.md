@@ -20,6 +20,7 @@ This is a university assignment (Kapita Selekta RPLD, Universitas Gadjah Mada) o
 - The "PBB Smart" spelling in visible text, because Google rewrites "pbbsmart" to "pbb smart"
 - Standalone guide pages with internal links, and a "Panduan" (guides) menu
 - Sitemap, robots.txt and Google Search Console monitoring
+- A redesigned interface (December 2026). The village illustration was generated with AI in Canva; objects and figures shown on it are fictional sample data
 
 Ranking results are still being measured. No ranking improvement is claimed.
 
@@ -30,7 +31,7 @@ The site is plain static HTML. Node is only needed to build it.
 ```bash
 npm install
 node scripts/build-pages.js
-npm run build:variant -- --site-url=https://pbbsmart.netlify.app --contact-url=mailto:demo@example.com --index
+npm run build:variant -- --site-url=https://pbbsmart.netlify.app --contact-url=mailto:demo@example.com --index --no-notice
 ```
 
 The deployable site is written to `dist/`.

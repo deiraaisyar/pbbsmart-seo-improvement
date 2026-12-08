@@ -1,0 +1,25 @@
+date,time_wib,engine,device,query,in_top10,position,observed_url,notes
+2026-11-25,22:20-22:50,Google,desktop,PBBSmart,no,,,"Google rewrote the query to ""PBB Smart""; results are bill-payment articles"
+2026-11-25,22:20-22:50,Google,desktop,PBBSmart Technosmart,no,,,"Google rewrote the query to ""PBB Smart Technosmart"""
+2026-11-25,22:20-22:50,Google,desktop,aplikasi PBB untuk Bapenda,no,,,
+2026-11-25,22:20-22:50,Google,desktop,sistem informasi PBB-P2,no,,,
+2026-11-25,22:20-22:50,Google,desktop,modernisasi SISMIOP,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Google,desktop,pengelolaan piutang PBB,no,,,
+2026-11-25,22:20-22:50,Google,mobile,PBBSmart,no,,,
+2026-11-25,22:20-22:50,Google,mobile,PBBSmart Technosmart,no,,,"AI overview shown; only 3 organic results above the fold were captured"
+2026-11-25,22:20-22:50,Google,mobile,aplikasi PBB untuk Bapenda,no,,,AI overview shown
+2026-11-25,22:20-22:50,Google,mobile,sistem informasi PBB-P2,no,,,AI overview shown
+2026-11-25,22:20-22:50,Google,mobile,modernisasi SISMIOP,yes,1,https://pbb.technosmart.id/,AI overview shown
+2026-11-25,22:20-22:50,Google,mobile,pengelolaan piutang PBB,no,,,AI overview shown
+2026-11-25,22:20-22:50,Bing,desktop,PBBSmart,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,desktop,PBBSmart Technosmart,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,desktop,aplikasi PBB untuk Bapenda,yes,4,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,desktop,sistem informasi PBB-P2,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,desktop,modernisasi SISMIOP,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,desktop,pengelolaan piutang PBB,no,,,
+2026-11-25,22:20-22:50,Bing,mobile,PBBSmart,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,mobile,PBBSmart Technosmart,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,mobile,aplikasi PBB untuk Bapenda,yes,4,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,mobile,sistem informasi PBB-P2,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,mobile,modernisasi SISMIOP,yes,1,https://pbb.technosmart.id/,
+2026-11-25,22:20-22:50,Bing,mobile,pengelolaan piutang PBB,no,,,

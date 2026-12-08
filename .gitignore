@@ -8,3 +8,7 @@ Thumbs.db
 
 # logs
 *.log
+
+# deps
+node_modules/
+dist/
