@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Technosmart" />
+  <meta name="theme-color" content="#16222f" />
+  <title>PBBSmart! (PBB Smart) — Aplikasi PBB-P2 untuk Bapenda</title>
+  <link rel="canonical" href="https://pbbsmart.netlify.app/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pbbsmart.netlify.app/" />
+  <meta property="og:title" content="PBBSmart! (PBB Smart) — Aplikasi PBB-P2 untuk Bapenda" />
+  <meta property="og:description" content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
+  <meta property="og:image" content="https://pbbsmart.netlify.app/assets/desa-1200.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="960" />
+  <meta property="og:image:alt" content="Ilustrasi desa dilihat dari atas dengan petak sawah dan rumah" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="PBBSmart!" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://pbbsmart.netlify.app/" />
+  <meta name="twitter:title" content="PBBSmart! (PBB Smart) — Aplikasi PBB-P2 untuk Bapenda" />
+  <meta name="twitter:description" content="PBBSmart! oleh Technosmart: aplikasi web pengelolaan PBB-P2 untuk Bapenda. Pendataan objek pajak, pemetaan SIG, penilaian massal NJOP/ZNT, e-SPPT, pemantauan pembayaran." />
+  <meta name="twitter:image" content="https://pbbsmart.netlify.app/assets/desa-1200.jpg" />
+  <meta name="twitter:image:alt" content="Ilustrasi desa dilihat dari atas dengan petak sawah dan rumah" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PBBSmart!",
+    "alternateName": "PBBSmart",
+    "author": { "@type": "Organization", "name": "Technosmart", "url": "https://technosmart.id/" },
+    "operatingSystem": "Web",
+    "applicationCategory": "BusinessApplication",
+    "description": "Aplikasi web untuk pengelolaan Pajak Bumi dan Bangunan Perdesaan dan Perkotaan (PBB-P2) bagi Bapenda: pemetaan spasial, Zona Nilai Tanah (ZNT), penilaian massal NJOP, e-SPPT, dan rekonsiliasi pembayaran bank.",
+    "featureList": [
+      "Modernisasi & Migrasi Basis Data SISMIOP Berbasis Web",
+      "Sistem Informasi Geografis (SIG) & Pemetaan Spasial Objek Pajak",
+      "Manajemen Zona Nilai Tanah (ZNT) & Simulasi Tarif NJOP",
+      "Penilaian Massal & Penilaian Individual (NJOPTKP, NJKP)",
+      "Pengelolaan Obyek Pajak Karakteristik Khusus",
+      "Penerbitan & Distribusi e-SPPT Massal QR Code",
+      "Otomatisasi Penagihan Piutang & Surat Teguran Terjadwal",
+      "Rekonsiliasi Real-time Pembayaran Bank BPD & Host-to-Host"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PBBSmart!",
+    "alternateName": ["PBBSmart", "PBB Smart"],
+    "url": "https://pbbsmart.netlify.app/",
+    "publisher": { "@type": "Organization", "name": "Technosmart", "url": "https://technosmart.id/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Technosmart",
+    "url": "https://technosmart.id/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Apa itu PBBSmart! dan apa bedanya dengan SISMIOP konvensional?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PBBSmart! adalah aplikasi Sistem Informasi Manajemen PBB-P2 (SIM PBB) modern berbasis web yang dikembangkan khusus untuk menyempurnakan SISMIOP (Sistem Manajemen Informasi Objek Pajak) legacy. Berbeda dengan SISMIOP lama yang terisolasi di jaringan lokal kantor, PBBSmart! mengintegrasikan data atribut dengan peta spasial SIG, simulasi Zona Nilai Tanah (ZNT), kalkulasi NJOP dinamis, dan terhubung langsung secara online dengan Bank Persepsi (H+0)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bagaimana sistem mengelola Penilaian Massal, ZNT, dan penetapan NJOP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PBBSmart! memfasilitasi siklus Penilaian Massal tanah dan bangunan sesuai regulasi terbaru. Pengguna dapat mendefinisikan batas Zona Nilai Tanah (ZNT), menganalisis data transaksi pasar properti, menghitung Nilai Indikasi Rata-rata (NIR), serta mengotomatisasi perhitungan NJOP, NJOPTKP, dan NJKP. Tersedia pula fitur simulasi dampak perubahan tarif terhadap proyeksi realisasi PAD sebelum SK Kepala Daerah disahkan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apakah mendukung Penilaian Obyek Pajak Karakteristik Khusus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ya. Selain penilaian massal untuk objek standar pedesaan dan perkotaan, PBBSmart! mendukung Penilaian Individual untuk Obyek Pajak Karakteristik Khusus seperti jalan tol, bandar udara, pelabuhan, stasiun pengisian bahan bakar, instalasi pipa migas/telekomunikasi, kawasan industri, serta perkebunan dengan formula komponen biaya penggantian terstandarisasi."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bagaimana pengembangan pelayanan PBB online bagi Wajib Pajak?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PBBSmart! mendorong inovasi & digitalisasi pelayanan PBB berbasis web. Wajib Pajak dapat mengakses portal PBB Web / Online untuk mengecek ketetapan NOP, mengunduh e-SPPT resmi dengan tanda tangan elektronik & QR Code, serta mengajukan pelayanan administrasi seperti pendaftaran objek baru, mutasi subjek/objek, pemecahan, penggabungan, pembetulan data, dan permohonan pengurangan secara mandiri tanpa harus antre di kantor Bapenda."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bagaimana teknologi PBBSmart! mengatasi masalah piutang PBB-P2 menumpuk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Melalui modul Pengelolaan Piutang & Cleansing NOP, PBBSmart! memetakan piutang berdasarkan segmentasi umur tunggakan, mendeteksi NOP fiktif atau objek ganda, dan menyajikan dasbor prioritas penagihan. Bapenda dapat mencetak surat teguran atau surat paksa secara massal, mengekspor daftar piutang untuk penagihan terarah di lapangan, serta mengamankan penerimaan kas daerah secara terukur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apakah aplikasi PBB ini bisa diintegrasikan dengan Bank Daerah dan sistem BPN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tentu. PBBSmart! mengusung arsitektur API terbuka yang aman untuk integrasi Host-to-Host (H2H) dengan Bank BPD, Bank Himbara, QRIS, e-commerce, dan payment point untuk pelunasan seketika (H+0). Sistem juga siap disinkronkan dengan data bidang Kementerian ATR/BPN serta sistem e-BPHTB daerah untuk validasi sertifikasi dan transaksi tanah."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apa itu PBB Smart?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PBB Smart adalah cara lain menulis PBBSmart!, aplikasi web dari Technosmart untuk pengelolaan PBB-P2 di Bapenda. Cakupannya pendataan dan pemetaan objek pajak, penilaian NJOP, e-SPPT, pemantauan pembayaran, dan pengelolaan piutang. Untuk cek tagihan PBB, gunakan kanal resmi Bapenda daerah Anda."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/felt.css" />
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#">PBB<span>Smart!</span></a>
+  <nav aria-label="Navigasi utama"><a href="#piutang">Pemutakhiran</a><a href="#fitur">Modul Inti</a><a href="#ekosistem">Ekosistem</a><a href="#panduan">Panduan</a><a href="#faq">FAQ &amp; Inovasi</a><a href="#kontak">Kontak</a><a class="mcta" href="mailto:demo@example.com" target="_blank" rel="noopener">Jadwalkan Demo</a></nav>
+  <a class="btn" href="mailto:demo@example.com" target="_blank" rel="noopener">Jadwalkan Demo</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+</header>
+<main>
+  <div class="hero">
+    <div class="copy">
+      <div class="kicker">INOVASI SISTEM INFORMASI PBB-P2 · MODERNISASI SISMIOP</div>
+      <h1>PBBSmart!: Sistem Pengelolaan <span style="white-space:nowrap;color:var(--green)"><i>PBB-P2</i></span> untuk Bapenda</h1>
+      <p>PBBSmart!, atau PBB Smart, adalah aplikasi web dari Technosmart untuk pendataan objek pajak, pemetaan, penilaian, dan pemantauan pembayaran PBB-P2. Jadwalkan demo untuk membahas kebutuhan pengelolaan pajak daerah Anda.</p>
+      <div class="cta"><a class="btn" href="mailto:demo@example.com" target="_blank" rel="noopener">Jadwalkan Demo</a><a class="btn line" href="#fitur">Jelajahi Modul Spasial</a></div>
+      <div class="steps" role="tablist" aria-label="Tahap kerja PBB-P2"></div>
+    </div>
+    <div class="scene">
+    <div class="card summary" aria-live="polite"><h2 id="s-title"></h2><ul id="s-list"></ul></div>
+    <div class="art">
+    <img width="1600" height="1280" fetchpriority="high" src="assets/desa-1600.webp" srcset="assets/desa-800.webp 800w, assets/desa-1600.webp 1600w" sizes="(min-width:960px) 58vw, 100vw" alt="Ilustrasi desa dilihat dari atas: petak sawah, rumah, jalan, saluran air, dan kolam">
+    <svg viewBox="0 0 500 400" aria-hidden="true">
+      <g class="layer" data-for="0">
+        <polygon class="parcel" points="272,195 345,168 392,210 322,252"/>
+        <polygon class="parcel" points="283,118 345,92 388,130 322,160"/>
+        <polygon class="parcel" points="322,262 462,212 478,232 372,298"/>
+        <polygon class="parcel" points="22,196 118,148 192,176 92,232"/>
+        <polygon class="parcel" points="232,336 322,296 402,358 312,388"/>
+      </g>
+      <g class="layer" data-for="1">
+        <polygon class="zone" fill="rgba(177,81,28,.45)" stroke="#7A3310" points="252,150 330,70 410,22 492,40 484,200 372,262 262,292 168,338 118,372 92,350 190,252"/>
+        <polygon class="zone" fill="rgba(156,114,18,.40)" stroke="#6E500B" points="270,300 386,264 480,214 497,320 430,386 236,388"/>
+        <polygon class="zone" fill="rgba(35,64,143,.30)" stroke="#23408F" points="4,138 150,66 304,28 296,112 196,222 64,300 4,310"/>
+      </g>
+    </svg>
+    <svg class="labels" viewBox="0 0 500 400" aria-hidden="true"><g class="layer" data-for="1"><text x="428" y="170">ZNT AA</text><text x="368" y="326">ZNT AB</text><text x="40" y="226">ZNT AC</text></g></svg>
+    <div id="pins"></div>
+    <div class="card object" id="object" hidden></div>
+    </div>
+    <div class="card notes"><h2>Catatan petugas (contoh)</h2><div id="msgs"></div></div>
+    <div class="fiction">Ilustrasi. Semua objek dan angka fiktif.</div>
+  </div>
+  </div>
+
+  <section id="piutang" class="sec split">
+    <div>
+      <div class="kick">Validasi Data SISMIOP &amp; Pemutakhiran PBB-P2</div>
+      <h2>Dari data yang berserakan, menjadi strategi PAD yang terukur.</h2>
+      <p class="lead">Tantangan terbesar pengelolaan Pajak Bumi dan Bangunan Perdesaan dan Perkotaan (PBB-P2) bukan sekadar memungut pajak — melainkan validitas penetapan NJOP, pemutakhiran Zona Nilai Tanah (ZNT), dan tumpukan piutang bertahun-tahun.</p>
+      <p class="lead" style="margin-top:14px">PBBSmart! memfasilitasi Bapenda melakukan rekonsiliasi data SISMIOP, penilaian massal NJOP yang transparan, perhitungan NJOPTKP &amp; NJKP, hingga memetakan piutang tak tertagih secara visual dan terstruktur.</p>
+      <ul class="checks">
+        <li>Identifikasi &amp; pemetaan objek pajak baru pedesaan dan perkotaan (ekstensifikasi)</li>
+        <li>Perhitungan NJOP otomatis, NJOPTKP, NJKP, &amp; penilaian objek pajak karakteristik khusus</li>
+        <li>Klasifikasi piutang, cleansing NOP ganda, &amp; surat teguran terjadwal otomatis</li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <small>DASHBOARD · CONTOH DATA · TAHUN PAJAK 2026</small>
+      <h3 style="margin-top:6px">Persentase Realisasi Pembayaran</h3>
+      <div class="big">75,4%</div>
+      <div class="bar"><i style="--w:75.4%"></i></div>
+      <p class="sample" style="margin-top:8px">Rp 377.000.000 / Rp 500.000.000</p>
+      <div class="tiles"><div><b>100</b><span>Total Objek Pajak</span></div><div><b>100</b><span>SPPT 2026 diterbitkan</span></div><div><b>3</b><span>Pelayanan aktif</span></div><div><b>75</b><span>SPPT lunas</span></div><div><b>25</b><span>Belum bayar</span></div><div><b>Rp 377 jt</b><span>Realisasi</span></div></div>
+    </div>
+  </section>
+
+  <section id="fitur" class="sec">
+    <div class="kick">Modul Inti</div>
+    <h2>Tata kelola PBB-P2 yang menyatukan seluruh siklus</h2>
+    <p class="lead">Sistem end-to-end yang mengawal administrasi PBB: dari pendataan, penetapan, pencetakan, hingga penagihan dan pelaporan.</p>
+    <div class="mods">
+      <article class="mod reveal">
+        <div class="vis" aria-hidden="true"><div class="cols"><i style="--h:52%"></i><i style="--h:68%"></i><i style="--h:44%"></i><i style="--h:81%"></i><i style="--h:73%"></i><i style="--h:90%"></i><i style="--h:61%"></i><i style="--h:77%"></i></div><span class="sample">Contoh realisasi per kecamatan</span></div>
+        <h3>Dashboard Eksekutif &amp; Realisasi PAD</h3>
+        <p>Pantau tren penerimaan PBB Pedesaan Perkotaan secara harian, bandingkan target ketetapan vs realisasi per kecamatan/desa, dan buat kebijakan pendapatan daerah berbasis data akurat.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis" aria-hidden="true"><div class="doc-sppt"><span class="qr"></span><b>e-SPPT 2026</b><br>NOP contoh<br>Luas 214 m²<br>Zona AA<br>Status: terbit</div><span class="sample">Contoh dokumen</span></div>
+        <h3>e-SPPT &amp; Pelayanan PBB Online</h3>
+        <p>Pengembangan pelayanan PBB berbasis web. Wajib pajak dapat cek NOP, unduh e-SPPT mandiri dengan verifikasi QR Code, dan mengajukan permohonan mutasi objek pajak secara online.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis map" style="background-size:190%;background-position:78% 38%" aria-hidden="true"><svg viewBox="0 0 400 230" preserveAspectRatio="none"><g fill="rgba(255,253,246,.18)" stroke="#16222F" stroke-width="1.6"><path d="M78 62L170 40L212 92L122 120Z"/><path d="M170 40L268 24L304 70L212 92Z"/><path d="M122 120L212 92L262 154L166 190Z"/><path d="M212 92L304 70L356 126L262 154Z"/></g><circle cx="190" cy="132" r="8" fill="#B1511C" stroke="#fff" stroke-width="3"/></svg><span class="sample">Ilustrasi</span></div>
+        <h3>Pemetaan SIG &amp; Bidang Tanah</h3>
+        <p>Teknologi pemetaan spasial menghubungkan data NOP dengan peta persil bidang tanah. Deteksi pergeseran batas, objek pajak ganda, serta potensi ekstensifikasi wilayah baru.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis map" style="background-size:150%;background-position:30% 40%" aria-hidden="true"><svg viewBox="0 0 400 230" preserveAspectRatio="none" style="mix-blend-mode:multiply"><path d="M0 0H150L110 230H0Z" fill="rgba(35,64,143,.34)"/><path d="M150 0H270L240 230H110Z" fill="rgba(156,114,18,.42)"/><path d="M270 0H400V230H240Z" fill="rgba(177,81,28,.46)"/></svg><span class="sample">Ilustrasi zona AC, AB, AA</span></div>
+        <h3>Zona Nilai Tanah &amp; Penilaian Massal</h3>
+        <p>Simulasikan penyesuaian ZNT dan rumus penilaian massal NJOP. Hitung otomatis batas NJOPTKP, NJKP, hingga modul penilaian individu untuk objek pajak karakteristik khusus.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis" aria-hidden="true"><div class="rows"><div><span>1 tahun</span><span class="bar"><i style="--w:72%;--c:#9C7212"></i></span><span>prioritas 3</span></div><div><span>2 tahun</span><span class="bar"><i style="--w:44%;--c:#B1511C"></i></span><span>prioritas 2</span></div><div><span>3 tahun</span><span class="bar"><i style="--w:26%;--c:#6E2A0C"></i></span><span>prioritas 1</span></div><div><span>NOP ganda</span><span class="bar"><i style="--w:15%;--c:#23408F"></i></span><span>periksa</span></div></div><span class="sample">Contoh data</span></div>
+        <h3>Otomatisasi Penagihan Piutang</h3>
+        <p>Terobosan penyelesaian piutang PBB-P2 menumpuk. Filter data tunggakan beruntun, susun profil wajib pajak prioritas, dan terbitkan surat teguran massal otomatis dalam hitungan menit.</p>
+      </article>
+      <article class="mod reveal">
+        <div class="vis" aria-hidden="true"><div class="flow"><div class="wire"></div><span class="coin"></span><span class="coin"></span><div class="node">Bank<br>BPD</div><div class="node main">PBBSmart!</div><div class="node">Status<br>lunas</div></div></div>
+        <h3>Modernisasi SISMIOP &amp; Bank H+0</h3>
+        <p>Terhubung langsung dengan BPD dan kanal pembayaran lainnya. Status lunas tercatat saat itu juga — tanpa jeda H+1.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="ekosistem" class="band">
+    <div class="sec">
+      <div class="kick">Ekosistem Terhubung</div>
+      <h2>PBB yang saling terhubung lintas instansi</h2>
+      <p class="lead">PBBSmart! tidak berdiri sendiri. API terbuka yang dijamin aman menghubungkan Bapenda dengan seluruh pemangku kepentingan.</p>
+      <div class="eco">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 25C40 25 40 50 50 50"/><path d="M25 75C40 75 40 50 50 50"/><path d="M50 50C60 50 60 25 75 25"/><path d="M50 50C60 50 60 75 75 75"/></svg>
+        <div class="panel"><h3>Kementerian ATR/BPN</h3><p>Sinkronisasi data persil tanah &amp; zona nilai.</p></div>
+        <div class="hub">PBBSmart!</div>
+        <div class="panel"><h3>Kanal Pembayaran</h3><p>BPD, QRIS, e-Commerce, retail &amp; Bank Himbara.</p></div>
+        <div class="panel"><h3>Notaris &amp; PPAT</h3><p>Validasi status lunas PBB untuk e-BPHTB.</p></div>
+        <div class="panel"><h3>Portal Wajib Pajak</h3><p>Cek tagihan, unduh e-SPPT, &amp; bayar online.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panduan" class="sec">
+    <div class="kick">Panduan · Istilah &amp; Alur Kerja</div>
+    <h2>Memahami PBB-P2 dan SISMIOP: istilah dan alur kerja Bapenda</h2>
+    <p class="lead">PBBSmart! oleh Technosmart membantu Bapenda mengelola PBB-P2 dari pendataan sampai penagihan. Ringkasan istilah dan alur kerjanya ada di bawah ini.</p>
+    <ul class="list">
+        <li><a href="/alur-kerja-pbb-p2/"><div><b>Alur kerja PBB-P2 di Bapenda</b><span>Semua tahap</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/sismiop-adalah/"><div><b>SISMIOP adalah</b><span>Basis data</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/nop-pbb-p2-adalah/"><div><b>NOP PBB-P2 adalah</b><span>Pendataan</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/nir-zona-nilai-tanah-pbb-p2/"><div><b>Cara menentukan NIR dan ZNT</b><span>Penilaian</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/njoptkp-adalah/"><div><b>NJOPTKP adalah</b><span>Penetapan</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/rekonsiliasi-pembayaran-pbb-p2/"><div><b>Cara rekonsiliasi pembayaran PBB-P2</b><span>Pembayaran</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/piutang-pbb-p2-adalah/"><div><b>Piutang PBB-P2 adalah</b><span>Piutang</span></div><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="/istilah-pbb-p2/"><div><b>Istilah PBB-P2</b><span>Rujukan</span></div><i aria-hidden="true">&rarr;</i></a></li>
+    </ul>
+    <h3 class="sub">Istilah penting dalam pengelolaan PBB-P2</h3>
+    <dl class="terms">
+        <div><dt>PBB-P2</dt><dd>Pajak Bumi dan Bangunan Perdesaan dan Perkotaan: pajak atas bumi dan/atau bangunan di wilayah perdesaan dan perkotaan yang dikelola pemerintah kabupaten/kota melalui Bapenda.</dd></div>
+        <div><dt>SISMIOP</dt><dd>Sistem Manajemen Informasi Objek Pajak: sistem pengelolaan data objek pajak PBB yang lama dipakai di daerah. PBBSmart! memindahkannya ke aplikasi web modern.</dd></div>
+        <div><dt>NOP</dt><dd>Nomor Objek Pajak: nomor identitas setiap objek pajak (bidang tanah dan bangunan).</dd></div>
+        <div><dt>SPPT dan e-SPPT</dt><dd>Surat Pemberitahuan Pajak Terutang, yaitu pemberitahuan besaran pajak yang harus dibayar. e-SPPT adalah versi elektroniknya.</dd></div>
+        <div><dt>NJOP</dt><dd>Nilai Jual Objek Pajak: nilai objek pajak yang menjadi salah satu dasar penghitungan PBB-P2.</dd></div>
+        <div><dt>ZNT</dt><dd>Zona Nilai Tanah: pengelompokan wilayah dengan nilai tanah yang relatif sama, dipakai sebagai acuan penilaian.</dd></div>
+        <div><dt>Penilaian massal dan individual</dt><dd>Penilaian massal menilai banyak objek pajak sekaligus. Penilaian individual dipakai untuk objek yang butuh penilaian tersendiri, misalnya Obyek Pajak Karakteristik Khusus.</dd></div>
+        <div><dt>Piutang PBB</dt><dd>Pajak yang sudah ditetapkan tetapi belum dibayar (tunggakan), yang perlu dipantau dan ditagih Bapenda.</dd></div>
+    </dl>
+    <h3 class="sub">Alur kerja PBB-P2 di Bapenda</h3>
+    <ol class="flowlist">
+        <li><strong>Pendataan dan pemetaan objek pajak.</strong> Data objek pajak dikumpulkan dan dipetakan secara spasial (SIG).</li>
+        <li><strong>Penilaian.</strong> Zona Nilai Tanah ditetapkan dan penilaian massal atau individual dijalankan.</li>
+        <li><strong>Penerbitan e-SPPT.</strong> Ketetapan pajak diterbitkan dan didistribusikan dalam bentuk e-SPPT.</li>
+        <li><strong>Pembayaran dan rekonsiliasi.</strong> Pembayaran dari bank dan kanal pembayaran direkonsiliasi dengan data ketetapan.</li>
+        <li><strong>Penagihan piutang.</strong> Tunggakan dipetakan menurut umur dan ditindaklanjuti, termasuk pembersihan data NOP ganda atau tidak valid.</li>
+    </ol>
+    <p class="note">Ingin melihat tiap langkah di aplikasi? <a href="#kontak">Jadwalkan demo</a>.</p>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="sec faq">
+      <div class="kick">FAQ &amp; Inovasi Teknologi PBB</div>
+      <h2>Pertanyaan Seputar Aplikasi PBB, SISMIOP &amp; Penilaian Massal</h2>
+      <details>
+        <summary>Apa itu PBBSmart! dan apa bedanya dengan SISMIOP konvensional?</summary>
+        <div><p>PBBSmart! adalah <strong>aplikasi Sistem Informasi Manajemen PBB-P2 (SIM PBB)</strong> modern berbasis web yang dikembangkan khusus untuk menyempurnakan SISMIOP (Sistem Manajemen Informasi Objek Pajak) legacy. Berbeda dengan SISMIOP lama yang terisolasi di jaringan lokal kantor, PBBSmart! mengintegrasikan data atribut dengan <strong>peta spasial SIG</strong>, simulasi <strong>Zona Nilai Tanah (ZNT)</strong>, kalkulasi NJOP dinamis, dan terhubung langsung secara online dengan Bank Persepsi (H+0).</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana sistem mengelola Penilaian Massal, ZNT, dan penetapan NJOP?</summary>
+        <div><p>PBBSmart! memfasilitasi siklus <strong>Penilaian Massal</strong> tanah dan bangunan sesuai regulasi terbaru. Pengguna dapat mendefinisikan batas <strong>Zona Nilai Tanah (ZNT)</strong>, menganalisis data transaksi pasar properti, menghitung Nilai Indikasi Rata-rata (NIR), serta mengotomatisasi perhitungan <strong>NJOP, NJOPTKP, dan NJKP</strong>. Tersedia pula fitur simulasi dampak perubahan tarif terhadap proyeksi realisasi PAD sebelum SK Kepala Daerah disahkan.</p></div>
+      </details>
+      <details>
+        <summary>Apakah mendukung Penilaian Obyek Pajak Karakteristik Khusus?</summary>
+        <div><p>Ya. Selain penilaian massal untuk objek standar pedesaan dan perkotaan, PBBSmart! mendukung <strong>Penilaian Individual</strong> untuk <strong>Obyek Pajak Karakteristik Khusus</strong> seperti jalan tol, bandar udara, pelabuhan, stasiun pengisian bahan bakar, instalasi pipa migas/telekomunikasi, kawasan industri, serta perkebunan dengan formula komponen biaya penggantian terstandarisasi.</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana pengembangan pelayanan PBB online bagi Wajib Pajak?</summary>
+        <div><p>PBBSmart! mendorong <strong>inovasi &amp; digitalisasi pelayanan PBB berbasis web</strong>. Wajib Pajak dapat mengakses portal <strong>PBB Web / Online</strong> untuk mengecek ketetapan NOP, mengunduh <strong>e-SPPT resmi</strong> dengan tanda tangan elektronik &amp; QR Code, serta mengajukan pelayanan administrasi seperti pendaftaran objek baru, mutasi subjek/objek, pemecahan, penggabungan, pembetulan data, dan permohonan pengurangan secara mandiri tanpa harus antre di kantor Bapenda.</p></div>
+      </details>
+      <details>
+        <summary>Bagaimana teknologi PBBSmart! mengatasi masalah piutang PBB-P2 menumpuk?</summary>
+        <div><p>Melalui modul <strong>Pengelolaan Piutang &amp; Cleansing NOP</strong>, PBBSmart! memetakan piutang berdasarkan segmentasi umur tunggakan, mendeteksi NOP fiktif atau objek ganda, dan menyajikan dasbor prioritas penagihan. Bapenda dapat mencetak surat teguran atau surat paksa secara massal, mengekspor daftar piutang untuk penagihan terarah di lapangan, serta mengamankan penerimaan kas daerah secara terukur.</p></div>
+      </details>
+      <details>
+        <summary>Apakah aplikasi PBB ini bisa diintegrasikan dengan Bank Daerah dan sistem BPN?</summary>
+        <div><p>Tentu. PBBSmart! mengusung arsitektur API terbuka yang aman untuk integrasi Host-to-Host (H2H) dengan Bank BPD, Bank Himbara, QRIS, e-commerce, dan payment point untuk pelunasan seketika (H+0). Sistem juga siap disinkronkan dengan data bidang Kementerian ATR/BPN serta sistem e-BPHTB daerah untuk validasi sertifikasi dan transaksi tanah.</p></div>
+      </details>
+      <details>
+        <summary>Apa itu PBB Smart?</summary>
+        <div><p>PBB Smart adalah cara lain menulis <strong>PBBSmart!</strong>, aplikasi web dari Technosmart untuk pengelolaan PBB-P2 di Bapenda. Cakupannya pendataan dan pemetaan objek pajak, penilaian NJOP, e-SPPT, pemantauan pembayaran, dan pengelolaan piutang. Untuk cek tagihan PBB, gunakan kanal resmi Bapenda daerah Anda.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="kontak" class="close">
+    <div class="sec">
+      <h2>Siap melampaui target PBB-P2 tahun ini?</h2>
+      <p class="lead">Tingkatkan sistem informasi PBB Anda ke level berikutnya tanpa disrupsi operasional — pengalaman layanan digital terbaik bagi warga, sekaligus penerimaan daerah yang teramankan.</p>
+      <div class="cta"><a class="btn" href="mailto:demo@example.com" target="_blank" rel="noopener">Jadwalkan Demo</a><a class="btn line" href="#fitur">Lihat Modul Lengkap</a></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <p><a href="#piutang">Pemutakhiran</a><a href="#fitur">Modul Inti</a><a href="#ekosistem">Ekosistem</a><a href="#panduan">Panduan</a><a href="#faq">FAQ &amp; Inovasi</a><a href="#kontak">Kontak</a><a href="/istilah-pbb-p2/">Istilah PBB-P2</a><a href="/alur-kerja-pbb-p2/">Alur kerja PBB-P2</a></p>
+  <p style="margin-top:14px">&copy; 2026 PBBSmart! oleh Technosmart · Aplikasi Sistem Informasi Manajemen PBB-P2 &amp; Modernisasi SISMIOP.</p>
+</footer>
+<script src="assets/felt.js"></script>
+</body>
+
+</html>
