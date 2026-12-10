@@ -222,3 +222,41 @@ details.toc a{display:block;margin-top:9px}
 }
 @media (max-width:480px){.cta .btn{flex:1 1 100%;text-align:center}.strip span{font-size:0}.strip span.now{font-size:11px;flex:3}}
 .summary{z-index:2}
+/* ---------- animation ---------- */
+.art{transition:transform .35s ease-out;transform-style:preserve-3d}
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx>span{position:absolute}
+.scan{top:6%!important;height:88%;width:70px;margin-left:-70px;background:linear-gradient(90deg,rgba(28,122,77,0),rgba(28,122,77,.30));border-right:2px solid #1C7A4D;animation:scan 2.3s cubic-bezier(.4,0,.6,1) both}
+@keyframes scan{from{left:0;opacity:1}92%{opacity:1}to{left:100%;opacity:0}}
+.hub-mark{transform:translate(-50%,-50%);background:#16222F;color:#fff;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:5px 10px;border-radius:4px;white-space:nowrap;animation:pop .4s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;scale:.4}}
+.mail,.coin-fx{margin:-12px 0 0 -12px;width:24px;height:24px;display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px rgba(30,25,10,.35)}
+.mail{background:#23408F;border-radius:4px;font-size:14px}
+.coin-fx{background:#9C7212;border-radius:50%;font:700 10px 'Plus Jakarta Sans',sans-serif;border:2px solid #FFE9B0}
+.pin.flip{animation:flip .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes flip{0%{transform:scale(1) rotateY(0)}40%{transform:scale(1.45) rotateY(90deg)}100%{transform:scale(1) rotateY(0)}}
+.ring{width:30px;height:30px;margin:-15px 0 0 -15px;border:2.5px solid;border-radius:50%;opacity:0;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(2.8)}}
+.layer.on .zone{animation:zone .9s ease both,march 1.2s linear infinite}
+.layer.on .zone:nth-of-type(2){animation-delay:.35s,0s}.layer.on .zone:nth-of-type(3){animation-delay:.7s,0s}
+@keyframes zone{from{fill-opacity:0;stroke-opacity:0}}
+@keyframes march{to{stroke-dashoffset:-18}}
+.cloud{position:absolute;width:42%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,60,70,.22),rgba(40,60,70,0));mix-blend-mode:multiply;pointer-events:none}
+.c1{top:6%;animation:drift 26s linear infinite}.c2{top:46%;width:34%;animation:drift 34s linear -17s infinite}
+@keyframes drift{from{left:-30%;opacity:0}15%,80%{opacity:1}to{left:90%;opacity:0}}
+.bird{position:absolute;width:12px;height:5px;border-top:1.6px solid #16222F;border-radius:50% 50% 0 0;pointer-events:none;animation:soar 17s linear infinite}
+.bird::after{content:'';position:absolute;left:11px;top:-1.6px;width:12px;height:5px;border-top:1.6px solid #16222F;border-radius:50% 50% 0 0}
+.b1{top:20%}.b2{top:23%;animation-delay:.7s}.b3{top:17%;animation-delay:1.5s}
+@keyframes soar{0%{left:8%;opacity:0;translate:0 0}8%{opacity:.75}45%{left:92%;opacity:0;translate:0 -46px}100%{left:92%;opacity:0}}
+.js .rise{opacity:0;translate:0 20px;transition:opacity .6s ease var(--d,0s),translate .6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rise.in{opacity:1;translate:0 0}
+.doc-sppt .qr{animation:blink 3s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+.vis svg path{stroke-dasharray:420}
+.js .reveal .vis svg path{stroke-dashoffset:420;transition:stroke-dashoffset 1.6s ease,fill-opacity 1.2s ease .5s;fill-opacity:0}
+.js .reveal.in .vis svg path{stroke-dashoffset:0;fill-opacity:1}
+.hub{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 16px rgba(28,122,77,.14)}}
+.mod .vis{transition:translate .3s,box-shadow .3s}.mod:hover .vis{translate:0 -5px;box-shadow:0 16px 34px rgba(60,50,20,.14)}
+@media (max-width:1040px){.hub-mark{font-size:10px;padding:3px 7px}.mail,.coin-fx{width:19px;height:19px;margin:-9px 0 0 -9px;font-size:9px}.bird{display:none}}
+@media (prefers-reduced-motion:reduce){.cloud,.bird,.fx{display:none}.art{transform:none!important}}
