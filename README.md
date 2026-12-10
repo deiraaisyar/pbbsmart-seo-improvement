@@ -17,6 +17,82 @@ This is not the official website. The official site is [pbb.technosmart.id](http
 
 The site is static HTML, CSS and JavaScript: a home page and eight guide pages in Indonesian. The village illustration was generated with AI in Canva; the objects and figures on it are fictional sample data.
 
+## Tech stack
+
+| Part | Used |
+|---|---|
+| Pages | HTML5, written in Indonesian |
+| Style | Plain CSS (`assets/felt.css`), Google Fonts |
+| Behaviour | Vanilla JavaScript, no framework or library |
+| Images | WebP with a JPEG fallback, SVG |
+| Build scripts | Node.js, built-in modules only (no `npm install`) |
+| SEO | JSON-LD structured data, `robots.txt`, `sitemap.xml`, canonical tags, Google Search Console |
+| Version control | Git and GitHub |
+| Hosting | Netlify (static files) |
+
+There is no server code or database.
+
+## Source code
+
+The complete source is on the [`development` branch](https://github.com/deiraaisyar/pbbsmart-seo-improvement/tree/development).
+
+```
+.
+|-- index.html                  Home page: content, meta tags and structured data
+|-- <guide-name>/index.html     Eight guide pages, one folder each (generated)
+|-- assets/
+|   |-- felt.css                Styles for all pages
+|   |-- felt.js                 Home page: workflow animation, scroll effects, mobile menu
+|   |-- menu.js                 Mobile menu on guide pages
+|   |-- desa-*.webp, desa-*.jpg Village illustration in several sizes
+|   `-- favicon.svg             Browser tab icon
+|-- scripts/
+|   |-- build-pages.js          Generates the eight guide pages from one template
+|   |-- build-variant.js        Builds dist/ with the site address, sitemap and robots.txt
+|   |-- check-faq.js            Checks that the FAQ structured data matches the visible FAQ
+|   |-- extract-jsonld.js       Prints the structured data for validation
+|   `-- pages.json              List of guide folders (written by build-pages.js)
+|-- docs/                       Audit register, claim register, handover and research notes
+|-- evidence/                   Screenshots used as evidence
+|-- package.json                Script commands
+|-- robots.txt, sitemap.xml     Crawling files
+`-- CNAME                       Domain of the original site (not copied into the build)
+```
+
+To read the code, start with `index.html`, then `assets/`, then `scripts/`. The guide text is in `scripts/build-pages.js`; edit it there, not in the generated folders.
+
+## Diagrams
+
+### From source to live site
+
+```mermaid
+flowchart LR
+    A["index.html and assets"] --> C["build-variant.js"]
+    B["build-pages.js<br/>guide text and template"] --> G["8 guide pages"]
+    G --> C
+    C --> D["dist/<br/>pages, sitemap.xml, robots.txt"]
+    A --> S[("development branch<br/>source code")]
+    B --> S
+    D --> M[("main branch<br/>published files")]
+    M --> N["Netlify Deploys<br/>manual upload"]
+    N --> L["pbbsmart.netlify.app"]
+```
+
+### From live site to Google Search
+
+```mermaid
+flowchart TD
+    A["Site is live"] --> B["Verify ownership in Search Console"]
+    B --> C["Submit sitemap.xml"]
+    C --> D["Request indexing"]
+    D --> E["Googlebot crawls the page"]
+    E --> F{"Indexed?"}
+    F -- "No: crawled, not indexed" --> G["Wait, improve content, check again"]
+    G --> D
+    F -- "Yes" --> H["Page can appear in search results"]
+    H --> I["Monitor queries and position"]
+```
+
 ## What was optimised
 
 - Technical SEO: robots.txt, sitemap, canonical URLs, structured data, Search Console
@@ -39,17 +115,6 @@ No improvement in search ranking is claimed.
 | [Piutang PBB-P2](https://pbbsmart.netlify.app/piutang-pbb-p2-adalah/) | Receivables |
 | [Rekonsiliasi pembayaran](https://pbbsmart.netlify.app/rekonsiliasi-pembayaran-pbb-p2/) | Payment reconciliation |
 | [NIR dan ZNT](https://pbbsmart.netlify.app/nir-zona-nilai-tanah-pbb-p2/) | Land value zones |
-
-## Source structure
-
-```
-index.html            home page
-*/index.html          guide pages (generated from scripts/pages.json)
-assets/               stylesheets, scripts and images
-scripts/              page generator, deploy build and checks
-docs/                 audit, claim register, handover and research notes
-evidence/             screenshots used as evidence
-```
 
 ## Branches
 
