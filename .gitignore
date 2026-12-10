@@ -12,3 +12,6 @@ Thumbs.db
 # deps
 node_modules/
 dist/
+
+# local experiments
+prototype/
